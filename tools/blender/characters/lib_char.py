@@ -1338,8 +1338,9 @@ def place(obj, origin, axis_z, up_hint=(0, -1, 0)):
     """Coloca un objeto (arma) con su eje local +Z en axis_z y su origen en 'origin'.
     up_hint indica hacia donde mira su -Y local (el 'frente' del arma)."""
     z = Vector(axis_z).normalized()
-    x = Vector(up_hint).cross(z).normalized()
-    y = z.cross(x)
+    f = Vector(up_hint)
+    y = -(f - z * f.dot(z)).normalized()      # el -Y local (frente del arma) mira hacia up_hint
+    x = y.cross(z)
     Mx = Matrix((x, y, z)).transposed().to_4x4()
     Mx.translation = Vector(origin)
     obj.matrix_world = Mx

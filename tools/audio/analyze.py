@@ -148,7 +148,7 @@ def spectro_img(x, sr, w=1000, h=260, fmin=40, fmax=16000, title=""):
 
 
 def main(argv):
-    paths, png, sheet, loop, js = [], None, None, False, None
+    paths, png, sheet, loop, js, seg = [], None, None, False, None, None
     i = 0
     while i < len(argv):
         a = argv[i]
@@ -157,6 +157,9 @@ def main(argv):
             i += 1
         elif a == "--sheet":
             sheet = argv[i + 1]
+            i += 1
+        elif a == "--seg":
+            seg = [float(v) for v in argv[i + 1].split(":")]
             i += 1
         elif a == "--loop":
             loop = True
@@ -184,6 +187,8 @@ def main(argv):
               f"sil{st['silent_s']:5.1f} b{st['bands']}{extra}{flag}")
         if png or sheet:
             x, sr = load(p)
+            if seg:
+                x = x[:, int(seg[0] * sr):int(seg[1] * sr)]
             if png:
                 base = os.path.splitext(os.path.basename(p))[0]
                 out = png if len(paths) == 1 else os.path.join(png, base + ".png")

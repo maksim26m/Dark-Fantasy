@@ -14,6 +14,9 @@ Documentos (la fuente de verdad):
 - `docs/MUNDO.md`: el mundo de 8×8 km, sus 25 regiones, las 7 Brasas, más de 330 puntos de interés, encuentros y rarezas.
 - `docs/TECH.md`: convenciones de assets (orientación, huesos, nombres de material, carpetas, audio).
 - `docs/INVESTIGACION.md`: resumen de la investigación sobre la estética y el diseño de juego.
+- `docs/ARQUITECTURA_UNREAL.md`: cómo se traduce cada sistema del GDD a clases y plugins de Unreal (síguelo).
+- `docs/GUION.md` y `data/*.json`: historia, diálogos, misiones, lore, objetos, recetas y bestiario.
+- `Unreal/LEEME.md`: primer arranque del proyecto Unreal (compilar, importar assets y montar el terreno).
 
 ## Decisiones firmes del usuario
 1. **Aventura de exploración** en un mundo abierto **gigante con muchísimos sitios**, muchos biomas (inventados, no copiados de sus ejemplos) y algo que mirar en todas partes.

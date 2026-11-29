@@ -625,12 +625,16 @@ def bake_scene(name, res=1024, samples=6, margin=None, normal=True):
     for m in mats:
         _connect(m, 'color')
         m.node_tree.nodes.active = nodes[m.name][0]
+    t1 = time.time()
     bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, margin=mg, use_clear=True)
+    t2 = time.time()
     if normal:
         for m in mats:
             _connect(m, 'normal')
             m.node_tree.nodes.active = nodes[m.name][1]
         bpy.ops.object.bake(type='NORMAL', normal_space='TANGENT', margin=mg, use_clear=True)
+    t3 = time.time()
+    print('[bake] uv+setup %.1fs color %.1fs normal %.1fs' % (t1 - t0, t2 - t1, t3 - t2), flush=True)
     tmp = tempfile.mkdtemp(prefix='envbake_')
     img_c = _save_reload(img_c, os.path.join(tmp, name + '_col.jpg'))
     img_n = _save_reload(img_n, os.path.join(tmp, name + '_nrm.jpg'), non_color=True, quality=92) if normal else None

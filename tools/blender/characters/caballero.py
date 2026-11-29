@@ -52,7 +52,7 @@ J = dict(hips=(0, 0.0, 1.1), spine=(0, 0.0, 1.24), chest=(0, 0.0, 1.42), neck=(0
          head=(0, 0.0, 1.75), head_top=(0, 0.0, 2.0),
          shoulder_L=tuple(SH), elbow_L=tuple(ELB), wrist_L=tuple(WRI), hand_tip_L=tuple(TIP),
          hip_L=tuple(HIP), knee_L=tuple(KNEE), ankle_L=tuple(ANK), toe_L=tuple(TOE))
-PLUME_PTS = [(0, 0.03, 2.03), (0, 0.09, 2.18), (0, 0.33, 2.08)]
+PLUME_PTS = [(0, 0.03, 2.07), (0, 0.1, 2.23), (0, 0.39, 2.0)]
 CAPE_PTS = [(0, 0.24, 1.6), (0, 0.29, 1.38), (0, 0.33, 1.16), (0, 0.37, 0.95), (0, 0.41, 0.74)]
 
 SWORD_AXIS = np.array([-0.18, -0.32, -1.0]); SWORD_AXIS /= np.linalg.norm(SWORD_AXIS)
@@ -117,7 +117,8 @@ def pauldron(side):
         n = np.array([-s * 0.32, 0, 1.0]); n /= np.linalg.norm(n)
         h = float(np.dot(n, np.array([s * 0.31, 0, cut])))
         caps.append(Sub(e, Plane(n, h), 0.006))
-    flange = Box((s * 0.2, 0.02, 1.83), (0.012, 0.12, 0.07), 0.01, rot(y=-s * 12))
+    flange = Torus(c + np.array([-s * 0.035, 0, 0.13]), 0.1, 0.014, rot(y=-s * 70))
+    flange = Inter(flange, Plane((0, 0, -1), -1.74))
     return U(*caps, k=0.0), flange, caps
 
 
@@ -137,9 +138,9 @@ def arm_plates(side):
     s = 1 if side == 'L' else -1
     m = np.array([s, 1, 1])
     sh, el, wr, a = SH * m, ELB * m, WRI * m, ARM * m
-    rere = RoundCone(sh + a * 0.1, el - a * 0.05, 0.088, 0.08)
-    cop = U(Sphere(el, 0.088), Ellipsoid(el + np.array([s * 0.05, 0.03, 0.0]), (0.03, 0.1, 0.085), rot(y=-s * 40)), k=0.02)
-    vamb = RoundCone(el + a * 0.06, wr - a * 0.02, 0.078, 0.088)
+    rere = RoundCone(sh + a * 0.1, el - a * 0.05, 0.098, 0.088)
+    cop = U(Sphere(el, 0.095), Ellipsoid(el + np.array([s * 0.055, 0.03, 0.0]), (0.032, 0.11, 0.095), rot(y=-s * 40)), k=0.02)
+    vamb = RoundCone(el + a * 0.06, wr - a * 0.02, 0.085, 0.095)
     cuff = Sub(CappedCone(wr - a * 0.07, wr + a * 0.05, 0.092, 0.125, 0.01), CappedCone(wr - a * 0.02, wr + a * 0.08, 0.07, 0.11), 0.005)
     return rere, cop, vamb, cuff
 
@@ -148,17 +149,24 @@ def leg_plates(side):
     s = 1 if side == 'L' else -1
     m = np.array([s, 1, 1])
     hp, kn, an, toe = HIP * m, KNEE * m, ANK * m, TOE * m
-    cuisse = RoundCone(hp + np.array([0, 0, -0.04]), kn + np.array([0, 0, 0.06]), 0.125, 0.095)
-    poleyn = U(Sphere(kn + np.array([0, -0.035, 0]), 0.085),
-               Ellipsoid(kn + np.array([s * 0.06, -0.01, 0.0]), (0.025, 0.08, 0.09), rot(z=s * 20)), k=0.02)
+    cuisse = RoundCone(hp + np.array([0, 0, -0.04]), kn + np.array([0, 0, 0.06]), 0.14, 0.105)
+    poleyn = U(Sphere(kn + np.array([0, -0.04, 0]), 0.095),
+               Ellipsoid(kn + np.array([s * 0.07, -0.01, 0.0]), (0.028, 0.09, 0.1), rot(z=s * 20)), k=0.02)
     greave = Tube([kn + np.array([0, 0, -0.06]), kn + np.array([0, 0.012, -0.2]), an + np.array([0, 0, 0.06])],
-                  [0.092, 0.1, 0.078], k=0.02)
+                  [0.104, 0.115, 0.088], k=0.02)
     sab = Tube([an + np.array([0, 0.01, 0.0]), an + np.array([0, -0.08, -0.05]), toe + np.array([0, 0.04, 0.01]),
-                toe + np.array([0, -0.01, 0.015])], [0.088, 0.075, 0.05, 0.022], k=0.02)
+                toe + np.array([0, -0.02, 0.018])], [0.098, 0.085, 0.058, 0.026], k=0.02)
     sab = U(sab, *[Torus(an + np.array([0, -0.06 - 0.055 * i, -0.04 - 0.012 * i]), 0.06 - 0.008 * i, 0.012,
                          rot(x=60 + 8 * i)) for i in range(3)], k=0.008)
     sab = Sub(sab, Plane((0, 0, 1), 0.0))
     return cuisse, poleyn, greave, sab
+
+
+HS = 1.16  # escala del yelmo (gran yelmo de cuento)
+
+
+def _hx(n):
+    return Xform(n, np.diag([HS, HS, HS]), (0, 0, 1.72 * (1 - HS)))
 
 
 def helm_shell():
@@ -167,44 +175,43 @@ def helm_shell():
     keel = Capsule((0, -0.165, 1.99), (0, -0.167, 1.74), 0.013)
     crest_ridge = Capsule((0, -0.12, 2.02), (0, 0.12, 2.02), 0.012)
     outer = U(outer, keel, crest_ridge, k=0.02)
-    hollow = Sub(outer, Inflate(Xform(CappedCone((0, 0, 1.7), (0, 0, 1.95), 0.138, 0.128, 0.04), np.diag([1, 1.06, 1])), 0.0))
-    return outer, hollow
-
-
-SLIT_V = Box((0, -0.16, 1.855), (0.012, 0.06, 0.075), 0.004)
-SLIT_H = Box((0, -0.16, 1.888), (0.082, 0.06, 0.0115), 0.004)
+    hollow = Sub(outer, Xform(CappedCone((0, 0, 1.7), (0, 0, 1.95), 0.138, 0.128, 0.04), np.diag([1, 1.06, 1])))
+    return _hx(outer), _hx(hollow)
 
 
 def helm():
     outer, hollow = helm_shell()
     h = Sub(hollow, U(SLIT_V, SLIT_H), 0.004)
     # respiraderos
-    holes = U(*[Cylinder((x, -0.2, z), (x, -0.08, z), 0.0085) for x, z in
-                [(0.065, 1.80), (0.09, 1.80), (0.065, 1.775), (0.09, 1.775)]])
+    holes = U(*[Cylinder((x, -0.23, z), (x, -0.1, z), 0.0095) for x, z in
+                [(0.075, 1.81), (0.104, 1.81), (0.075, 1.782), (0.104, 1.782), (0.089, 1.754)]])
     h = Sub(h, holes, 0.002)
     return Sub(h, Plane((0, 0, 1), 1.715))
 
 
 def helm_band():
     outer, _ = helm_shell()
-    zone = Inter(Plane((0, 0, 1), 1.76), Plane((0, 0, -1), -1.718))
-    return Inter(Shell(outer, 0.011), zone, 0.003)
+    zone = Inter(Plane((0, 0, 1), 1.77), Plane((0, 0, -1), -1.718))
+    return Inter(Shell(outer, 0.012), zone, 0.003)
 
 
 def plume():
-    pts = [(0, 0.03, 2.02), (0, 0.045, 2.12), (0, 0.1, 2.19), (0, 0.19, 2.2), (0, 0.27, 2.15), (0, 0.33, 2.06), (0, 0.36, 1.98)]
-    rad = [0.025, 0.06, 0.07, 0.062, 0.048, 0.03, 0.008]
-    p = Tube(pts, rad, k=0.03)
-    p = Xform(p, np.diag([0.55, 1, 1]))
+    pts = [(0, 0.03, 2.07), (0, 0.04, 2.17), (0, 0.1, 2.235), (0, 0.19, 2.245), (0, 0.28, 2.2), (0, 0.35, 2.11), (0, 0.39, 2.0),
+           (0, 0.4, 1.9)]
+    rad = [0.03, 0.068, 0.08, 0.075, 0.062, 0.045, 0.026, 0.006]
+    p = Tube(pts, rad, k=0.04)
+    p = Xform(p, np.diag([0.62, 1, 1]))
     def tufts(P):
-        return 0.01 * (0.5 + 0.5 * np.sin(np.arctan2(P[:, 2] - 2.06, P[:, 1] - 0.15) * 22)) + 0.005 * fbm(P, 30.0, 2, 3)
-    p = Displace(p, tufts, 0.015)
-    mount = Cylinder((0, 0.03, 1.985), (0, 0.03, 2.04), 0.022, 0.005)
+        th = np.arctan2(P[:, 2] - 2.08, P[:, 1] - 0.17)
+        return 0.006 * (0.5 + 0.5 * np.sin(th * 9 + 2.0 * fbm(P, 12.0, 2, 3))) + 0.006 * fbm(P, 40.0, 2, 5) \
+            + 0.004 * (0.5 + 0.5 * np.sin(P[:, 0] * 260))
+    p = Displace(p, tufts, 0.014)
+    mount = U(Cylinder((0, 0.03, 2.02), (0, 0.03, 2.08), 0.024, 0.005), Sphere((0, 0.03, 2.085), 0.02), k=0.006)
     return p, mount
 
 
 def flame():
-    return Tube([(0, 0.0, 1.78), (0, -0.01, 1.84), (0, -0.0, 1.91), (0, 0.01, 1.97)], [0.055, 0.07, 0.04, 0.004], k=0.03)
+    return Tube([(0, 0.0, 1.79), (0, -0.01, 1.86), (0, -0.0, 1.94), (0, 0.01, 2.01)], [0.065, 0.08, 0.045, 0.004], k=0.03)
 
 
 def cape_d(P):
@@ -234,19 +241,19 @@ def sword_sdfs():
     def blade_fn(P):
         z = P[:, 2]
         t = np.clip((z - 0.12) / 0.95, 0, 1)
-        w = 0.03 * (1 - t) + 0.004 + 0.012 * np.sin(np.clip(t, 0, 1) * math.pi) * 0.0
-        w = np.where(t > 0.85, w * (1 - (t - 0.85) / 0.15) + 0.0005, w)
+        w = 0.042 * (1 - t * 0.55)
+        w = np.where(t > 0.82, w * (1 - (t - 0.82) / 0.18) + 0.0005, w)
         th = 0.0065 * (1 - 0.6 * t)
         dx = np.abs(P[:, 0]) - w
         dy = np.abs(P[:, 1]) - th * np.clip(1 - (np.abs(P[:, 0]) / np.maximum(w, 1e-4)) ** 2 * 0.6, 0.3, 1)
         dz = np.maximum(0.12 - z, z - 1.07)
         return np.maximum(np.maximum(dx * 0.9, dy), dz)
-    blade = Custom(blade_fn, (-0.04, -0.012, 0.1), (0.04, 0.012, 1.08))
-    fuller = Box((0, 0, 0.5), (0.006, 0.02, 0.33), 0.004)
+    blade = Custom(blade_fn, (-0.05, -0.012, 0.1), (0.05, 0.012, 1.08))
+    fuller = Box((0, 0, 0.48), (0.008, 0.02, 0.34), 0.005)
     blade = Sub(blade, Xform(fuller, np.diag([1, 1, 1]), (0, 0.0, 0.0)), 0.002)
-    guard = U(Tube([(-0.15, 0, 0.065), (-0.08, 0, 0.095), (0, 0, 0.105), (0.08, 0, 0.095), (0.15, 0, 0.065)],
-                   [0.012, 0.016, 0.02, 0.016, 0.012]),
-              Sphere((-0.155, 0, 0.062), 0.019), Sphere((0.155, 0, 0.062), 0.019),
+    guard = U(Tube([(-0.17, 0, 0.06), (-0.09, 0, 0.095), (0, 0, 0.105), (0.09, 0, 0.095), (0.17, 0, 0.06)],
+                   [0.013, 0.017, 0.022, 0.017, 0.013]),
+              Sphere((-0.175, 0, 0.056), 0.021), Sphere((0.175, 0, 0.056), 0.021),
               Ellipsoid((0, 0, 0.11), (0.03, 0.02, 0.035)), k=0.01)
     grip = Tube([(0, 0, -0.12), (0, 0, 0.0), (0, 0, 0.09)], [0.018, 0.021, 0.018])
     pommel = U(Ellipsoid((0, 0, -0.15), (0.034, 0.024, 0.038)), Capsule((0, 0, -0.13), (0, 0, -0.115), 0.016), k=0.008)
@@ -314,8 +321,8 @@ def build_shield(M, name='shield', bake_ident=None):
     if bake_ident:
         L.HI_GROUP = 'shield'
     body, rim, moon, handle = shield_sdfs()
-    o1 = L.part(name + '_body', body, 0.004, M['armor'], target=380)
-    o2 = L.part(name + '_rim', rim, 0.004, M['edge'], target=380)
+    o1 = L.part(name + '_body', body, 0.004, M['armor'], target=300)
+    o2 = L.part(name + '_rim', rim, 0.004, M['edge'], target=300)
     o3 = L.part(name + '_moon', moon, 0.003, M['moon'], target=260)
     o4 = L.part(name + '_handle', handle, 0.004, M['leather'], target=160)
     o = L.join([o1, o2, o3, o4], name)
@@ -332,12 +339,12 @@ def build_shield(M, name='shield', bake_ident=None):
 def build_character(M):
     L.HI_GROUP = 'body'
     P = {}
-    P['cuirass'] = L.part('cuirass', cuirass(), 0.006, M['armor'], target=1300)
+    P['cuirass'] = L.part('cuirass', cuirass(), 0.006, M['armor'], target=1200)
     P['cuirass_e'] = L.part('cuirass_e', cuirass_edges(), 0.004, M['edge'], target=500)
     P['gorget'] = L.part('gorget', gorget(), 0.005, M['armor'], target=380)
     P['fauld'] = L.part('fauld', fauld(), 0.005, M['armor'], target=550)
     P['helm'] = L.part('helm', helm(), 0.0035, M['armor'], target=1250, regions=[
-        (M['warm'], lambda X: U(SLIT_V, SLIT_H).eval(X) < 0.0035)])
+        (M['warm'], lambda X: U(SLIT_V, SLIT_H).eval(X) < 0.004)])
     P['helm_band'] = L.part('helm_band', helm_band(), 0.004, M['edge'], target=260)
     pl, mount = plume()
     P['plume'] = L.part('plume', pl, 0.005, M['plume'], target=650)
@@ -350,7 +357,7 @@ def build_character(M):
         s = 1 if sd == 'L' else -1
         pd, fl, _ = pauldron(sd)
         P['paul_' + sd] = L.part('paul_' + sd, U(pd, fl, k=0.012), 0.005, M['armor'], target=520)
-        P['paul_e_' + sd] = L.part('paul_e_' + sd, pauldron_edges(sd), 0.004, M['edge'], target=380)
+        P['paul_e_' + sd] = L.part('paul_e_' + sd, pauldron_edges(sd), 0.004, M['edge'], target=300)
         rere, cop, vamb, cuff = arm_plates(sd)
         P['rere_' + sd] = L.part('rere_' + sd, rere, 0.005, M['armor'], target=150)
         P['cop_' + sd] = L.part('cop_' + sd, cop, 0.004, M['edge'], target=200)

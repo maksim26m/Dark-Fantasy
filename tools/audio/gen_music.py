@@ -592,7 +592,7 @@ def jardines():
     s.track("pizz", "pizz", gain=1.0, rev=0.35, pan=0.25)
     s.track("str", "strings", gain=0.9, rev=0.55, attack=0.8, release=1.6)
     s.track("flute", "flute", gain=0.9, rev=0.5, pan=0.2, vib_c=11)
-    s.track("bass", "bass", gain=0.35, rev=0.25)
+    s.track("bass", "bass", gain=0.45, rev=0.25)
     bar = s.bar
 
     def waltz(b, prog, strg=True, hv=0.4):
@@ -601,6 +601,7 @@ def jardines():
             t = bar(b + i)
             s.add("pizz", t, 1, root, 0.65)
             s.add("pizz", t, 1, note(root) + 12, 0.35)
+            s.add("bass", t, 2.2, root, 0.55)
             s.chord("harp", t + 1, 1, V(ch), hv * 0.8, strum=0.03)
             s.chord("harp", t + 2, 1, V(ch), hv * 0.7, strum=0.03)
             if strg:
@@ -767,7 +768,7 @@ CM_MEL_B = "F4/2 E4/1 D4/1 C4/2 E4/2 G4/3 F4/1 E4/4 C4/2 E4/1 A4/1 C5/2 A4/2 G#4
 
 def castillo_mano():
     s = Song(52, 4, name="castillo_mano")
-    s.track("org", "organ", gain=0.9, rev=0.65, attack=0.25, release=1.2, bright=0.35)
+    s.track("org", "organ", gain=0.9, rev=0.65, attack=0.25, release=1.2, bright=0.6)
     s.track("solo", "organ", gain=1.2, rev=0.7, attack=0.08, release=0.8, bright=0.7, pan=0.15,
             stops=[(1, 1.0), (2, 0.4), (3, 0.25), (4, 0.15)])
     s.track("bassch", "choir", gain=1.6, rev=0.6, vowel="u", vtype="bass", attack=1.5, release=3.0)
@@ -806,7 +807,7 @@ def castillo_mano():
     s.seq("solo", bar(20), CM_MOT, 0.5, transpose=12)
     s.add("bell", bar(20), 8, "B3", 0.6)
     s.add("bell", bar(24), 8, "A3", 0.5)
-    return s, 28 * 4, {"ir": hall(6.5, 91, 0.35, 0.06), "warmth": 1.3}
+    return s, 28 * 4, {"ir": hall(6.5, 91, 0.4, 0.06), "warmth": 1.0}
 
 
 # ----------------------------------------------------------------------------

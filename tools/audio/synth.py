@@ -624,20 +624,28 @@ def trim(x: np.ndarray, thresh_db: float = -55.0, tail_db: float = -70.0,
 
 def export_ogg(path: str, x: np.ndarray, peak_db: float = -1.0, quality: int = 5,
                channels: int | None = None) -> float:
-    """Normaliza a peak_db y codifica a Ogg Vorbis con ffmpeg. Devuelve la duración."""
+    """Normaliza a peak_db y codifica a Ogg Vorbis con ffmpeg. Como Vorbis desplaza un
+    poco los picos, decodifica, mide y, si hace falta, reajusta y vuelve a codificar.
+    Devuelve la duración en segundos."""
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     if channels == 1:
         x = mono(x)
     elif channels == 2:
         x = stereo(x)
     x = normalize(np.nan_to_num(x), peak_db)
-    data = x.T if x.ndim == 2 else x
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
         tmp = tf.name
     try:
-        sf.write(tmp, data.astype(np.float32), SR, subtype="FLOAT")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-c:a", "libvorbis",
-                        "-q:a", str(quality), "-ar", str(SR), path], check=True)
+        for _ in range(3):
+            data = x.T if x.ndim == 2 else x
+            sf.write(tmp, data.astype(np.float32), SR, subtype="FLOAT")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-c:a", "libvorbis",
+                            "-q:a", str(quality), "-ar", str(SR), path], check=True)
+            dec, _ = sf.read(path, always_2d=True)
+            pk = 20 * np.log10(np.max(np.abs(dec)) + 1e-12)
+            if pk <= peak_db + 0.02:
+                break
+            x = x * dbamp(peak_db - pk - 0.03)
     finally:
         os.unlink(tmp)
     return x.shape[-1] / SR
