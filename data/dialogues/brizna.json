@@ -1,0 +1,55 @@
+{
+	"npc": "brizna",
+	"nombre": "Brizna",
+	"voz": "cartografo",
+	"entradas": [
+		{"condicion": "mision:hermanas_te=hecha", "ir": "despues"},
+		{"condicion": "mision:hermanas_te>=0", "ir": "mediar"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "Si vienes de parte de mi hermana, no estoy. Si no vienes de parte de nadie, hola. Soy Brizna. Recojo té. Exactamente cuarenta y dos hojas por bancal y noche. Ni una más. Las cuento.",
+			"opciones": [
+				{"texto": "¿Por qué no os habláis?", "ir": "porque"},
+				{"texto": "¿Cuarenta y dos?", "ir": "cuarenta"}
+			]
+		},
+		"cuarenta": {
+			"texto": "Cuarenta y dos. Si coges cuarenta y tres, el bancal se queda triste. Si coges cuarenta y una, se queda inquieto. Las plantas son muy suyas. Como las hermanas.",
+			"opciones": [
+				{"texto": "¿Por qué no os habláis?", "ir": "porque"}
+			]
+		},
+		"porque": {
+			"texto": "Por la Hoja del Alba. Es mía. La regué yo. Doscientos años regándola con una regadera de cobre, en el bancal más alto. Nube solo la miró. Mirar no es regar. Y además, Nube ronca.",
+			"opciones": [
+				{"texto": "Nube dice que tú roncas.", "ir": "ronca"}
+			]
+		},
+		"mediar": {
+			"texto": "Te ha mandado Nube, ¿verdad? Se nota. Tienes cara de hermana pequeña que hace de mensajera. ¿Qué dice? ¿Que ronco? Respiro fuerte. Es distinto.",
+			"opciones": [
+				{"texto": "Dice que si os llevo la hoja a las dos…", "ir": "propuesta", "efecto": "mision:hermanas_te=1"},
+				{"texto": "¿Por qué no os habláis?", "ir": "porque"}
+			]
+		},
+		"ronca": {
+			"texto": "¿Eso dice? Qué cara. Ella sí que ronca. Ronca como la tetera grande. Pregúntale a cualquiera de las terrazas: «¿Quién ronca?», y te dirán: «Las dos». Bueno. Eso te dirán. Pero ella más.",
+			"opciones": [
+				{"texto": "¿Y si os llevo la hoja a las dos?", "ir": "propuesta", "efecto": "mision:hermanas_te=0;mision:hermanas_te=1"}
+			]
+		},
+		"propuesta": {
+			"texto": "(Brizna deja de contar hojas. Se queda con la cuarenta y dos en la mano.) ¿A las dos? Si la coges tú, no es de ninguna. … Bueno. Vale. Pero tráela cuando estemos las dos mirando. Y no subas por el Puente de las Mil Cintas corriendo, que se enredan. Hay que pisar solo las cintas azules.",
+			"opciones": [
+				{"texto": "Iré con cuidado.", "ir": "fin"}
+			]
+		},
+		"despues": {
+			"texto": "Cuarenta y dos hojas por bancal. Veintiuna yo, veintiuna ella. Nos encontramos en el medio. Es mucho más rápido, la verdad. No se lo digas a Nube, que se pondrá contenta y le dará por hablar.",
+			"opciones": [
+				{"texto": "Adiós, Brizna.", "ir": "fin"}
+			]
+		}
+	}
+}
