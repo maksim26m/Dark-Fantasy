@@ -1,0 +1,107 @@
+{
+	"npc": "abuela_rizo",
+	"nombre": "Abuela Rizo",
+	"voz": "bruja",
+	"tienda": {"tipo": "objetos", "articulos": ["seta_rubi", "seta_fosfo", "campanilla_lunar", "ala_mariposa", "musgo_plateado", "tonico_rocio"]},
+	"entradas": [
+		{"condicion": "mision:polilla_reina>=2;!mision:polilla_reina=hecha", "ir": "polilla_vencida"},
+		{"condicion": "flag:rizo_conocida", "ir": "menu"},
+		{"condicion": "personaje:bruja", "ir": "inicio_bruja"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "¿Quién anda pisándome las setas? Ah, alguien de fuera. Pasa, cielo, pero mira dónde pones los pies: esa de ahí es mi prima. Soy Abuela Rizo. Recojo setas desde antes de que las setas fueran tan grandes.",
+			"opciones": [
+				{"texto": "Encantado de conocerte, abuela.", "ir": "menu", "efecto": "flag:rizo_conocida"}
+			]
+		},
+		"inicio_bruja": {
+			"texto": "Vaya. Una colega de caldero. Huelo el barro de la ciénaga desde aquí. Pasa, niña, y no me mires así las setas, que son mías. Soy Abuela Rizo. Tú ya sabes que entre brujas las recetas no se regalan: se cambian.",
+			"opciones": [
+				{"texto": "Lo sé, abuela.", "ir": "menu", "efecto": "flag:rizo_conocida"}
+			]
+		},
+		"menu": {
+			"texto": "¿Qué se te ofrece, cielo? Tengo setas, tengo recetas y tengo paciencia, aunque esto último solo para quien la merece.",
+			"opciones": [
+				{"texto": "¿Me enseñas recetas?", "ir": "recetas", "condicion": "mision:recetario_abuela_rizo<0"},
+				{"texto": "Traigo las alas de mariposa.", "ir": "entrega_alas", "condicion": "mision:recetario_abuela_rizo=0;item:ala_mariposa>=5"},
+				{"texto": "Traigo los dientes de duende.", "ir": "entrega_dientes", "condicion": "mision:recetario_abuela_rizo=1;item:diente_duende>=3"},
+				{"texto": "Traigo un hueso cantor.", "ir": "entrega_hueso", "condicion": "mision:recetario_abuela_rizo=2;item:hueso_cantor"},
+				{"texto": "¿Qué me tocaba traerte?", "ir": "recordar", "condicion": "mision:recetario_abuela_rizo>=0;!mision:recetario_abuela_rizo=hecha"},
+				{"texto": "¿Qué es ese ruido de alas?", "ir": "polilla", "condicion": "mision:polilla_reina<0"},
+				{"texto": "Véndeme ingredientes.", "ir": "fin", "efecto": "tienda"},
+				{"texto": "¿Dónde crece cada cosa?", "ir": "donde"},
+				{"texto": "Adiós, abuela.", "ir": "fin"}
+			]
+		},
+		"recetas": {
+			"texto": "Las recetas no se regalan, cielo. Se cambian. Como los cromos. Tú me traes lo que me falta y yo te digo lo que sé. Tres encargos, tres recetas. Y si las cumples todas, un beso. Ya verás qué beso.",
+			"opciones": [
+				{"texto": "Trato hecho.", "ir": "encargo_alas", "efecto": "mision:recetario_abuela_rizo=0"},
+				{"texto": "Ahora no.", "ir": "menu"}
+			]
+		},
+		"encargo_alas": {
+			"texto": "Primero, cinco alas de mariposa nocturna. Están en la Fuente de las Mariposas, en el agua, sueltas. Las mariposas no las pierden, ¿eh? Llegan así, ya caídas. No preguntes de dónde. Yo tampoco pregunto.",
+			"opciones": [
+				{"texto": "Volveré con ellas.", "ir": "fin"}
+			]
+		},
+		"entrega_alas": {
+			"texto": "Cinco. Bien contadas. Mira: diente de duende y ala de mariposa. Lo que muerde pequeño con lo que no pesa nada. Encoge. Encoge mucho. Y lo encogido chilla, que es lo más gracioso. Ahora tráeme tres dientes de duende. Los duendes los pierden riéndose. Hazlos reír.",
+			"opciones": [
+				{"texto": "¿Cómo hago reír a un duende?", "ir": "reir_duende", "efecto": "quitar:ala_mariposa:5;receta:frasco_menguante;mision:recetario_abuela_rizo=1"}
+			]
+		},
+		"reir_duende": {
+			"texto": "Con cualquier cosa. Tropiézate delante de ellos. Ponte una rana en la cabeza. Duérmelos y hazles cosquillas en los pies: se ríen en sueños y se les caen los dientes en la almohada. Bueno, en el barro. No tienen almohada.",
+			"opciones": [
+				{"texto": "Entendido.", "ir": "fin"}
+			]
+		},
+		"entrega_dientes": {
+			"texto": "Ay, qué dientecitos. Todavía se ríen. Escucha: que el duende muerda la seta caliente. Diente de duende y seta rubí. Eso huele a lo que huele. Es muy útil. No me preguntes para qué lo quiero yo. Ahora, el último: un hueso cantor del Cementerio Risueño, al este. Los esqueletos lo regalan si bailas con ellos.",
+			"opciones": [
+				{"texto": "Iré a bailar.", "ir": "fin", "efecto": "quitar:diente_duende:3;receta:frasco_hedor;mision:recetario_abuela_rizo=2"}
+			]
+		},
+		"entrega_hueso": {
+			"texto": "(Abuela Rizo sopla el hueso. Silba. Se le saltan las lágrimas.) Así silbaba mi marido. Exactamente así, como una tetera triste. Toma, cielo. Lo que canta, lo que alumbra y lo que late: hueso cantor, pétalo estelar y seta rubí. Tres cosas que no dejan dormir. Esa es la vigilia. No la tomes por gusto, que luego no hay quien te acueste.",
+			"opciones": [
+				{"texto": "Gracias, abuela.", "ir": "beso", "efecto": "quitar:hueso_cantor:1;receta:filtro_vigilia;mision:recetario_abuela_rizo=hecha"}
+			]
+		},
+		"beso": {
+			"texto": "(Te da un beso en la frente. Huele a seta, a tierra mojada y a algo dulce que no sabes nombrar.) Ya está. Ahora vete, que se me va a enfriar la cesta.",
+			"opciones": [
+				{"texto": "Adiós, abuela.", "ir": "fin"}
+			]
+		},
+		"recordar": {
+			"texto": "¿Ya se te ha olvidado? Qué cabeza. Alas de mariposa de la fuente, cinco; luego tres dientes de duende; y al final un hueso cantor del cementerio. En ese orden, que si no, no vale.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"polilla": {
+			"texto": "La Reina. La Polilla Reina, en su nido, en lo más hondo del bosque, al suroeste. No es mala, cielo. Solo quiere tu luz. Todas las polillas quieren una luz, y ella la quiere grande. Si vas, lleva el candil apagado, o te seguirá hasta casa. Y si quieres vencerla, juega con los faroles del nido: se va donde hay luz.",
+			"opciones": [
+				{"texto": "Iré a verla.", "ir": "fin", "efecto": "mision:polilla_reina=0"},
+				{"texto": "Mejor no.", "ir": "menu"}
+			]
+		},
+		"polilla_vencida": {
+			"texto": "¿Has visto a la Reina? Hueles a su polvo. Y traes un ala del tamaño de mi mantel. No te preocupes, que le crecerá otra. Les crecen siempre. Por eso las polillas no tienen miedo de nada, salvo de la oscuridad. Te doy un poco de polvo de sus alas, que a mí me sobra.",
+			"opciones": [
+				{"texto": "Gracias, abuela.", "ir": "menu", "efecto": "mision:polilla_reina=hecha"}
+			]
+		},
+		"donde": {
+			"texto": "La seta rubí, en los tocones tibios. La fosfo, donde hay humedad y oscuridad: la ciénaga, las grutas. La campanilla, en la pradera que suena, aquí al lado. El musgo plateado, en la cara norte de las piedras del valle de los gigantes. Y el pétalo estelar cae de las rosas negras de los jardines cuando pasa una estrella fugaz. Hay que tener paciencia y mirar arriba.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		}
+	}
+}
