@@ -1,79 +1,89 @@
-# DUERMEVELA — Instrucciones para Claude (léelo entero antes de hacer nada)
+# Instrucciones para Claude: lo que el usuario quiere (léelo entero antes de empezar)
 
-## Quién es el usuario y cómo trabajar con él
-- **Idioma:** habla SIEMPRE en español, sin cambiar de idioma a mitad de tarea (es su preferencia explícita). Los términos técnicos en inglés están bien. El código lleva identificadores en inglés y comentarios en español.
-- **Ritmo:** quiere el MAYOR resultado posible, no rapidez. Tiene un mes. "Trabaja muchísimo en cada detalle, dame el juego bastante después." Nada a medias, nada de placeholders olvidados.
-- **Decisiones:** pregúntale solo lo que de verdad cambie el estilo del juego. El resto lo decides tú como director creativo y técnico.
-- **Agentes:** puedes usar varios agentes en paralelo si de verdad conviene, con tareas y carpetas bien separadas para que no se mezcle la información.
+Este repo empieza casi vacío a propósito. Solo contiene lo que el usuario dijo en un chat anterior sobre su estilo y sus decisiones, para no tener que repetirlo. **Todo lo demás lo construyes tú desde cero y mejor.** El historial de git guarda un intento anterior (modelos, música, mundo, prototipo en Godot), pero el usuario lo descartó. No lo recuperes salvo que te lo pida.
 
-## El juego
-**DUERMEVELA**, una aventura de mundo abierto GIGANTE en estética "dark fantasy" nostálgica: el CGI de fantasía de los 90/2000, noche eterna azul-violeta, luna con cara de calavera que sonríe, setas que brillan, gnomos, duendes y magos. Es un cuento onírico y caprichoso con inquietud ligera, sin gore ni sustos.
+## Cómo trabajar con el usuario
+- **Idioma:** habla SIEMPRE en español, sin cambiar de idioma a mitad de tarea (lo pidió explícitamente). Los términos técnicos en inglés están bien.
+- **Tiempo:** quiere el MAYOR resultado posible, no rapidez. Tiene un mes. "Trabaja muchísimo en cada detalle, dame el juego bastante después." Nada a medias.
+- **Ojo para el detalle:** se fija mucho. Detectó una luna "girada" en una vista previa. **Revisa cada captura con lupa antes de enseñarla** (orientación, simetría, que nada flote ni esté torcido).
+- **Preguntas:** hazle solo las que de verdad cambien el estilo del juego. El resto decídelo tú como director.
+- **Agentes:** puedes usar varios en paralelo si conviene, con tareas bien separadas.
+- **Aprobación:** antes de producir algo en serie (modelos, música, biomas), enséñale UNA prueba y espera su visto bueno. Ya rechazó dos cosas producidas en serie sin consultar.
 
-Documentos (la fuente de verdad):
-- `docs/GDD.md`: diseño completo (pilares, estética con paleta en hex, 4 Soñadores jugables, combate de sortilegio, alquimia, UI, ajustes, Caja de Música).
-- `docs/MUNDO.md`: el mundo de 8×8 km, sus 25 regiones, las 7 Brasas, más de 330 puntos de interés, encuentros y rarezas.
-- `docs/TECH.md`: convenciones de assets (orientación, huesos, nombres de material, carpetas, audio).
-- `docs/INVESTIGACION.md`: resumen de la investigación sobre la estética y el diseño de juego.
-- **`docs/ESTRELLA_POLAR.md`: las 2 referencias FAVORITAS del usuario (luna de purpurina y camino de tormenta). Mandan sobre todo lo demás en lo visual.**
-- `docs/CIELO.md`: especificación OBLIGATORIA del cielo. El primero era un fallo: plano y apagado comparado con las referencias.
-- `docs/referencias/`: fotogramas de los vídeos de referencia del usuario. **Compara cada captura con ellos.**
-- `docs/MUSICA.md`: la música sintetizada NO le convence. Lo único salvable es el tema principal hacia el 2:18 (coro, caja de música, misterio en dórico). Sigue el plan de ese documento.
-- `docs/ARQUITECTURA_UNREAL.md`: cómo se traduce cada sistema del GDD a clases y plugins de Unreal (síguelo).
-- `docs/GUION.md` y `data/*.json`: historia, diálogos, misiones, lore, objetos, recetas y bestiario.
-- `Unreal/LEEME.md`: primer arranque del proyecto Unreal (compilar, importar assets y montar el terreno).
+## El juego que quiere
+- **Género:** un juego de **AVENTURA**. Ir por ahí, **explorar y ver muchísimas cosas raras**.
+- **Estética:** dark fantasy en su variante **nostálgica**: el CGI de fantasía de finales de los 90 y principios de los 2000, onírico. **No** el grimdark de Dark Souls o Berserk. Lo describe como "ese sentimiento que muchísimas personas sienten como nostalgia y no saben explicar".
+- **Tono:** **cuento onírico** con un punto **caprichoso**: maravilla con una inquietud ligera, nada de gore ni sustos.
+- **El estilo dark fantasy debe estar en TODO:** lo visual, la jugabilidad (cómo se juega y qué se hace), los menús, la interfaz y el sonido. Tú eres el creador y debes adaptar tu forma de crear a ese sentimiento.
+- **Mundo abierto GIGANTE** con **muchísimos sitios**: pantanos, bosques, zonas abiertas… y todo lo demás. Los ejemplos que da son solo para describir lo que quiere; **no te bases en ellos, inventa**.
+- **Visualmente debe disfrutarse de verdad.**
+- **Combate:**
+  - solo **al llegar a ciertos lugares**;
+  - con estilo dark fantasy, **no un combate normal de golpes**. Su ejemplo, que no es una petición: "tirar pociones al brujo";
+  - mientras paseas hay **una probabilidad ligera de encuentros aleatorios**, como una pandilla de enanos verdes raros o esqueletos.
+- **Personajes:** se **elige al empezar**, y cada uno tiene **jugabilidad realmente distinta**: utilidades, tamaño (por dónde puede pasar), más vida, más protección, más velocidad…
+- **Cámara:** **primera y tercera persona**, que se cambian en Ajustes.
+- **Animaciones:** nada estático, pero **no realistas**. Su ejemplo: una capa que se mueve con el aire, pero no como en la vida real, sino con un movimiento "medio minimalista, como dark fantasy". Hay que cuidar este tipo de detalles.
+- **Playlists dentro del juego:** el usuario pasará sus canciones más adelante para meterlas.
+- **Plataforma:** **solo PC**, con **teclado y ratón y mando**. Un **juegazo de verdad**, nunca de navegador.
 
-## Decisiones firmes del usuario
-1. **Aventura de exploración** en un mundo abierto **gigante con muchísimos sitios**, muchos biomas (inventados, no copiados de sus ejemplos) y algo que mirar en todas partes.
-2. **Combate solo en ciertos lugares** y en **encuentros aleatorios** al pasear (pandillas raras). Es un combate "de sortilegio": pociones, maldiciones, rituales e ingenio, no solo golpes.
-3. **4 personajes a elegir**, cada uno con jugabilidad realmente distinta (tamaño, vida, defensa, velocidad, rutas, utilidades): el Peregrino, el Caballero Hueco, Pimpollo el Gnomo y Nerea la Bruja.
-4. **Primera y tercera persona**, que se cambian en Ajustes y con una tecla.
-5. **Animación estilizada, no realista**: stop-motion a unos 12 fps en personajes y movimiento secundario minimalista en capas, barbas y gorros.
-6. **Juego de PC de verdad** (.exe), con **teclado + ratón y mando**. NO navegador.
-7. **Caja de Música**: playlists dentro del juego. El usuario pasará sus canciones más adelante y se cargan desde la carpeta `musica/`.
-8. **Todo el juego** (menús incluidos) en el estilo dark fantasy.
+## Motor y PC
+- **Motor:** **Unreal Engine 5.9**, elección del usuario.
+- **PC:** RTX 5080, Ryzen 7 9800X3D y 32 GB de DDR5-6000 CL30. Es muy potente.
+- **Instalado:** UE 5.9, Visual Studio 2022, Git + Git LFS y la app de Claude.
+- **Repo:** `maksim26m/Dark-Fantasy`, clonado en `C:\Juegos\Dark-Fantasy`.
 
-## Motor
-- **El usuario quiere Unreal Engine 5.9.** Unreal solo puede correr en SU PC (tiene GPU), no en un contenedor de la nube.
-- **PC del usuario (confirmado):** RTX 5080, Ryzen 7 9800X3D, 32 GB DDR5-6000 CL30. Es potente: Lumen, Nanite, sombras virtuales y vegetación densa sin miedo; objetivo de 1440p/4K a 60 fps o más en Épico.
-- **Ya ha instalado:** UE 5.9, Visual Studio 2022, Git + Git LFS y la app de escritorio de Claude.
-- **Si eres una sesión LOCAL en el PC del usuario,** tu trabajo es montar el proyecto Unreal siguiendo el "Plan Unreal" de abajo.
-- **Prototipo Godot 4.7:** existe en `src/`, `scenes/` y `project.godot`. Es la alternativa si Unreal no fuera viable. No lo borres sin preguntar.
+## Referencias visuales (`docs/referencias/`)
+Hay dos vídeos de TikTok, de los que se guardan fotogramas:
+- **Luna-calavera con purpurina** que sonríe, rodeada de mariposas de luz y destellos de 4 puntas.
+- **Mago removiendo un caldero** entre setas que brillan.
+- **Montaña con un ojo verde gigante** que parpadea.
+- **Mago caminando de espaldas** por un camino brillante entre setas gigantes, bajo una luna llena.
+- **Caballero con armadura** sentado.
+- **Castillo sobre una mano de piedra gigante.**
+- **Círculo ritual** con fuego azul y goblins.
+- **Cara de mago gigante en el cielo.**
+- **Gnomo de gorro rojo** entre amanitas.
+- **Ojos enormes en el cielo** sobre pirámides arcoíris en un mar de nubes.
+- **Ciénaga turquesa** con gnomos y un duende.
+- **Sol con cara somnolienta.**
+- **Rey-demonio azul con corona.**
+- **Camino de luz cian** con tormenta violeta.
+- **Espiral galáctica** con un sol de cara roja.
 
-## Plan Unreal (para la sesión local)
-1. **Proyecto:** `Unreal/Duermevela/Duermevela.uproject`, plantilla Blank en C++. Módulo C++ `Duermevela`.
-2. **Plugins:** PCG, Water, Niagara, Python Editor Script Plugin, Editor Scripting Utilities, Remote Control API, Movie Render Queue, Interchange (importación glTF), Gameplay Abilities (GAS) y Enhanced Input.
-3. **Mundo:** World Partition. El terreno se crea con Landscape desde `assets/world/` (heightmap de 16 bits, que genera `tools/terrain/`). Los biomas son capas de material de Landscape más grafos PCG por región, con densidad desde los mapas de bioma.
-4. **Importación de assets por script de Python** (`Unreal/Scripts/import_assets.py`): los glb de `assets/models/` (Interchange), los ogg de `assets/audio/` y las texturas. **Content/ se regenera con scripts**; no subas a git uassets grandes que puedan regenerarse.
-5. **Jugabilidad en C++:**
-   - personajes con `ACharacter` y un componente por Soñador;
-   - GAS para atributos (Vida, Éter), hechizos, pociones y estados;
-   - Enhanced Input con contextos de teclado y mando reasignables;
-   - cámara de 1.ª y 3.ª persona;
-   - IA con StateTree o Behavior Tree;
-   - guardado con `USaveGame`.
-6. **Animación:** procedural (AnimInstance en C++ o Control Rig) con tiempo escalonado de 12 fps. El movimiento secundario usa resortes muestreados al mismo ritmo.
-7. **Verificación:** compila por línea de comandos (UnrealBuildTool / `Build.bat`), construye niveles con `UnrealEditor-Cmd.exe <uproject> -run=pythonscript -script=<script>`, lanza el juego con `-game` y saca capturas (`HighResShot`, Movie Render Queue). **Mira siempre las capturas antes de dar algo por bueno.**
-8. **Empaquetado:** `RunUAT BuildCookRun` para generar el .exe de Windows.
+Son referencias del estilo, no del contenido: no hay que copiarlas.
 
-## ⚠️ Modelos 3D: RECHAZADOS por el usuario
-Los modelos de `assets/models/` (hechos por script en Blender) **NO se parecen a sus referencias**: tienen un aspecto de dibujos animados. Úsalos solo como provisionales o para medidas, nunca como finales. Hay que rehacerlos en la sesión de Unreal con el aspecto de las referencias:
-- un CGI de fantasía rico y casi pictórico, con texturas detalladas;
-- iluminación nocturna azul-violeta, brillos y materiales con profundidad;
-- criaturas de proporciones creíbles, no de juguete.
+### ⭐ Sus dos FAVORITAS (mandan sobre todo lo visual)
+`FAVORITA_1_luna_purpurina.png` y `FAVORITA_2_camino_tormenta.png`. Lo que dijo y lo que se ve en ellas:
 
-Antes de producir en serie, enséñale al usuario una prueba de un solo modelo y espera su aprobación.
+1. **La luna de purpurina.**
+   - Luna creciente de **purpurina iridiscente** (reflejos de arcoíris, como lentejuelas) con una cara de sonrisa enorme y dientes que brillan.
+   - Decenas de destellos de 4 puntas y mariposas de luz.
+   - **Fíjate también en el ambiente**, que según él "es brutal":
+     - el **bosque con muchísima variedad** (coníferas, hoja ancha, troncos con musgo, helechos, arbustos, hierba alta);
+     - **flores rojas, amarillas y violetas en primer plano**, el único color cálido;
+     - **setas blancas que brillan** y **niebla blanca luminosa** baja;
+     - un **camino de tierra** que se mete en el bosque;
+     - un **muro de árboles altos** que casi tapa un cielo azul noche;
+     - **contraste extremo**: negros profundos y destellos blancos con bloom.
+   - **La vegetación es detallada y casi realista** (render de fantasía tipo principios de los 2000), **no cartoon**. La magia viene de la luz.
+2. **El camino de la tormenta.**
+   - El suelo es un **camino de luz líquida cian/turquesa** que ilumina desde abajo.
+   - **Cielo violeta eléctrico con rayos.**
+   - **Siluetas negras recortadas:** árboles retorcidos, casitas, murciélagos, cadenas con faroles rojos.
+   - **Mago de espaldas** en tercera persona, caminando hacia el fondo.
+   - Pocos colores muy saturados: violeta, cian y negro, con un acento rojo.
 
-## Pipeline de assets (independiente del motor)
-- **Modelos:** scripts de Blender 5.3 en `tools/blender/{characters,creatures,env,landmarks}/` exportan .glb a `assets/models/`. Las previews están en `tools/blender/previews/`. El visor es `tools/preview/preview.sh` (Godot, para revisar con luz lunar).
-- **Audio:** síntesis en Python (`tools/audio/`), que exporta .ogg a `assets/audio/{music,amb,sfx,voice}`.
-- **Texturas:** CC0 de Poly Haven (`tools/textures/fetch_polyhaven.py`) en `assets/textures/ph/`.
-- **Fuentes:** OFL de Google Fonts en `assets/fonts/`.
-- **Mundo:** `tools/terrain/generate_world.py`, con datos en `data/regions.json` y `data/pois.json`.
-- **Datos del juego** (objetos, recetas, enemigos, diálogos, misiones, lore): JSON en `data/`, en español.
+## El cielo: "una de las partes más importantes del juego"
+- Debe ser como el de sus referencias: **un personaje**. Saturado, lleno de detalle (nubes grandes iluminadas, estrellas gordas con destellos, la luna, ojos, rayos, espirales…), **nunca vacío ni apagado**.
+- **No puede ser el mismo en todas partes:** tiene que **ir cambiando poco a poco según dónde te encuentres**, y además con el progreso, la fase de la luna y los eventos. Las transiciones son lentas y oníricas.
+- **Tiene que ser muy completo.**
+- El primer cielo que se le enseñó (un degradado violeta apagado con nubes finas) le pareció mal comparado con las referencias.
 
-## Git
-- Repo privado en GitHub (el usuario lo facilitará). Usa Git LFS para binarios grandes (ver `.gitattributes`).
-- Mensajes de commit en español.
-
-## Estado actual
-Ver `docs/PROGRESO.md`, que se actualiza al final de cada bloque de trabajo.
+## Lo que ya rechazó (no lo repitas)
+- **Modelos 3D con aspecto de dibujos animados** (colores planos, proporciones de juguete, formas lisas): "no se asimilan a lo que yo quiero en dark fantasy, esto no es como en mis referencias".
+- **Música sintetizada con instrumentos de sintetizador simples:** "no me convence ninguno".
+  - Lo único que salvó fue **un fragmento** (el tema principal, hacia el minuto 2:18): una sección lenta y misteriosa en modo dórico, con **coro etéreo "aah"**, **arpegios de caja de música**, **campanitas de cristal**, una campana grave y un pad cálido, justo antes de un clímax suave del coro.
+  - Esa es la dirección musical, pero **con sonido de calidad real**.
+- **Un cielo realista apagado y plano.**
+- **Una vista de prueba con el modelo torcido:** revisa la orientación siempre.

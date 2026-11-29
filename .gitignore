@@ -1,15 +1,7 @@
-.godot/
-*.import.tmp
-/export/
-/build/
-__pycache__/
-*.blend1
-/tools/**/out/
-# Generados y reproducibles con scripts (no ocupar cuota de LFS)
-/assets/textures/terrain_albedo.png
-/assets/textures/terrain_normal.png
-/assets/world/height.r32
-/assets/world/splat.png
-/assets/world8k/height_*
-/assets/world8k/capas/
-/assets/world8k_check/
+# Unreal
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+*.sln
+.vs/
