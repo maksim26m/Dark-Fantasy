@@ -716,6 +716,7 @@ def descubrir_lugar(rng, v):
 def puerta_crujido(rng, v):
     c = creak(1.2 + 0.3 * v, rng, 25 + 5 * v, 60, (220, 520, 1200), 0.6)
     c = c / (np.max(np.abs(c)) + 1e-9)
+    c = np.tanh(3.0 * c) / np.tanh(3.0)  # más cuerpo: el crujido es muy impulsivo
     lt = noise_burst(ns(0.05), 2500, 1.5, 0.006, rng)
     lt = lt / (np.max(np.abs(lt)) + 1e-9) * 0.25
     y = mix((lt, 0), (c, 0.05))

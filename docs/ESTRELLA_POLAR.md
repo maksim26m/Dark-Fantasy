@@ -15,6 +15,33 @@ Son `docs/referencias/FAVORITA_1_luna_purpurina.png` y `docs/referencias/FAVORIT
   - niebla blanca baja que brilla a la izquierda.
 - **Contraste extremo:** zonas casi negras junto a destellos blancos puros con bloom fuerte.
 
+### El AMBIENTE de la Favorita 1 ("brutal", según el usuario)
+No es solo la luna: **el bosque que la rodea** es lo que hace la escena. Así hay que construir los bosques:
+- **Capas de profundidad muy marcadas:**
+  1. **Primer plano:** cama de flores muy densa (rojas, amarillas, violetas, rosas) con hojas verdes oscuras. Es el único color cálido de la imagen.
+  2. **Plano medio:** setas blancas que brillan, de varios tamaños, con sombrero ancho y algunas con láminas que emiten luz azulada. Una **niebla blanca baja y luminosa** sale de entre los arbustos y brilla con bloom.
+  3. **Camino de tierra** que se pierde hacia el fondo entre los árboles: invita a entrar.
+  4. **Fondo:** muros de árboles altísimos y variados que casi tapan el cielo, dejando huecos.
+- **Mucha variedad de vegetación en el mismo encuadre, nunca un bosque de un solo árbol:**
+  - **Árboles:** coníferas oscuras, árboles de hoja ancha, troncos gruesos con musgo y pinos altos en silueta.
+  - **Plantas bajas:** helechos, arbustos redondos, hiedra, hierba alta, flores silvestres y setas en racimos.
+- **Aspecto:** vegetación **detallada y casi realista** (texturas ricas, hojas de verdad, como un render de fantasía de principios de los 2000 tipo Oblivion o Fable, pero de noche). **No cartoon ni low-poly liso.** La magia viene de la luz (destellos, niebla brillante, setas que brillan, purpurina), no de simplificar las formas.
+- **Luz:**
+  - **Clave fría:** luna azul-violeta desde arriba.
+  - **Rellenos que brillan:** setas, niebla y destellos.
+  - **Sombras:** casi negras, verde-azuladas.
+  - **Atmósfera:** el aire está lleno: destellos flotando, mariposas de luz y niebla, siempre algo moviéndose.
+- **Cielo visto desde el bosque:** azul noche profundo entre las copas, con algunas estrellas y la luna asomando enorme por encima de la línea de árboles.
+
+**Regla para TODOS los bosques del juego** (Añil, Juguetes, Arboleda, Gigantes, Jardines…):
+- composición en capas: flores delante, setas y niebla en medio, camino y muro de árboles al fondo;
+- al menos **6–10 especies vegetales distintas** por zona;
+- densidad alta;
+- elementos que brillan repartidos;
+- partículas en el aire.
+
+**Fuente de assets en Unreal:** para lograr este nivel de vegetación hay que usar **bibliotecas de vegetación de alta calidad** (Fab/Quixel Megascans, packs de bosque gratuitos de Fab) o PCG con buenos assets. Los modelos por script no llegan a este nivel. Después se ajustan con nuestros materiales: tinte nocturno, brillos, purpurina y viento escalonado.
+
 ## Favorita 2: el camino de la tormenta
 - **El camino de energía:** el suelo es un camino de **cáusticas cian/turquesa luminosas** (manchas de luz líquida, como luz bajo el agua) que guía hacia el fondo. Es **la luz principal de la escena**: ilumina desde abajo.
 - **Cielo de tormenta:** violeta eléctrico saturado, con nubes iluminadas desde dentro y **rayos morados** que se ramifican.
