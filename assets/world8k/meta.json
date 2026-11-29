@@ -4,11 +4,11 @@
  "extension_m": 8128.0,
  "origen_centro": true,
  "altura_min_m": -351.5215148925781,
- "altura_max_m": 838.8729248046875,
+ "altura_max_m": 839.3895874023438,
  "unreal": {
   "escala_xy": 100.0,
-  "escala_z": 232.4989140033722,
-  "z_location_cm": 24367.57049560547,
+  "escala_z": 232.59982466697693,
+  "z_location_cm": 24393.40362548828,
   "nota": "Importar height_8129.png como Landscape 8129x8129; Location Z = z_location_cm; Scale = (100,100,escala_z)"
  },
  "nivel_nubes_m": -180.0,

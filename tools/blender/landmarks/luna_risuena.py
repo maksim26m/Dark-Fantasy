@@ -1,18 +1,26 @@
-"""luna_risuena.py - La Luna Risuena: luna creciente con cara de calavera sonriente.
+"""luna_risuena.py - La Luna Risuena: creciente con cara de calavera risuena DE PERFIL.
 
 Genera assets/models/landmarks/luna_risuena.glb
 Ejecutar: blender -b --python tools/blender/landmarks/luna_risuena.py
+          (LM_NOBAKE=1 salta el horneado de texturas para iterar la forma)
 
-Diseno: creciente con los cuernos hacia arriba (la propia forma ya es una
-sonrisa). La cara ocupa la parte gruesa central: frente en el borde interior,
-barbilla en el borde exterior, y la sonrisa sigue la curva exterior.
-Mira hacia -Y. ~10 m de ancho; el juego la escala.
+Diseno ("hombre en la luna" clasico): creciente derecho, con el lomo convexo a la
+izquierda (-X) y los cuernos hacia la derecha. La cara ocupa el borde interior
+concavo, de perfil y algo girada hacia el espectador (-Y): frente abultada, nariz
+ganchuda, pomulos, barbilla puntiaguda que se curva hacia la nariz y una sonrisa de
+oreja a oreja con dientes que brillan tenue. Cuencas hundidas y oscuras con iris
+ambar. ~10 m de alto, centrada en X; el juego la escala. Mira hacia -Y.
+
+Textura horneada (Cycles): piedra lavanda con crateres, polvo, purpurina fina y
+cuencas/boca oscurecidas (mascara por vertice + oclusion).
 
 Objetos:
-  luna   cuerpo (stone lavanda + stone.001 oscuro en cuencas + stone.002 craters)
-  teeth  dientes (glow_blue suave)
-  eye_L / eye_R   globos oculares (pivote = centro del ojo; mirar = rotar)
-  lid_L / lid_R   parpados superiores (pivote = centro del ojo; cerrar = +X)
+  luna          cuerpo (stone, textura horneada)
+  teeth         dientes (glow_blue suave)
+  eye_R         ojo cercano (lado -Y); eye_L ojo lejano (junto al perfil)
+  lid_R, lid_L  parpados superiores. Pivote = centro del ojo. Ojos y parpados llevan
+                un giro en Z (yaw) para encarar su cuenca; parpadear = rotar en el eje
+                X LOCAL (+85 grados cierra). Los ojos miran por su -Y local.
 """
 import os
 import sys
@@ -22,122 +30,145 @@ from lib_lm import *  # noqa
 reset(7)
 
 # ------------------------------------------------------------------ materiales
-defmat('stone', '#c9c3ec', rough=0.9)          # superficie lunar lavanda palida
-defmat('stone.001', '#3e3470', rough=0.95)     # interior de cuencas/nariz/boca
-defmat('eye', '#f4ecf2', rough=0.2)            # esclerotica
-defmat('eye.001', '#170f2e', rough=0.15)       # pupila
-defmat('glow_warm', '#ffb43a', emit='#ffae33', strength=4.0)   # iris ambar
-defmat('glow_blue', '#d6dcff', emit='#8fb0ff', strength=0.9)   # dientes tenues
+proc_rock('stone', '#cbc5ee', dark='#a49dd4', light='#ebe7fc', scale=1.3, cracks=0.15,
+          dirt='#3d3378', dirt_amt=0.85, specks=0.06, speck_col='#ffffff', craters=1.0,
+          bump=0.45, mask=('lm_mask', '#251c4d', 1.0), grain=0.22, blotch='#b3abe0', ao_dist=0.9)
+defmat('eye', '#f7efe2', rough=0.2)             # esclerotica crema
+defmat('eye.001', '#120a24', rough=0.1)         # pupila
+defmat('glow_warm', '#ffb43a', emit='#ffaa30', strength=4.5)   # iris ambar
+defmat('glow_blue', '#e2e8ff', emit='#a5bdff', strength=1.0)   # dientes tenues
 
-# ------------------------------------------------------------------ silueta
-R = 5.0          # circulo exterior (centro en z=R => base en z=0)
-RI = 3.9         # circulo interior
-D = 3.6          # desplazamiento vertical del circulo interior
-CO = V((0, 0, R))
+# ------------------------------------------------------------------ creciente
+R, RI, D = 5.0, 3.9, 3.1           # circulo exterior, interior y desplazamiento del interior (+X)
+xt = (R * R - RI * RI + D * D) / (2 * D)
+zt = math.sqrt(R * R - xt * xt)
+XOFF = -(xt - R) / 2               # centra la silueta en X (de -R a xt)
+CO = V((XOFF, 0, R))
+tip = math.atan2(zt, xt)
 
 
 def s_exit(beta):
-    return D * math.sin(beta) + math.sqrt(max(0.0, RI * RI - D * D * math.cos(beta) ** 2))
+    return D * math.cos(beta) + math.sqrt(max(0.0, RI * RI - (D * math.sin(beta)) ** 2))
 
 
-# tip: angulo del cuerno derecho medido en XZ desde el centro exterior
-zt = ((R * R - RI * RI) / D + D) / 2      # altura del cuerno sobre CO
-xt = math.sqrt(R * R - zt * zt)
-tip = math.atan2(zt, xt)
-b0, b1 = PI - tip, 2 * PI + tip
 mb = MB()
 rings = []
-NS, NR = 110, 28
+NS, NR = 120, 28
+b0, b1 = tip, TAU - tip
 for i in range(NS + 1):
-    t = i / NS
-    beta = b0 + (b1 - b0) * t
+    beta = b0 + (b1 - b0) * i / NS
     u = V((math.cos(beta), 0, math.sin(beta)))
     se = min(s_exit(beta), R)
     w = max(R - se, 0.0)
-    mid = CO + u * ((R + se) / 2)
     if i in (0, NS):
         rings.append([CO + u * R])
         continue
-    rx = w / 2
-    ry = max(rx * 0.8, 0.02)
-    ring = []
-    for j in range(NR):
-        th = TAU * j / NR
-        ring.append(mid + u * (math.cos(th) * rx) + V((0, 1, 0)) * (math.sin(th) * ry))
-    rings.append(ring)
-mb.loft(rings, 'stone')
+    mid = CO + u * ((R + se) / 2)
+    rx, ry = w / 2, max(w / 2 * 0.95, 0.02)
+    rings.append([mid + u * (math.cos(TAU * j / NR) * rx) + V((0, math.sin(TAU * j / NR) * ry, 0))
+                  for j in range(NR)])
+mb.loft(list(reversed(rings)), 'stone')
+
+# ------------------------------------------------------------------ cabeza (marco de la cara)
+# Perfil puro: la cara mira a +X (hacia el hueco del creciente); su lado derecho (RR)
+# da al espectador (-Y). Rasgos en coordenadas (f adelante, r derecha, u arriba).
+HC = V((XOFF - 1.5, 0.0, 5.0))
+F = V((1, 0, 0))
+RR = F.cross(V((0, 0, 1)))                   # = -Y
+
+
+def hpt(f, r, u):
+    return HC + F * f + RR * r + V((0, 0, u))
+
+
+HM = frame(HC, F, (0, 0, 1))
+mb.push(HM)
+mb.sphere((1.0, 0, 2.2), (1.2, 1.6, 1.4), 'stone', n=18, rings=10)      # frente abombada
+mb.sphere((1.55, 0, -0.95), (0.6, 1.15, 0.38), 'stone', n=14, rings=8)   # labio superior
+mb.sphere((1.1, 0, -1.75), (0.95, 1.4, 0.65), 'stone', n=14, rings=8)    # mandibula
+mb.pop()
+# arco de las cejas
+mb.tube([hpt(1.35 - 0.5 * t * t, 1.35 * t, 1.38 - 0.12 * t * t) for t in [k / 6 - 1 for k in range(13)]],
+        0.5, 10, 'stone')
+# nariz ganchuda
+nose_fu = [(0.9, 0.95), (1.7, 0.5), (2.5, 0.0), (3.15, -0.45), (3.42, -0.85), (3.32, -1.17), (2.92, -1.3)]
+mb.tube([hpt(f, 0, u) for f, u in nose_fu], [(0.78, 0.6), (0.74, 0.58), (0.66, 0.54), (0.55, 0.48),
+                                             (0.43, 0.38), (0.28, 0.26), (0.14, 0.13)], 14, 'stone', up=(0, 1, 0))
+mb.push(frame(hpt(1.95, 0, -0.4), V((0.8, 0, -0.6)).normalized(), (0, 1, 0)))
+mb.sphere((0, 0, 0), (1.15, 0.65, 0.5), 'stone', n=14, rings=8)          # cuerpo carnoso de la nariz
+mb.pop()
+for sr in (-1, 1):
+    mb.sphere(hpt(2.35, sr * 0.38, -0.8), 0.42, 'stone', n=10, rings=6)             # aletas
+    mb.sphere(hpt(0.3, sr * 1.45, 0.3), 0.85, 'stone', n=12, rings=8)               # pomulos
+    mb.sphere(hpt(0.0, sr * 1.55, -0.65), 0.9, 'stone', n=12, rings=8)              # carrillos risuenos
+# barbilla puntiaguda que se curva hacia arriba
+mb.tube([hpt(1.5, 0, -2.0), hpt(2.3, 0, -2.25), hpt(2.9, 0, -2.15), hpt(3.25, 0, -1.75)],
+        [0.85, 0.68, 0.48, 0.25], 12, 'stone')
+
 body = mb.build('luna')
-remesh(body, 0.055)
-smooth(body, 0.6, 6)
+remesh(body, 0.05)
+smooth(body, 0.6, 8)
 
-# ------------------------------------------------------------------ rasgos
-EYE_X, EYE_Z = 1.72, 3.05
-
-
-def bump(x, z, cx, cz, rx, rz):
-    d2 = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2
-    return max(0.0, 1.0 - d2) ** 2
-
-
-def mouth_z(x):
-    return 1.05 + 0.10 * x * x
-
-
-def socket(x, z):
-    out = 0.0
-    for sx in (-1, 1):
-        dx, dz = x - sx * EYE_X, z - EYE_Z
-        # cuenca algo almendrada, inclinada hacia fuera
-        rr = math.sqrt((dx / 1.08) ** 2 + (dz / 0.98) ** 2)
-        out = max(out, 1.0 - smoothstep(0.55, 1.0, rr))
-    return out
+# ------------------------------------------------------------------ rasgos tallados
+EYE_RAD = 0.7
+eyes = []
+for side, sr in (('R', 1), ('L', -1)):
+    O = (F * 0.3 + RR * sr).normalized()
+    base = hpt(-0.25, 0.0, 0.75)
+    hit, nr = raycast(body, base + O * 8, -O)
+    eyes.append((side, sr, O, hit))
+NOSTRILS = [hpt(2.6, s * 0.28, -1.12) for s in (-1, 1)]
+A_MAX = math.radians(138)
 
 
-def nose(x, z):
-    out = 0.0
-    for sx in (-1, 1):
-        # dos lagrimas que forman un corazon invertido
-        dx, dz = x - sx * 0.19, z - 2.05
-        dxx = dx + sx * dz * 0.35
-        rr = math.sqrt((dxx / 0.21) ** 2 + (dz / 0.40) ** 2)
-        out = max(out, 1.0 - smoothstep(0.5, 1.0, rr))
-    return out
+def mouth_u(a):
+    return -1.3 + 1.55 * (a / A_MAX) ** 2
 
 
-def mouth(x, z):
-    ax = abs(x)
-    if ax > 3.25:
+def mouth_h(a):
+    return 0.44 * (1.0 - smoothstep(0.72, 1.0, abs(a) / A_MAX)) + 0.08
+
+
+def head_polar(p):
+    q = p - HC
+    return math.atan2(q.dot(RR), q.dot(F)), q.z
+
+
+def mouth_f(p):
+    a, dz = head_polar(p)
+    if abs(a) > A_MAX:
         return 0.0
-    h = 0.42 * (1.0 - smoothstep(1.8, 3.25, ax)) + 0.07
-    v = (z - mouth_z(x)) / h
-    return (1.0 - smoothstep(0.55, 1.0, abs(v))) * (1.0 - smoothstep(2.9, 3.25, ax))
+    v = (dz - mouth_u(a)) / mouth_h(a)
+    return (1.0 - smoothstep(0.5, 1.0, abs(v))) * (1.0 - smoothstep(0.9, 1.0, abs(a) / A_MAX)) * \
+        smoothstep(0.12, 0.3, abs(a) / A_MAX)
 
 
-def face_w(n):
-    return smoothstep(0.15, 0.6, -n.y)
+def socket_f(p):
+    out = 0.0
+    for side, sr, O, S in eyes:
+        d = (p - S).length / 1.1
+        out = max(out, 1.0 - smoothstep(0.5, 1.0, d))
+    return out
 
 
-# craters: centros sobre la superficie, evitando el centro de la cara
+def nostril_f(p):
+    return max(1.0 - smoothstep(0.35, 1.0, (p - n).length / 0.3) for n in NOSTRILS)
+
+
+# crateres en el lomo y los cuernos (lejos de la cara)
 craters = []
 rnd = random.Random(3)
 cands = [(body.matrix_world @ v.co, v.normal.copy()) for v in body.data.vertices]
 rnd.shuffle(cands)
 for co, nr in cands:
-    if len(craters) >= 34:
+    if len(craters) >= 30:
         break
-    in_face = abs(co.x) < 3.3 and co.z < 4.3 and nr.y < -0.2
-    big = rnd.random()
-    rc = 0.25 + big ** 2 * 1.1
-    if in_face:
-        if rc > 0.45 or rnd.random() < 0.6:
-            continue
-        # nada de crateres en ojos/nariz/boca
-        if socket(co.x, co.z) > 0 or nose(co.x, co.z) > 0 or mouth(co.x, co.z) > 0 or \
-                bump(co.x, co.z, 0, 2.3, 3.6, 2.6) > 0.4:
-            continue
+    if (co - HC).length < 3.6 and co.x > HC.x - 2.0:
+        continue
+    rc = 0.22 + rnd.random() ** 2 * 0.95
     if any((co - c).length < (rc + r2) * 0.9 for c, r2, _ in craters):
         continue
-    craters.append((co, rc, 0.08 + 0.12 * rc))
+    craters.append((co, rc, 0.07 + 0.11 * rc))
 
 
 def crater_f(p):
@@ -152,130 +183,75 @@ def crater_f(p):
 
 
 def features(co, n):
-    fw = face_w(n)
-    x, z = co.x, co.z
-    d = 0.0
-    if fw > 0:
-        d -= 0.85 * socket(x, z) * fw
-        for sx in (-1, 1):
-            d += 0.24 * bump(x, z, sx * 1.65, 4.10, 1.35, 0.40) * fw      # arco de la ceja
-            d += 0.30 * bump(x, z, sx * 2.75, 2.35, 0.95, 0.85) * fw      # pomulos (sonrisa)
-            d -= 0.12 * bump(x, z, sx * 3.28, mouth_z(3.28) + 0.05, 0.38, 0.5) * fw  # hoyuelos
-            d += 0.10 * bump(x, z, sx * 1.6, 0.55, 1.2, 0.45) * fw        # barbilla ancha
-        d -= 0.45 * nose(x, z) * fw
-        d -= 0.45 * mouth(x, z) * fw
-        d += 0.08 * bump(x, z, 0, 2.6, 0.3, 0.5) * fw                    # puente nasal
+    d = -1.05 * socket_f(co)
+    d -= 0.5 * mouth_f(co)
+    d -= 0.3 * nostril_f(co)
     d += crater_f(co)
-    d += 0.035 * fbm(co, 1.3, 4) + 0.012 * fbm(co, 6.0, 2)
+    d += 0.03 * fbm(co, 1.2, 4) + 0.01 * fbm(co, 6.0, 2)
     return d
 
 
 displace(body, features)
-smooth(body, 0.3, 1)
-decimate(body, 17000)
-
-
-def zone(c, n, cur):
-    fw = face_w(n)
-    return 'stone'
-
-
-assign(body, zone)
+smooth(body, 0.25, 1)
+decimate(body, 26000)
 set_smooth(body)
+vmask(body, lambda c, n: max(0.95 * smoothstep(0.25, 0.9, socket_f(c)),
+                             smoothstep(0.2, 0.7, mouth_f(c)), 0.9 * smoothstep(0.1, 0.6, nostril_f(c))))
 
-# forros oscuros dentro de nariz y boca (siluetas limpias, sin depender de la malla diezmada)
-lmb = MB()
-for sx in (-1, 1):
-    cx, cz = sx * 0.19, 2.05
-    hit, nr = raycast(body, (cx, -20, cz), (0, 1, 0))
-    lmb.sphere((cx, hit.y - 0.02, cz), (0.16, 0.05, 0.31), 'stone.001', n=12, rings=8,
-               rot=(0, sx * 19, 0))
-pts, rad = [], []
-for k in range(41):
-    x = -3.05 + 6.1 * k / 40
-    zc = mouth_z(x)
-    hit, nr = raycast(body, (x, -20, zc), (0, 1, 0))
-    h = 0.42 * (1.0 - smoothstep(1.8, 3.25, abs(x))) + 0.07
-    pts.append(V((x, hit.y + 0.06, zc)))
-    rad.append((max(h * 0.95, 0.04), 0.07))
-lmb.tube(pts, rad, 10, 'stone.001', up=(0, 0, 1))
-liner = lmb.build('liner')
-body = join([body, liner], 'luna')
-
-# ------------------------------------------------------------------ ojos
-EYE_R = 0.74
-eyes, lids = {}, {}
-for side, sx in (('L', 1), ('R', -1)):
-    hit, nr = raycast(body, (sx * EYE_X, -20, EYE_Z), (0, 1, 0))
-    # superficie original aprox: frente de la cuenca + profundidad
-    surf_y = hit.y - 0.85
-    front_y = surf_y + 0.22
-    c = V((sx * EYE_X, front_y + EYE_R, EYE_Z))
-
-    def eye_m(i, j, rings=12):
-        # anillo i desde el polo (-Z local tras rotar) -> usamos angulo al frente
-        return 'eye'
-
+# ------------------------------------------------------------------ ojos y parpados
+info = []
+for side, sr, O, S in eyes:
+    c = S - O * (0.28 + EYE_RAD)           # el frente del ojo queda 0.28 m hundido
+    yaw = math.atan2(O.x, -O.y)
     emb = MB()
-    # esfera con el polo apuntando a -Y para que las zonas sean anillos
-    emb.push(emb.at(c, (-90, 0, 0)))
-    prof = [(math.sin(PI * i / 16), -math.cos(PI * i / 16)) for i in range(17)]
-    prof[0], prof[-1] = (0.0, -1.0), (0.0, 1.0)
-    prof = [(r * EYE_R, z * EYE_R) for r, z in prof]
-
-    def mf(i, j):
-        # i=0 es el polo en -Z local -> tras rotar 90 en X apunta a -Y (frente)
-        if i < 2:
-            return 'eye.001'
-        if i < 6:
-            return 'glow_warm'
-        return 'eye'
-    emb.lathe(prof, 24, 'eye', mfunc=mf)
+    emb.push(emb.at((0, 0, 0), (-90, 0, 0)))
+    prof = [(math.sin(PI * i / 16) * EYE_RAD, -math.cos(PI * i / 16) * EYE_RAD) for i in range(17)]
+    prof[0], prof[-1] = (0.0, -EYE_RAD), (0.0, EYE_RAD)
+    emb.lathe(prof, 24, 'eye', mfunc=lambda i, j: 'eye.001' if i < 2 else ('glow_warm' if i < 6 else 'eye'))
     emb.pop()
     eo = emb.build('eye_' + side)
-    set_origin(eo, c)
+    eo.location = c
+    eo.rotation_euler = (0, 0, yaw)
     set_parent(eo, body)
-    eyes[side] = eo
-
     lmb = MB()
-    shell_patch(lmb, c, EYE_R + 0.04, lambda ph, ps: EYE_R + 0.06 + 0.07 * math.sin(ph) ** 0.6,
-                math.radians(6), math.radians(174), math.radians(38), math.radians(185), 16, 10, 'stone')
+    shell_patch(lmb, (0, 0, 0), EYE_RAD + 0.04, lambda ph, ps: EYE_RAD + 0.07 + 0.08 * math.sin(ph) ** 0.6,
+                math.radians(6), math.radians(174), math.radians(36), math.radians(185), 16, 10, 'stone')
     lo = lmb.build('lid_' + side)
-    set_origin(lo, c)
+    lo.location = c
+    lo.rotation_euler = (0, 0, yaw)
     set_parent(lo, body)
-    lids[side] = lo
+    info.append('%s: centro=(%.2f, %.2f, %.2f) yaw=%.1f grados' % (side, c.x, c.y, c.z, math.degrees(yaw)))
 
 # ------------------------------------------------------------------ dientes
 tmb = MB()
-NT = 13
-for row, (z0, z1, h) in enumerate(((0.03, 0.50, 1.0), (-0.42, -0.03, 0.9))):
+NT = 34
+for row, (z0, z1) in enumerate(((0.03, 0.5), (-0.46, -0.03))):
     for k in range(NT):
-        x = -2.85 + 5.7 * (k + 0.5) / NT
-        if abs(x) > 2.9 - 0.2 * row:
+        a = -A_MAX * 0.86 + 2 * A_MAX * 0.86 * (k + 0.5) / NT
+        if abs(a) < math.radians(36):
             continue
-        sc = 1.0 - 0.45 * smoothstep(1.4, 2.9, abs(x))
-        zc = mouth_z(x) + (z0 + z1) / 2 * sc
-        hit, nr = raycast(body, (x, -20, zc), (0, 1, 0))
+        sc = 1.0 - 0.5 * smoothstep(0.5, 0.86, abs(a) / A_MAX)
+        dirh = F * math.cos(a) + RR * math.sin(a)
+        zc = HC.z + mouth_u(a) + (z0 + z1) / 2 * sc
+        hit, nr = raycast(body, HC + dirh * 8 + V((0, 0, zc - HC.z)), -dirh)
         if hit is None:
             continue
-        # tangente de la curva de la boca
-        tx = V((1, 0, 0.20 * x)).normalized()
-        nrm = V((-0.25 * x * 0.15, -1, 0.0)).normalized()
-        base = V((x, 0, zc))
-        # la cara frontal del diente queda ~0.12 por detras de la superficie original
-        base.y = hit.y
-        hgt = (z1 - z0) * sc * h * (0.9 + 0.2 * rnd.random())
-        w = 5.7 / NT * 0.80 * sc
-        M = frame(base, tx, nrm)
+        tang = (-F * math.sin(a) + RR * math.cos(a)).normalized()
+        outn = (dirh * 0.6 + V((nr.x, nr.y, 0)).normalized() * 0.4).normalized()
+        M = frame(hit, tang, outn)
+        hgt = (z1 - z0) * sc * (0.9 + 0.2 * rnd.random())
+        w = 2 * A_MAX * 0.86 * 2.0 / NT * 0.8 * sc
         tmb.push(M)
-        tmb.bevel_box((0, 0, 0.12), (w, hgt, 0.34), 'glow_blue', bev=0.07)
+        tmb.bevel_box((0, 0, 0.1), (w, hgt, 0.32), 'glow_blue', bev=0.06)
         tmb.pop()
 teeth = tmb.build('teeth', sharp=50)
 set_parent(teeth, body)
 
-export('luna_risuena', test_pose={'lid_L': {'rot': (85, 0, 0)}, 'lid_R': {'rot': (85, 0, 0)},
-                                  'eye_L': {'rot': (0, 0, 25)}, 'eye_R': {'rot': (0, 0, 25)}}, notes=[
-    'Origen en la base (punto mas bajo). Centro del disco ~ (0, 0, 5) en Blender.',
-    'eye_L/eye_R: pivote en el centro del ojo; girar para mirar (frente -Y Blender = +Z Godot).',
-    'lid_L/lid_R: pivote en el centro del ojo; ABIERTO en reposo. Cerrar = rotar +85 grados en X (entornado: +70).',
-])
+bake_object(body, 2048, samples=8)
+
+export('luna_risuena', test_pose={'lid_L': {'rot': (85, 0, 0)}, 'lid_R': {'rot': (85, 0, 0)}}, notes=[
+    'Origen en la base (punto mas bajo), silueta centrada en X. Centro del disco ~ (0, 0, 5).',
+    'eye_L/eye_R: pivote en el centro del ojo; miran por su -Y local; girar para seguir al jugador.',
+    'lid_L/lid_R: pivote = centro del ojo, con el mismo yaw que el ojo; ABIERTO en reposo.',
+    'Cerrar parpado = rotar +85 grados en el eje X local (entornado: +60).',
+] + info)

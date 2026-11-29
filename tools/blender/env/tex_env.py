@@ -146,7 +146,7 @@ class NB:
         return nd.outputs['Color']
 
     def ao(self, dist=0.5):
-        nd = self.node('ShaderNodeAmbientOcclusion', {'Distance': dist}, samples=12, only_local=True)
+        nd = self.node('ShaderNodeAmbientOcclusion', {'Distance': dist}, samples=8, only_local=True)
         return nd.outputs['AO']
 
     def nz(self):
@@ -171,7 +171,7 @@ def ph_img(nb, fname, vec, non_color=False, proj='FLAT', blend=0.3):
         if non_color:
             im.colorspace_settings.name = 'Non-Color'
     nd = nb.node('ShaderNodeTexImage', {'Vector': vec}, image=im, projection=proj, projection_blend=blend,
-                 extension='REPEAT', interpolation='Cubic')
+                 extension='REPEAT', interpolation='Linear')
     return nd
 
 
@@ -497,12 +497,27 @@ def _setup_proc(m, img_c, img_n):
     p['color'] = m.get('base_hex', '#808080')
     c, h = RECIPES[recipe_of(m)](nb, p)
     b = _principled(nt)
-    nt.links.new(c, b.inputs['Base Color'])
     bump = nb.node('ShaderNodeBump', {'Strength': p.get('bump', 0.6), 'Distance': p.get('bump_d', 0.03), 'Height': h})
-    nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
     nc = nt.nodes.new('ShaderNodeTexImage'); nc.image = img_c
     nn = nt.nodes.new('ShaderNodeTexImage'); nn.image = img_n
+    nc['sock'] = 0
+    m['_c'] = c.node.name + '|' + c.identifier
+    m['_n'] = bump.name
     return nc, nn
+
+
+def _connect(m, which):
+    """which='color' conecta solo el color; 'normal' solo el relieve (hornea más rápido)."""
+    nt = m.node_tree
+    b = _principled(nt)
+    for l in list(b.inputs['Base Color'].links) + list(b.inputs['Normal'].links):
+        nt.links.remove(l)
+    if which == 'color':
+        nn, ident = m['_c'].split('|')
+        sock = next(o for o in nt.nodes[nn].outputs if o.identifier == ident)
+        nt.links.new(sock, b.inputs['Base Color'])
+    else:
+        nt.links.new(nt.nodes[m['_n']].outputs['Normal'], b.inputs['Normal'])
 
 
 def _finalize(m, img_c, img_n, use_normal=True):
@@ -530,15 +545,26 @@ def _finalize(m, img_c, img_n, use_normal=True):
 
 
 def _save_reload(img, path, non_color=False, quality=88):
-    img.file_format = 'JPEG'
-    img.filepath_raw = path
-    img.save(filepath=path, quality=quality)
-    im2 = bpy.data.images.load(path, check_existing=False)
-    im2.name = img.name + '_jpg'
-    if non_color:
-        im2.colorspace_settings.name = 'Non-Color'
-    im2.pack()
+    """Guarda la imagen horneada como JPEG SIN perfil ICC (el cargador libjpeg-turbo de Godot
+    rechaza el que incrusta Blender) copiando los bytes a una imagen 'Non-Color', y la recarga
+    empaquetada (el exportador glTF usa entonces los bytes tal cual)."""
+    import numpy as np
+    w, h = img.size
+    px = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(px)
+    tmp = bpy.data.images.new(img.name + '_tmp', w, h, alpha=False, is_data=True)
+    tmp.colorspace_settings.name = 'Non-Color'
+    tmp.pixels.foreach_set(px)
+    tmp.file_format = 'JPEG'
+    tmp.filepath_raw = path
+    tmp.save(filepath=path, quality=quality)
+    name = img.name
+    bpy.data.images.remove(tmp)
     bpy.data.images.remove(img)
+    im2 = bpy.data.images.load(path, check_existing=False)
+    im2.name = name
+    im2.colorspace_settings.name = 'Non-Color' if non_color else 'sRGB'
+    im2.pack()
     return im2
 
 
@@ -597,10 +623,12 @@ def bake_scene(name, res=1024, samples=6, margin=None, normal=True):
         pass
     mg = margin if margin is not None else max(2, res // 128)
     for m in mats:
+        _connect(m, 'color')
         m.node_tree.nodes.active = nodes[m.name][0]
     bpy.ops.object.bake(type='DIFFUSE', pass_filter={'COLOR'}, margin=mg, use_clear=True)
     if normal:
         for m in mats:
+            _connect(m, 'normal')
             m.node_tree.nodes.active = nodes[m.name][1]
         bpy.ops.object.bake(type='NORMAL', normal_space='TANGENT', margin=mg, use_clear=True)
     tmp = tempfile.mkdtemp(prefix='envbake_')

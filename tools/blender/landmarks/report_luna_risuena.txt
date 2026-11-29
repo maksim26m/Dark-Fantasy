@@ -1,11 +1,14 @@
 === luna_risuena.glb ===
-  eye_L                        tris=   720  pivote(blender)=(1.72, -0.88, 3.05) godot=(1.72, 3.05, 0.884)  dims=(1.48 x 1.48 x 1.48)  parent=luna
-  eye_R                        tris=   720  pivote(blender)=(-1.72, -0.87, 3.05) godot=(-1.72, 3.05, 0.871)  dims=(1.48 x 1.48 x 1.48)  parent=luna
-  lid_L                        tris=   744  pivote(blender)=(1.72, -0.88, 3.05) godot=(1.72, 3.05, 0.884)  dims=(1.63 x 1.55 x 0.94)  parent=luna
-  lid_R                        tris=   744  pivote(blender)=(-1.72, -0.87, 3.05) godot=(-1.72, 3.05, 0.871)  dims=(1.63 x 1.55 x 0.94)  parent=luna
-  luna                         tris= 18152  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(10.08 x 3.88 x 8.10)
-  teeth                        tris=  1560  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(5.53 x 0.56 x 1.41)  parent=luna
-  TOTAL visibles: 22640 tris (presupuesto 40000)  bbox min=(-5.1, -1.9, -0.0) max=(5.0, 1.9, 8.1)
-  Origen en la base (punto mas bajo). Centro del disco ~ (0, 0, 5) en Blender.
-  eye_L/eye_R: pivote en el centro del ojo; girar para mirar (frente -Y Blender = +Z Godot).
-  lid_L/lid_R: pivote en el centro del ojo; ABIERTO en reposo. Cerrar = rotar +70 grados en X.
+  eye_L                        tris=   720  pivote(blender)=(-0.46, 1.19, 5.75) godot=(-0.458, 5.75, -1.189)  dims=(1.39 x 1.39 x 1.40)  parent=luna
+  eye_R                        tris=   720  pivote(blender)=(-0.46, -1.19, 5.75) godot=(-0.458, 5.75, 1.189)  dims=(1.39 x 1.39 x 1.40)  parent=luna
+  lid_L                        tris=   744  pivote(blender)=(-0.46, 1.19, 5.75) godot=(-0.458, 5.75, -1.189)  dims=(1.60 x 1.54 x 0.92)  parent=luna
+  lid_R                        tris=   744  pivote(blender)=(-0.46, -1.19, 5.75) godot=(-0.458, 5.75, 1.189)  dims=(1.60 x 1.54 x 0.92)  parent=luna
+  luna                         tris= 26000  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(8.09 x 4.63 x 10.04)
+  teeth                        tris=  3360  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(2.37 x 4.51 x 1.45)  parent=luna
+  TOTAL visibles: 32288 tris (presupuesto 40000)  bbox min=(-4.1, -2.3, 0.0) max=(4.0, 2.3, 10.0)
+  Origen en la base (punto mas bajo), silueta centrada en X. Centro del disco ~ (0, 0, 5).
+  eye_L/eye_R: pivote en el centro del ojo; miran por su -Y local; girar para seguir al jugador.
+  lid_L/lid_R: pivote = centro del ojo, con el mismo yaw que el ojo; ABIERTO en reposo.
+  Cerrar parpado = rotar +85 grados en el eje X local (entornado: +60).
+  R: centro=(-0.46, -1.19, 5.75) yaw=16.7 grados
+  L: centro=(-0.46, 1.19, 5.75) yaw=163.3 grados

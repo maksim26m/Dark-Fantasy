@@ -869,7 +869,7 @@ def run(builders, out_dir):
     for id_ in ids:
         reset()
         CFG.clear()
-        CFG.update({'res': 1024, 'bake': True, 'samples': 6, 'normal': True})
+        CFG.update({'res': 1024, 'bake': True, 'samples': 4, 'normal': True})
         builders[id_]()
         bpy.context.view_layer.update()
         if CFG['bake'] and '--nobake' not in args:

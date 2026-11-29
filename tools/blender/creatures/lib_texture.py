@@ -495,7 +495,8 @@ def bake_object(ob, mats_params, height, out_dir, size=1024, samples=6, normal=T
         else:
             nt.nodes.remove(inn)
         baked[m.name] = ob.name
-    for img, fmt, ext in ((img_c, 'JPEG', 'jpg'), (img_n, 'PNG', 'png')):
+    bpy.context.scene.render.image_settings.compression = 90
+    for img, fmt, ext in ((img_c, 'PNG', 'png'), (img_n, 'PNG', 'png')):
         if img is img_n and not normal:
             continue
         img.filepath_raw = os.path.join(out_dir, img.name + '.' + ext)

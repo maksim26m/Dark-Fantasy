@@ -135,6 +135,8 @@ def mat(name, color='#808080', rough=0.6, metal=0.0, emit=None, strength=0.0, al
     if tex is not None:
         m['dv_tex'] = tex
     for k, v in texargs.items():
+        if isinstance(v, (list, tuple)) and v and isinstance(v[0], (list, tuple)):
+            v = [float(x) for t in v for x in t]
         m['dv_' + k] = v
     _MATS[name] = m
     return m
@@ -1252,25 +1254,17 @@ def crop_copies(objs, zmin=-1e9, zmax=1e9, rot180=False):
 
 
 def review_exports(arm, objs, ident, pose_fn=None, crops=(), outdir='/tmp/dv_chars_review'):
-    """Exporta variantes de revision: frente (girado 180), recortes de detalle y pose de prueba."""
+    """Exporta variantes de revision: recortes de detalle y pose de prueba (el visor ya muestra el frente)."""
     os.makedirs(outdir, exist_ok=True)
-    st = crop_copies(objs, rot180=True)
-    export_glb(os.path.join(outdir, ident + '_front.glb'), st)
-    for o in st:
-        bpy.data.objects.remove(o)
     for i, (z0, z1) in enumerate(crops):
-        for r in (False, True):
-            st = crop_copies(objs, z0, z1, rot180=not r)
-            export_glb(os.path.join(outdir, '%s_crop%d%s.glb' % (ident, i, '_back' if r else '')), st)
-            for o in st:
-                bpy.data.objects.remove(o)
+        st = crop_copies(objs, z0, z1)
+        export_glb(os.path.join(outdir, '%s_crop%d.glb' % (ident, i)), st)
+        for o in st:
+            bpy.data.objects.remove(o)
     if pose_fn:
         pose_fn(arm)
         st = bake_static_copies(objs)
         export_glb(os.path.join(outdir, ident + '_pose.glb'), st)
-        for o in st:
-            o.matrix_world = Matrix.Rotation(math.pi, 4, 'Z') @ o.matrix_world
-        export_glb(os.path.join(outdir, ident + '_pose_front.glb'), st)
         for o in st:
             bpy.data.objects.remove(o)
         reset_pose(arm)
@@ -1309,11 +1303,11 @@ def skirt_fn(z_top, z_bottom, x_blend=0.05, low_from=0.45, legs_max=0.9):
 
 
 def review_fp(objs, ident, outdir='/tmp/dv_chars_review', lift=1.6):
-    """Copia de la primera persona elevada y girada 180 (las vistas 3 y 4 del visor = lo que ve el jugador)."""
+    """Copia de la primera persona elevada (la vista frontal del visor = lo que ve el jugador, desde atras)."""
     os.makedirs(outdir, exist_ok=True)
     st = bake_static_copies(objs)
     for o in st:
-        o.matrix_world = Matrix.Translation((0, 0, lift)) @ Matrix.Rotation(math.pi, 4, 'Z') @ o.matrix_world
+        o.matrix_world = Matrix.Translation((0, 0, lift)) @ o.matrix_world
     # marcador de la camara (pequena esfera en el origen)
     cam = prim_sphere('cam_marker', (0, 0, lift), 0.03, mat('glow_red', '#ff2020', emit='#ff2020', strength=3))
     export_glb(os.path.join(outdir, ident + '_fpview.glb'), st + [cam])
@@ -1338,3 +1332,54 @@ def bake_group(objs, ident, group, size=1024, **kw):
     if hi is not None:
         bpy.data.objects.remove(hi)
     return imgs
+
+
+def place(obj, origin, axis_z, up_hint=(0, -1, 0)):
+    """Coloca un objeto (arma) con su eje local +Z en axis_z y su origen en 'origin'.
+    up_hint indica hacia donde mira su -Y local (el 'frente' del arma)."""
+    z = Vector(axis_z).normalized()
+    x = Vector(up_hint).cross(z).normalized()
+    y = z.cross(x)
+    Mx = Matrix((x, y, z)).transposed().to_4x4()
+    Mx.translation = Vector(origin)
+    obj.matrix_world = Mx
+
+
+def grip_hand(wrist, arm_dir, axis, L, bend=0.75, palm_flip=False, **kw):
+    """Puno cerrado alrededor de un mango con eje 'axis' (el pulgar apunta hacia axis).
+    bend: cuanto se dobla la muneca para que los dedos queden perpendiculares al mango."""
+    axis = np.asarray(axis, np.float64); axis = axis / np.linalg.norm(axis)
+    a = np.asarray(arm_dir, np.float64); a = a / np.linalg.norm(a)
+    f = a - axis * np.dot(a, axis); f = f / np.linalg.norm(f)
+    f = f * bend + a * (1 - bend); f = f / np.linalg.norm(f)
+    n = np.cross(axis, f)
+    if palm_flip:
+        n = -n
+    kw.setdefault('curl', 1.0); kw.setdefault('thumb_curl', 0.9)
+    return hand_sdf(wrist, f, n, axis, L, **kw)
+
+
+def run(ident, materials, build_character, weapons, build_fp, pose_fn=None, crops=()):
+    """Flujo estandar de un personaje: personaje (+revision), armas sueltas y primera persona.
+    build_character(M) -> (arm, body, [extras]); weapons: lista de (fichero, builder(M)->obj);
+    build_fp(M) -> [arm_L, arm_R, weapon]."""
+    args = script_args()
+    reset(); M = materials()
+    arm, body, extras = build_character(M)
+    vis = [body] + list(extras)
+    report(vis, ident)
+    export_glb(os.path.join(OUT_CHARS, ident + '.glb'), [arm] + vis)
+    if 'review' in args:
+        review_exports(arm, vis, ident, pose_fn, crops)
+    for fname, builder in weapons:
+        reset(); M = materials()
+        w = builder(M)
+        ws = w if isinstance(w, (list, tuple)) else [w]
+        report(ws, fname)
+        export_glb(os.path.join(OUT_WEAPONS, fname), ws)
+    reset(); M = materials()
+    fp = build_fp(M)
+    report(fp, 'fp_' + ident)
+    if 'review' in args:
+        review_fp(fp, ident)
+    export_glb(os.path.join(OUT_CHARS, 'fp_' + ident + '.glb'), fp)

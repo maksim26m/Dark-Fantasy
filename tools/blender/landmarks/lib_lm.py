@@ -574,6 +574,7 @@ def set_flat(obj):
 
 def set_origin(obj, p):
     """Mueve el origen (pivote) del objeto al punto p (coords de mundo) sin mover la malla."""
+    bpy.context.view_layer.update()
     p = V(p)
     mw = obj.matrix_world.copy()
     local = mw.inverted() @ p
@@ -583,6 +584,7 @@ def set_origin(obj, p):
 
 
 def set_parent(child, parent):
+    bpy.context.view_layer.update()
     mw = child.matrix_world.copy()
     child.parent = parent
     child.matrix_world = mw

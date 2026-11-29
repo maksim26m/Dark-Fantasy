@@ -131,13 +131,13 @@ def r_fabric(b, c, p):
     co = b.coord()
     big = b.noise(co, p.get('var_scale', 5.0), 4, 0.55)
     tone = b.ramp(big.outputs['Fac'], [(0.25, _scale_col(c, 0.78)), (0.75, _scale_col(c, 1.22))])
-    ws = p.get('weave', 110.0)
+    ws = p.get('weave', 160.0)
     w1 = b.wave(co, ws, 'BANDS', 'X', 1.2, 1.0)
     w2 = b.wave(co, ws, 'BANDS', 'Z', 1.2, 1.0)
     weave = b.math('MULTIPLY', w1.outputs['Fac'], w2.outputs['Fac'])
     fine = b.noise(co, 160.0, 2, 0.6)
-    h = b.math('ADD', b.math('MULTIPLY', weave, 0.6), b.math('MULTIPLY', fine.outputs['Fac'], 0.4))
-    col = b.mix(b.math('MULTIPLY', weave, 0.22), tone, _scale_col(c, 0.55))
+    h = b.math('ADD', b.math('MULTIPLY', weave, 0.35), b.math('MULTIPLY', fine.outputs['Fac'], 0.65))
+    col = b.mix(b.math('MULTIPLY', weave, p.get('weave_amt', 0.1)), tone, _scale_col(c, 0.6))
     return col, h
 
 
@@ -190,9 +190,23 @@ def r_hair(b, c, p):
 def r_skin(b, c, p):
     co = b.coord()
     n1 = b.noise(co, 18.0, 4, 0.6)
-    red = [min(1, c[0] * 1.15), c[1] * 0.8, c[2] * 0.8]
+    red = [min(1, c[0] * 1.12), c[1] * 0.85, c[2] * 0.85]
     col = b.ramp(n1.outputs['Fac'], [(0.35, _scale_col(c, 0.95)), (0.65, red)])
     n2 = b.noise(co, 300.0, 2)
+    bl = list(p.get('blush', []))
+    if bl:
+        mask = None
+        for i in range(0, len(bl), 4):
+            x, y, z, r = bl[i:i + 4]
+            vm = b.n('ShaderNodeVectorMath', operation='DISTANCE')
+            b.link(co, vm.inputs[0]); vm.inputs[1].default_value = (x, y, z)
+            m = b.math('SUBTRACT', 1.0, b.step(vm.outputs['Value'], r * 0.2, r * 1.25))
+            mask = m if mask is None else b.math('MAXIMUM', mask, m)
+        col = b.mix(b.math('MULTIPLY', mask, p.get('blush_amt', 0.75)), col, _lin(p.get('blush_color', '#e07a6a')))
+        if p.get('freckles', 0):
+            dots = b.voronoi(co, p.get('freckle_scale', 420.0), 'F1')
+            dm = b.math('LESS_THAN', dots.outputs['Distance'], 0.22)
+            col = b.mix(b.math('MULTIPLY', b.math('MULTIPLY', dm, mask), 0.55), col, _lin(p.get('freckle_color', '#8a4a32')))
     return col, b.math('MULTIPLY', n2.outputs['Fac'], 0.3)
 
 

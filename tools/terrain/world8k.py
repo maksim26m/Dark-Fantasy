@@ -143,6 +143,8 @@ coast_d = edge_R - r_se                      # distancia aproximada a la costa (
 # --------------------------------------------------------------------------- relieve por estilo
 log("relieves por región")
 base_low = fbm(1400, 4, 1) * 14 + fbm(300, 3, 2) * 6
+warp_mx = fbm(520, 4, 13)        # deformación de dominio de las regiones (~[-1,1])
+warp_mz = fbm(520, 4, 14)
 weights = []
 heights = []
 
@@ -150,7 +152,7 @@ heights = []
 def giant_bodies(cx, cz):
     """Cuerpos de gigantes tumbados bajo el césped: suma de elipsoides (solo superficie)."""
     h = np.zeros((W, W), np.float32)
-    giants = [((cx - 260, cz - 120), 0.4, 1.0), ((cx + 250, cz + 160), 2.2, 0.85), ((cx - 40, cz + 330), 4.0, 0.7)]
+    giants = [((cx - 330, cz - 150), 0.4, 3.6), ((cx + 340, cz + 120), 2.3, 3.1), ((cx - 60, cz + 420), 3.9, 2.6)]
     for (gx, gz), ang, sc in giants:
         ca, sa = math.cos(ang), math.sin(ang)
         # coordenadas locales del gigante (u a lo largo del cuerpo)
@@ -169,13 +171,13 @@ def giant_bodies(cx, cz):
         ]
         for pu, pv, ru, rv, ph in parts:
             e = 1 - ((u - pu) / ru) ** 2 - ((v - pv) / rv) ** 2
-            h = np.maximum(h, np.sqrt(np.clip(e, 0, 1)) * ph * sc)
+            h = np.maximum(h, np.sqrt(np.clip(e, 0, 1)) * ph * sc * 0.55)
     return h
 
 
 for key, name, sub, (cx, cz), R, style, base in REGIONS:
-    d = np.sqrt((X - cx + wx * 0.35) ** 2 + (Z - cz + wz * 0.35) ** 2)
-    w = smoothstep(R * 1.25, R * 0.55, d)
+    d = np.sqrt((X - cx + wx * 0.35 + warp_mx * R * 0.55) ** 2 + (Z - cz + wz * 0.35 + warp_mz * R * 0.55) ** 2)
+    w = smoothstep(R * 1.45, R * 0.3, d)
     if style == "aldea":
         h = base + fbm(300, 2, 30) * 2.5
     elif style == "claro":
@@ -211,7 +213,8 @@ for key, name, sub, (cx, cz), R, style, base in REGIONS:
     elif style == "llano":
         h = base + fbm(260, 2, 46) * 4
     elif style == "mesa":
-        terr = base + np.floor((fbm(400, 2, 47) * 0.5 + 0.5) * 4) * 9
+        tv = (fbm(900, 2, 47) * 0.5 + 0.5) * 4
+        terr = base + (np.floor(tv) + smoothstep(0.65, 1.0, tv - np.floor(tv))) * 10
         h = terr + fbm(120, 3, 48) * 3
     elif style == "cabo":
         h = base * np.clip(1 - d / (R * 1.3), 0, 1) ** 0.7 + 40 + fbm(150, 3, 49) * 8
@@ -243,12 +246,17 @@ log("mezcla de regiones")
 wsum = np.zeros((W, W), np.float32)
 hsum = np.zeros((W, W), np.float32)
 for w, h in zip(weights, heights):
-    w2 = w ** 2.2            # transiciones algo más definidas
+    w2 = w ** 1.7
     wsum += w2
     hsum += w2 * h
 base_h = 48 + base_low
 hmix = (hsum + base_h * 0.02) / (wsum + 0.02)
 h = hmix
+flat = np.zeros((W, W), np.float32)
+for (key, name, sub, cen, R, style, base), w in zip(REGIONS, weights):
+    if style in ("aldea", "claro", "llano", "campos", "lago", "cienaga", "marisma", "canon"):
+        flat = np.maximum(flat, w)
+h += fbm(650, 5, 15) * 16 * (1 - flat) + fbm(160, 3, 16) * 3.5 * (1 - flat)
 del heights, hsum
 
 REG = {r[0]: r for r in REGIONS}
@@ -261,8 +269,9 @@ def C(key):
 # --------------------------------------------------------------------------- abismo de la Mano
 log("abismo de la Mano")
 hx, hz = C("castillo")
-dch = dist(hx, hz)
-chasm_r = 260 + fbm(120, 2, 60) * 30
+ach = np.arctan2(Z - hz, X - hx)
+dch = np.sqrt((X - hx + wx * 0.25) ** 2 + (Z - hz + wz * 0.25) ** 2)
+chasm_r = 250 + 70 * np.sin(ach * 3 + 0.7) + 45 * np.sin(ach * 5 + 2.1) + fbm(90, 3, 60) * 55
 h -= 420 * smoothstep(chasm_r + 40, chasm_r - 30, dch)
 
 # --------------------------------------------------------------------------- lagos
@@ -331,6 +340,17 @@ rivers_out = {}
 river_mask_total = np.zeros((W, W), np.float32)
 for rk, rv in RIVERS.items():
     sm = catmull(rv["pts"], 14)
+    sm = resample(sm, 4.0)
+    # meandros: desplazamiento perpendicular sinuoso (no en el cañón)
+    if not rv.get("canon"):
+        tang = np.gradient(sm, axis=0)
+        tang /= np.maximum(np.linalg.norm(tang, axis=1, keepdims=True), 1e-6)
+        nrm = np.stack([-tang[:, 1], tang[:, 0]], axis=1)
+        sacc = np.arange(len(sm)) * 4.0
+        amp = max(rv["ancho"] * 6.5, 95.0)
+        off = amp * (np.sin(sacc / 420.0 + 1.3) * 0.65 + np.sin(sacc / 160.0 + 0.4) * 0.35)
+        off *= np.clip(sacc / 300.0, 0, 1) * np.clip((sacc[-1] - sacc) / 300.0, 0, 1)
+        sm = sm + nrm * off[:, None]
     sm = resample(sm, STEP * 0.5)
     ground = sample_h(h, sm[:, 0], sm[:, 1])
     ground = ndimage.gaussian_filter1d(ground, 20, mode="nearest")
@@ -493,6 +513,28 @@ for key, name, sub, (cx, cz), R, style, base in REGIONS:
         target = float(sample_h(h, [cx], [cz])[0])
         w = smoothstep(R * 0.45, R * 0.2, d)
         h = h * (1 - w) + target * w
+
+# --------------------------------------------------------------------------- explanadas de los lugares (data/pois.json)
+if os.path.exists("data/pois.json"):
+    log("explanadas de lugares")
+    WATER_LV = {"cienaga": 9.2, "marisma": 5.4, "lago": LAKE_LEVEL}
+    for pid, p in json.load(open("data/pois.json")).items():
+        r = float(p.get("aplanar", 0) or 0)
+        if r <= 0:
+            continue
+        if p.get("region") in WATER_LV and p.get("y", 99) < WATER_LV[p["region"]] + 0.6:
+            continue   # palafitos y cosas en el agua: no crear tierra
+        R2 = r * 2.2
+        i0 = max(0, int((p["z"] - R2 + HALF) / STEP)); i1 = min(W, int((p["z"] + R2 + HALF) / STEP) + 2)
+        j0 = max(0, int((p["x"] - R2 + HALF) / STEP)); j1 = min(W, int((p["x"] + R2 + HALF) / STEP) + 2)
+        if i1 <= i0 or j1 <= j0:
+            continue
+        sub = h[i0:i1, j0:j1]
+        d = np.sqrt((X[i0:i1, j0:j1] - p["x"]) ** 2 + (Z[i0:i1, j0:j1] - p["z"]) ** 2)
+        core = sub[d < r]
+        target = float(np.median(core)) if core.size else float(sub.mean())
+        w = smoothstep(R2, r, d)
+        h[i0:i1, j0:j1] = sub * (1 - w) + target * w
 
 # --------------------------------------------------------------------------- costa, acantilados e islotes
 log("costa e islotes")

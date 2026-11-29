@@ -20,10 +20,10 @@ ID = 'peregrino'
 
 def materials():
     M = {}
-    M['robe'] = L.mat('cloth_main', '#24245e', rough=0.75, tex='fabric', weave=90.0)
+    M['robe'] = L.mat('cloth_main', '#24245e', rough=0.75, tex='fabric', weave=150.0)
     M['void'] = L.mat('cloth_main.001', '#07061a', rough=1.0, spec=0.1, tex='plain')
     M['glitter'] = L.mat('glitter', '#2b2f8f', rough=0.45, tex='glitter')
-    M['cape'] = L.mat('cloth_alt', '#3a2160', rough=0.75, tex='fabric', weave=80.0)
+    M['cape'] = L.mat('cloth_alt', '#3a2160', rough=0.75, tex='fabric', weave=140.0)
     M['trim'] = L.mat('cloth_trim', '#b8924c', rough=0.45, metal=0.3, tex='embroidery', emb_scale=30.0)
     M['hair'] = L.mat('hair', '#dfe3f5', rough=0.6, tex='hair', strand_scale=60.0, bump=0.6)
     M['skin'] = L.mat('skin', '#c99a86', rough=0.55, tex='skin')
@@ -361,13 +361,13 @@ def build_fp(M):
         else:
             wrist = np.array([-0.25, 0.38, -0.30]); elbow = wrist + np.array([-0.08, -0.32, -0.16])
         fdir = (wrist - elbow) / np.linalg.norm(wrist - elbow)
-        sl = Tube([elbow - fdir * 0.15, elbow, wrist + fdir * 0.02], [0.075, 0.08, 0.12])
+        sl = Tube([elbow - fdir * 0.15, elbow, wrist + fdir * 0.02], [0.088, 0.09, 0.12])
         sl = Sub(sl, L.Plane(-fdir, -float(np.dot(fdir, wrist + fdir * 0.02))), 0.006)
         sl = Sub(sl, RoundCone(wrist - fdir * 0.08, wrist + fdir * 0.2, 0.06, 0.115), 0.01)
         cuff = Inter(Shell(Tube([elbow, wrist + fdir * 0.02], [0.08, 0.12]), 0.007),
                      L.Plane(-fdir, float(-np.dot(fdir, wrist - fdir * 0.035))))
         if side == 'R':
-            axis = np.array([0.1, 0.45, 1.0]); axis /= np.linalg.norm(axis)
+            axis = np.array([0.12, 0.75, 0.65]); axis /= np.linalg.norm(axis)
             f = fdir - axis * np.dot(fdir, axis); f /= np.linalg.norm(f)
             n = np.cross(axis, f)
             hs, grip, gax = L.hand_sdf(wrist, f, n, axis, 0.17, curl=1.0, thumb_curl=0.9)

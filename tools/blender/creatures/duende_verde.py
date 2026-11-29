@@ -17,10 +17,10 @@ VARIANT = globals().get('VARIANT', 'verde')   # el tamborilero reutiliza este sc
 
 def build_duende(id='duende_verde', drum=False):
     M = L.Model(id, 'enemy', 7600, height=0.9)
-    M.mat('skin', '#5f8f2f', rough=0.62, spec=0.45, tex=dict(kind='skin', warts=0.8, spots=0.6, blotch='#8a8a2a', wart_col='#9aa84a'))
+    M.mat('skin', '#5f8f2f', rough=0.62, spec=0.45, tex=dict(kind='skin', warts=1.0, spots=0.8, blotch='#7a7a24', blotch_amt=0.6, wart_col='#a8a050', dark='#3a5a1a', ao=0.8))
     M.mat('skin.001', '#3a0e1c', rough=0.5, tex=dict(kind='plain'))
     M.mat('skin.002', '#9a6b3e', rough=0.6, tex=dict(kind='skin', warts=0.0, spots=0.3))
-    M.mat('bone', '#e3d39a', rough=0.45)
+    M.mat('bone', '#e3d39a', rough=0.45, tex=dict(kind='bone', patina='#a08040'))
     M.mat('eye', '#f2dc6a', rough=0.25, spec=0.7)
     M.mat('eye.001', '#e0880f', rough=0.25, spec=0.7)
     M.mat('eye.002', '#120806', rough=0.2, spec=0.8)
@@ -134,7 +134,6 @@ def build_duende(id='duende_verde', drum=False):
     vest = L.intersect(vest, L.halfspace((0, 0, 0.565), (0, 0, 1)))
     for s in (1, -1):   # mangas cortas harapientas
         vest = L.intersect(vest, L.ragged(L.mirror(sh, s), L.mirror(sh, s) - L.mirror(el, s), -0.045, 0.018, 7, keep='above', seed=5 + s, up_hint=(0, 0, 1)))
-    vest = L.subtract(vest, L.ellipsoid((0, -0.11, 0.53), (0.03, 0.04, 0.05)), 0.006)   # escote en pico
     b.add(vest, 'cloth_main', k=0.002, bones=['hips', 'spine', 'chest'])
     # calzones harapientos
     for s in (1, -1):
@@ -180,11 +179,11 @@ def build_duende(id='duende_verde', drum=False):
         if i == 4:
             continue   # le falta uno
         y = np.interp(x, sx, sy) + 0.005; zt = np.interp(x, sx, sz) + 0.007
-        hgt = 0.009 + rng.random() * 0.005
-        t.add(L.box((x, y, zt - hgt * 0.5), (0.0052, 0.003, hgt * 0.5), rot=(6, rng.normal(0, 10), rng.normal(0, 12)), r=0.0021), K, bones='head')
+        hgt = 0.012 + rng.random() * 0.006
+        t.add(L.box((x, y, zt - hgt * 0.5), (0.0058, 0.0032, hgt * 0.5), rot=(8, rng.normal(0, 12), rng.normal(0, 14)), r=0.0024), K, bones='head')
     for x in (-0.03, 0.026):
         y = np.interp(x, sx, sy) + 0.004; z = np.interp(x, sx, sz)
-        t.add(L.rcone((x, y, z - 0.01), (x * 1.08, y - 0.002, z + 0.003), 0.0042, 0.0011), K, bones='jaw')
+        t.add(L.rcone((x, y, z - 0.012), (x * 1.08, y - 0.003, z + 0.006), 0.0048, 0.0012), K, bones='jaw')
 
     M.skel = Sk
     return M
