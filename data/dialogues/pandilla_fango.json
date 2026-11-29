@@ -38,7 +38,7 @@
 			]
 		},
 		"pagado": {
-			"texto": "¡Diez de polvo, diez de luz, / pasa, Caído, y que te parta… la cruz! / No, eso no. Eso no rimaba bien. / Pasa y ya está. Estamos tristes también.",
+			"texto": "¡Diez de polvo, diez de luz, / pasa, Caído, y… y… ¡avestruz! / No, eso no. Eso no rimaba bien. / Pasa y ya está. Estamos tristes también.",
 			"opciones": [
 				{"texto": "¿Por qué estáis tristes?", "ir": "luto"},
 				{"texto": "Adiós.", "ir": "fin"}

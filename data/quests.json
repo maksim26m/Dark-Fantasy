@@ -6,25 +6,72 @@
 		"npc": "ormund",
 		"resumen": "Has caído en Duermevela, el sueño de un Sol dormido. Para volver a casa tienes que reunir sus siete Brasas y llevarlas al Castillo de la Mano, donde aguarda el Rey Insomne.",
 		"etapas": [
-			{"texto": "Despiertas en un hoyo de musgo, en un claro donde las piedras brillan. A lo lejos hay ventanas amarillas. Las ventanas encendidas siempre quieren decir lo mismo: alguien está despierto. Ve hacia ellas.", "disparador": "inicio"},
-			{"texto": "Has llegado a Musgovilla, una aldea de casas-seta y gnomos que se esconden al verte. Sobre los tejados hay una torre con un fuego azul en lo alto. Dicen que ahí vive alguien que sabe cosas. Dicen también que se le olvidan.", "disparador": "poi:musgovilla"},
-			{"texto": "Ormund, el mago del caldero, te lo ha dicho clarito: esto es Duermevela, el sueño de un Sol dormido. Para volver a casa tienes que despertarlo, y para despertarlo hacen falta sus siete Brasas. Antes de irte, enciende la Vela de la Plaza. Las velas no te dejan perderte del todo.", "disparador": "dialogo:ormund"},
-			{"texto": "Siete Brasas, siete sitios. Ormund recuerda tres: una se cuece en la Ciénaga, al oeste; otra la llora el Ojo del Monte, al norte; otra la guarda un caballero entre rosas, al noreste. Las otras cuatro las sabe Florindo, que lo oye todo en la taberna. Pregunta. Camina. Mira hacia arriba de vez en cuando.", "disparador": "dialogo:ormund"},
-			{"texto": "Tienes una Brasa. Pesa como un gatito dormido y calienta como una taza entre las manos. Arriba, en el cielo, se ha abierto un ojo. No pasa nada. Te faltan seis.", "disparador": "brasas>=1"},
-			{"texto": "Dos Brasas. Por la noche (siempre es de noche) se dan calor la una a la otra dentro de tu bolsa. Ormund dice que vuelvas a verlo cuando quieras: siempre tiene sopa y casi siempre tiene respuestas. Te faltan cinco.", "disparador": "brasas>=2"},
-			{"texto": "Tres Brasas. La luna ya no sonríe igual: sonríe más, que es peor. Ormund quiere contarte algo que dijo mal el primer día. Te faltan cuatro.", "disparador": "brasas>=3"},
-			{"texto": "Cuatro Brasas. Ya tienes más de las que te faltan. En Musgovilla te miran con cariño y con pena, como se mira a alguien que se va de viaje. Te faltan tres.", "disparador": "brasas>=4"},
-			{"texto": "Cinco Brasas. Ormund te ha hablado de las velas: alguien, hace mucho, las inventó para no tener miedo. Cada vez que enciendes una, en un castillo lejano alguien levanta la cabeza. Te faltan dos.", "disparador": "brasas>=5"},
-			{"texto": "Seis Brasas. Los ojos del cielo ya no parpadean. En los santuarios, la Luna te habla con una voz muy dulce. Demasiado dulce. Solo te falta una.", "disparador": "brasas>=6"},
-			{"texto": "Siete Brasas. Se calientan a la vez dentro de tu bolsa, como gatos que oyen abrir una lata. Al noroeste, sobre el abismo, un puente que no estaba empieza a estar.", "disparador": "brasas>=7"},
-			{"texto": "El Puente de Alba está encendido. Cada tablón se vuelve de oro cuando lo pisas y se apaga cuando pasas. Al otro lado espera el Castillo de la Mano, con sus ventanas rojas. Enciende la Vela del Umbral antes de cruzar. Por si acaso. Casi nunca pasa nada.", "disparador": "poi:puente_alba"},
-			{"texto": "Estás en la ciudadela. Un bufón sin risa guarda la puerta, unos guardias con ojeras no consiguen dormirse y en una biblioteca alguien ha contado todas las ovejas del mundo. Sube. El Rey Insomne está arriba, en la palma de la Mano.", "disparador": "poi:puerta_rastrillo"},
-			{"texto": "El Rey Insomne es grande, azul y está cansadísimo. Te ha pedido que no grites. Junto a su trono hay un hogar frío con la ceniza intacta desde hace siglos, y en las esquinas del salón, cuatro cajas de música. Dales cuerda. Esquiva lo que sale de él cuando parpadea.", "disparador": "dialogo:rey_insomne"},
-			{"texto": "Ya está. Tienes las siete Brasas delante del hogar, la Luna en la ventana y un Rey que no puede dormir. Lo que pase ahora lo decides tú. Nadie te va a reñir. No pasa nada. Casi nunca pasa nada.", "disparador": "flag:en_sala_trono"}
+			{
+				"texto": "Despiertas en un hoyo de musgo, en un claro donde las piedras brillan. A lo lejos hay ventanas amarillas. Las ventanas encendidas siempre quieren decir lo mismo: alguien está despierto. Ve hacia ellas.",
+				"disparador": "inicio"
+			},
+			{
+				"texto": "Has llegado a Musgovilla, una aldea de casas-seta y gnomos que se esconden al verte. Sobre los tejados hay una torre con un fuego azul en lo alto. Dicen que ahí vive alguien que sabe cosas. Dicen también que se le olvidan.",
+				"disparador": "poi:musgovilla"
+			},
+			{
+				"texto": "Ormund, el mago del caldero, te lo ha dicho clarito: esto es Duermevela, el sueño de un Sol dormido. Para volver a casa tienes que despertarlo, y para despertarlo hacen falta sus siete Brasas. Antes de irte, enciende la Vela de la Plaza. Las velas no te dejan perderte del todo.",
+				"disparador": "dialogo:ormund"
+			},
+			{
+				"texto": "Siete Brasas, siete sitios. Ormund recuerda tres: una se cuece en la Ciénaga, al oeste; otra la llora el Ojo del Monte, al norte; otra la guarda un caballero entre rosas, al noreste. Las otras cuatro las sabe Florindo, que lo oye todo en la taberna. Pregunta. Camina. Mira hacia arriba de vez en cuando.",
+				"disparador": "dialogo:ormund"
+			},
+			{
+				"texto": "Tienes una Brasa. Pesa como un gatito dormido y calienta como una taza entre las manos. Arriba, en el cielo, se ha abierto un ojo. No pasa nada. Te faltan seis.",
+				"disparador": "brasas>=1"
+			},
+			{
+				"texto": "Dos Brasas. Por la noche (siempre es de noche) se dan calor la una a la otra dentro de tu bolsa. Ormund dice que vuelvas a verlo cuando quieras: siempre tiene sopa y casi siempre tiene respuestas. Te faltan cinco.",
+				"disparador": "brasas>=2"
+			},
+			{
+				"texto": "Tres Brasas. La luna ya no sonríe igual: sonríe más, que es peor. Ormund quiere contarte algo que dijo mal el primer día. Te faltan cuatro.",
+				"disparador": "brasas>=3"
+			},
+			{
+				"texto": "Cuatro Brasas. Ya tienes más de las que te faltan. En Musgovilla te miran con cariño y con pena, como se mira a alguien que se va de viaje. Te faltan tres.",
+				"disparador": "brasas>=4"
+			},
+			{
+				"texto": "Cinco Brasas. Ormund te ha hablado de las velas: alguien, hace mucho, las inventó para no tener miedo. Cada vez que enciendes una, en un castillo lejano alguien levanta la cabeza. Te faltan dos.",
+				"disparador": "brasas>=5"
+			},
+			{
+				"texto": "Seis Brasas. Los ojos del cielo ya no parpadean. En los santuarios, la Luna te habla con una voz muy dulce. Demasiado dulce. Solo te falta una.",
+				"disparador": "brasas>=6"
+			},
+			{
+				"texto": "Siete Brasas. Se calientan a la vez dentro de tu bolsa, como gatos que oyen abrir una lata. Al noroeste, sobre el abismo, un puente que no estaba empieza a estar.",
+				"disparador": "brasas>=7"
+			},
+			{
+				"texto": "El Puente de Alba está encendido. Cada tablón se vuelve de oro cuando lo pisas y se apaga cuando pasas. Al otro lado espera el Castillo de la Mano, con sus ventanas rojas. Enciende la Vela del Umbral antes de cruzar. Por si acaso. Casi nunca pasa nada.",
+				"disparador": "poi:puente_alba"
+			},
+			{
+				"texto": "Estás en la ciudadela. Un bufón sin risa guarda la puerta, unos guardias con ojeras no consiguen dormirse y en una biblioteca alguien ha contado todas las ovejas del mundo. Sube. El Rey Insomne está arriba, en la palma de la Mano.",
+				"disparador": "poi:puerta_rastrillo"
+			},
+			{
+				"texto": "El Rey Insomne es grande, azul y está cansadísimo. Te ha pedido que no grites. Junto a su trono hay un hogar frío con la ceniza intacta desde hace siglos, y en las esquinas del salón, cuatro cajas de música. Dales cuerda. Esquiva lo que sale de él cuando parpadea.",
+				"disparador": "dialogo:rey_insomne"
+			},
+			{
+				"texto": "Ya está. Tienes las siete Brasas delante del hogar, la Luna en la ventana y un Rey que no puede dormir. Lo que pase ahora lo decides tú. Nadie te va a reñir. No pasa nada. Casi nunca pasa nada.",
+				"disparador": "flag:en_sala_trono"
+			}
 		],
-		"recompensa": {"polvo": 0, "objetos": {}}
+		"recompensa": {
+			"polvo": 0,
+			"objetos": {}
+		}
 	},
-
 	"brasa_caldero": {
 		"titulo": "La sopa que no se enfría",
 		"tipo": "principal",
@@ -32,14 +79,30 @@
 		"npc": "madre_cienaga",
 		"resumen": "En la Ciénaga Esmeralda, la Madre Ciénaga cuece la Sopa de Todos con una Brasa del Sol bajo el caldero. No piensa dártela por las buenas.",
 		"etapas": [
-			{"texto": "Florindo dice que en la Ciénaga Esmeralda, al oeste, vive una bruja enorme que cuece algo en un caldero que no se apaga nunca. «Sigue el humo verde. Si huele a nabo, vas bien.»", "disparador": "dialogo:florindo"},
-			{"texto": "La Madre Ciénaga vive en una cabaña sobre pilotes y llama renacuajo a todo el mundo. Cuece la Sopa de Todos con una Brasa del Sol debajo del caldero. Ha dicho que no. Lo ha dicho con un cucharón en la mano.", "disparador": "dialogo:madre_cienaga"},
-			{"texto": "Para estropearle el caldero hay que echarle lo contrario de lo que cuece: escarcha al hervor, creciente a lo que encoge y mal olor al sueño. Lleva de las tres. Lleva de sobra.", "disparador": "dialogo:madre_cienaga"},
-			{"texto": "La Madre Ciénaga se ha sentado en un montículo, resoplando, y te ha dado la Brasa con el cucharón. «Quema menos de lo que parece. Como yo.» Te ha dicho que vuelvas a cenar cuando quieras. Lo ha dicho como una amenaza. No lo era.", "disparador": "jefe:madre_cienaga"}
+			{
+				"texto": "Florindo dice que en la Ciénaga Esmeralda, al oeste, vive una bruja enorme que cuece algo en un caldero que no se apaga nunca. «Sigue el humo verde. Si huele a nabo, vas bien.»",
+				"disparador": "dialogo:florindo"
+			},
+			{
+				"texto": "La Madre Ciénaga vive en una cabaña sobre pilotes y llama renacuajo a todo el mundo. Cuece la Sopa de Todos con una Brasa del Sol debajo del caldero. Ha dicho que no. Lo ha dicho con un cucharón en la mano.",
+				"disparador": "dialogo:madre_cienaga"
+			},
+			{
+				"texto": "Para estropearle el caldero hay que echarle lo contrario de lo que cuece: escarcha al hervor, creciente a lo que encoge y mal olor al sueño. Lleva de las tres. Lleva de sobra.",
+				"disparador": "dialogo:madre_cienaga"
+			},
+			{
+				"texto": "La Madre Ciénaga se ha sentado en un montículo, resoplando, y te ha dado la Brasa con el cucharón. «Quema menos de lo que parece. Como yo.» Te ha dicho que vuelvas a cenar cuando quieras. Lo ha dicho como una amenaza. No lo era.",
+				"disparador": "jefe:madre_cienaga"
+			}
 		],
-		"recompensa": {"polvo": 60, "objetos": {"brasa_caldero": 1}}
+		"recompensa": {
+			"polvo": 60,
+			"objetos": {
+				"brasa_caldero": 1
+			}
+		}
 	},
-
 	"brasa_ojo": {
 		"titulo": "La lágrima del monte",
 		"tipo": "principal",
@@ -47,14 +110,30 @@
 		"npc": "vigia",
 		"resumen": "El Ojo del Monte no ha cerrado el párpado desde que el Sol se durmió. La Brasa es una lágrima que no ha podido llorar.",
 		"etapas": [
-			{"texto": "Al norte, en la cara sur de la montaña, hay un ojo verde de treinta metros. Te mira. Cuando parpadea, el mundo respira. Dicen que tiene dentro una Brasa, como una lágrima que no le sale.", "disparador": "poi:ojo_monte"},
-			{"texto": "El Vigía, un búho que lleva trescientos años sin pestañear, te ha dado el truco: «Lo que mira sin descanso no soporta que lo miren. Devuélvele la luna.» Hay espejos de cristal por toda la ladera.", "disparador": "dialogo:vigia"},
-			{"texto": "Seis espejos, y solo se pueden girar cuando el Ojo parpadea. Cuando mira, quédate quieto: los cuervos y los esqueletos de la ladera se ponen alerta. La luz tiene que saltar de espejo en espejo hasta el iris.", "disparador": "flag:espejo_1"},
-			{"texto": "El Ojo ha llorado. La Brasa ha caído rodando por la Cascada del Río Lento y, por primera vez en siglos, la montaña ha cerrado el ojo. Duerme. En el cielo, mientras tanto, se ha abierto otro.", "disparador": "flag:espejos_6"}
+			{
+				"texto": "Al norte, en la cara sur de la montaña, hay un ojo verde de treinta metros. Te mira. Cuando parpadea, el mundo respira. Dicen que tiene dentro una Brasa, como una lágrima que no le sale.",
+				"disparador": "poi:ojo_monte"
+			},
+			{
+				"texto": "El Vigía, un búho que lleva trescientos años sin pestañear, te ha dado el truco: «Lo que mira sin descanso no soporta que lo miren. Devuélvele la luna.» Hay espejos de cristal por toda la ladera.",
+				"disparador": "dialogo:vigia"
+			},
+			{
+				"texto": "Seis espejos, y solo se pueden girar cuando el Ojo parpadea. Cuando mira, quédate quieto: los cuervos y los esqueletos de la ladera se ponen alerta. La luz tiene que saltar de espejo en espejo hasta el iris.",
+				"disparador": "flag:espejo_1"
+			},
+			{
+				"texto": "El Ojo ha llorado. La Brasa ha caído rodando por la Cascada del Río Lento y, por primera vez en siglos, la montaña ha cerrado el ojo. Duerme. En el cielo, mientras tanto, se ha abierto otro.",
+				"disparador": "flag:espejos_6"
+			}
 		],
-		"recompensa": {"polvo": 60, "objetos": {"brasa_ojo": 1}}
+		"recompensa": {
+			"polvo": 60,
+			"objetos": {
+				"brasa_ojo": 1
+			}
+		}
 	},
-
 	"brasa_caballero": {
 		"titulo": "Tres campanas para un caballero",
 		"tipo": "principal",
@@ -62,16 +141,38 @@
 		"npc": "cortesanos_piedra",
 		"resumen": "En los Jardines, un caballero gigante duerme arrodillado con una Brasa entre los guanteletes. Solo despierta con las tres campanas del Cementerio Risueño.",
 		"etapas": [
-			{"texto": "En los Jardines, entre zarzas y rosas negras, hay un caballero gigante arrodillado. Las rosas le han subido por las grebas. Entre los guanteletes, algo brilla. No se despierta con nada.", "disparador": "poi:caballero_dormido"},
-			{"texto": "Los Cortesanos de Piedra, con la boca limpia de musgo, te lo han dicho a coro: «Tres campanas lo duermen y tres campanas lo despiertan.» Las campanas están en el Campanario Torcido del Cementerio Risueño, al sur.", "disparador": "dialogo:cortesanos_piedra"},
-			{"texto": "El Sepulturero Feliz dice que a las tres campanas les faltan los badajos. El de Plata está en el Mausoleo del Rey de Copas. El de Hueso, al fondo de la Cripta de los Chistes. El de Cristal lo usa la Banda de los Huesos de triángulo.", "disparador": "dialogo:sepulturero_feliz"},
-			{"texto": "Has tocado las tres campanas. El sonido ha cruzado el reino como cruza una noticia. En los Jardines, el caballero ha levantado la cabeza. Te espera. Con honor, que es lo peor.", "disparador": "flag:campana_cristal"},
-			{"texto": "Duelo de honor. Con cada golpe que le aciertas se le cae una pieza de armadura, y debajo solo hay flores. No te preocupes por él. Él no se preocupa.", "disparador": "dialogo:caballero_dormido"},
-			{"texto": "Del Caballero Dormido solo queda un montón de rosas con forma de hombre arrodillado. La Brasa estaba entre ellas. «Llevádsela vos. Yo ya florezco.»", "disparador": "jefe:caballero_dormido"}
+			{
+				"texto": "En los Jardines, entre zarzas y rosas negras, hay un caballero gigante arrodillado. Las rosas le han subido por las grebas. Entre los guanteletes, algo brilla. No se despierta con nada.",
+				"disparador": "poi:caballero_dormido"
+			},
+			{
+				"texto": "Los Cortesanos de Piedra, con la boca limpia de musgo, te lo han dicho a coro: «Tres campanas lo duermen y tres campanas lo despiertan.» Las campanas están en el Campanario Torcido del Cementerio Risueño, al sur.",
+				"disparador": "dialogo:cortesanos_piedra"
+			},
+			{
+				"texto": "El Sepulturero Feliz dice que a las tres campanas les faltan los badajos. El de Plata está en el Mausoleo del Rey de Copas. El de Hueso, al fondo de la Cripta de los Chistes. El de Cristal lo usa la Banda de los Huesos de triángulo.",
+				"disparador": "dialogo:sepulturero_feliz"
+			},
+			{
+				"texto": "Has tocado las tres campanas. El sonido ha cruzado el reino como cruza una noticia. En los Jardines, el caballero ha levantado la cabeza. Te espera. Con honor, que es lo peor.",
+				"disparador": "flag:campana_cristal"
+			},
+			{
+				"texto": "Duelo de honor. Con cada golpe que le aciertas se le cae una pieza de armadura, y debajo solo hay flores. No te preocupes por él. Él no se preocupa.",
+				"disparador": "dialogo:caballero_dormido"
+			},
+			{
+				"texto": "Del Caballero Dormido solo queda un montón de rosas con forma de hombre arrodillado. La Brasa estaba entre ellas. «Llevádsela vos. Yo ya florezco.»",
+				"disparador": "jefe:caballero_dormido"
+			}
 		],
-		"recompensa": {"polvo": 80, "objetos": {"brasa_caballero": 1}}
+		"recompensa": {
+			"polvo": 80,
+			"objetos": {
+				"brasa_caballero": 1
+			}
+		}
 	},
-
 	"brasa_reloj": {
 		"titulo": "Las tres y diecisiete",
 		"tipo": "principal",
@@ -79,15 +180,34 @@
 		"npc": "relojera_tic",
 		"resumen": "En las Praderas del Reloj Parado todo se detuvo a las 3:17. La Brasa es la cuerda del Reloj Mayor, y la Lechuza de Cuerda no quiere que el tiempo vuelva a pasar.",
 		"etapas": [
-			{"texto": "En las Praderas todo está quieto a las 3:17: las semillas de diente de león en el aire, una ola de hierba a medio romper, los pájaros a medio vuelo. Solo te mueves tú. Eso da un poco de miedo, y un poco de vergüenza.", "disparador": "poi:praderas"},
-			{"texto": "La Relojera Tic, que tiene un reloj por corazón, te ha dado una Llave de Cuerda. Hay cuatro relojes enterrados en las praderas, uno por cada punto cardinal. Cuando les das cuerda, el tiempo vuelve un ratito.", "disparador": "dialogo:relojera_tic"},
-			{"texto": "Has dado cuerda a los cuatro relojes. Algo grande se ha movido en lo alto del Reloj Mayor: unas alas de latón y unos ojos de esfera. La Lechuza de Cuerda baja a ver quién le ha desordenado la hora.", "disparador": "flag:reloj_oeste"},
-			{"texto": "La Lechuza no quería hacer daño. Quería que el Sol no llegara tarde a nada, y paró el tiempo para que no pasara. Sus engranajes no soportan el frío. Llévale escarcha.", "disparador": "dialogo:lechuza_cuerda"},
-			{"texto": "El Reloj Mayor ha dado las 3:18 por primera vez desde siempre. La Brasa ha caído de su esfera como un péndulo que se suelta. Ha pasado un minuto. Un minuto entero. Qué cosa más grande, un minuto.", "disparador": "jefe:lechuza_cuerda"}
+			{
+				"texto": "En las Praderas todo está quieto a las 3:17: las semillas de diente de león en el aire, una ola de hierba a medio romper, los pájaros a medio vuelo. Solo te mueves tú. Eso da un poco de miedo, y un poco de vergüenza.",
+				"disparador": "poi:praderas"
+			},
+			{
+				"texto": "La Relojera Tic, que tiene un reloj por corazón, te ha dado una Llave de Cuerda. Hay cuatro relojes enterrados en las praderas, uno por cada punto cardinal. Cuando les das cuerda, el tiempo vuelve un ratito.",
+				"disparador": "dialogo:relojera_tic"
+			},
+			{
+				"texto": "Has dado cuerda a los cuatro relojes. Algo grande se ha movido en lo alto del Reloj Mayor: unas alas de latón y unos ojos de esfera. La Lechuza de Cuerda baja a ver quién le ha desordenado la hora.",
+				"disparador": "flag:reloj_oeste"
+			},
+			{
+				"texto": "La Lechuza no quería hacer daño. Quería que el Sol no llegara tarde a nada, y paró el tiempo para que no pasara. Sus engranajes no soportan el frío. Llévale escarcha.",
+				"disparador": "dialogo:lechuza_cuerda"
+			},
+			{
+				"texto": "El Reloj Mayor ha dado las 3:18 por primera vez desde siempre. La Brasa ha caído de su esfera como un péndulo que se suelta. Ha pasado un minuto. Un minuto entero. Qué cosa más grande, un minuto.",
+				"disparador": "jefe:lechuza_cuerda"
+			}
 		],
-		"recompensa": {"polvo": 80, "objetos": {"brasa_reloj": 1}}
+		"recompensa": {
+			"polvo": 80,
+			"objetos": {
+				"brasa_reloj": 1
+			}
+		}
 	},
-
 	"brasa_feria": {
 		"titulo": "Damas y desvelados",
 		"tipo": "principal",
@@ -95,17 +215,44 @@
 		"npc": "maestro_pista",
 		"resumen": "La Feria de Medianoche funciona sola gracias a una Brasa del Sol. Su Maestro de Pista, una marioneta con chistera, la juega en tres números.",
 		"etapas": [
-			{"texto": "Al norte de las Praderas, una feria abandonada funciona sola por las noches. Un carrusel gira sin nadie, la noria cruje y en la Gran Carpa una marioneta con chistera presenta números para un público que no está.", "disparador": "poi:feria"},
-			{"texto": "El Maestro de Pista te ha propuesto un trato: si ganas sus tres números, te dejará intentar llevarte la Brasa que enciende las bombillas. Tiro, espejos y carrusel. Los boletos que ganes son tuyos.", "disparador": "dialogo:maestro_pista"},
-			{"texto": "Has ganado el número de tiro. Las dianas de lata con cara de luna se han quedado temblando y una te ha guiñado el ojo. Era de lata. Aun así.", "disparador": "flag:numero_tiro"},
-			{"texto": "Has salido del Laberinto de Espejos. El truco era seguir a tu reflejo, que llegaba tarde, y no a ti. Uno de los reflejos se ha quedado dentro. No era el tuyo. Casi seguro.", "disparador": "flag:numero_espejos"},
-			{"texto": "Has ganado la carrera de carrusel sin caerte del caballo de pesadilla. El caballo te ha dado las gracias. Los caballos de carrusel no hablan. Este, por lo visto, sí.", "disparador": "flag:numero_carrusel"},
-			{"texto": "La marioneta baila colgada de sus hilos, que suben y se pierden en el cielo. Quémaselos con Fuego Fatuo. Pero no los sigas con la vista. Mejor no.", "disparador": "dialogo:maestro_pista"},
-			{"texto": "El Maestro de Pista se ha quedado sentado en el suelo, como un niño, con los hilos quemados. Te ha dado la Brasa, y las bombillas se apagan una a una. «Ahora me muevo solo», ha dicho. «Qué miedo da.»", "disparador": "jefe:maestro_pista"}
+			{
+				"texto": "Al norte de las Praderas, una feria abandonada funciona sola por las noches. Un carrusel gira sin nadie, la noria cruje y en la Gran Carpa una marioneta con chistera presenta números para un público que no está.",
+				"disparador": "poi:feria"
+			},
+			{
+				"texto": "El Maestro de Pista te ha propuesto un trato: si ganas sus tres números, te dejará intentar llevarte la Brasa que enciende las bombillas. Tiro, espejos y carrusel. Los boletos que ganes son tuyos.",
+				"disparador": "dialogo:maestro_pista"
+			},
+			{
+				"texto": "Has ganado el número de tiro. Las dianas de lata con cara de luna se han quedado temblando y una te ha guiñado el ojo. Era de lata. Aun así.",
+				"disparador": "flag:numero_tiro"
+			},
+			{
+				"texto": "Has salido del Laberinto de Espejos. El truco era seguir a tu reflejo, que llegaba tarde, y no a ti. Uno de los reflejos se ha quedado dentro. No era el tuyo. Casi seguro.",
+				"disparador": "flag:numero_espejos"
+			},
+			{
+				"texto": "Has ganado la carrera de carrusel sin caerte del caballo de pesadilla. El caballo te ha dado las gracias. Los caballos de carrusel no hablan. Este, por lo visto, sí.",
+				"disparador": "flag:numero_carrusel"
+			},
+			{
+				"texto": "La marioneta baila colgada de sus hilos, que suben y se pierden en el cielo. Quémaselos con Fuego Fatuo. Pero no los sigas con la vista. Mejor no.",
+				"disparador": "dialogo:maestro_pista"
+			},
+			{
+				"texto": "El Maestro de Pista se ha quedado sentado en el suelo, como un niño, con los hilos quemados. Te ha dado la Brasa, y las bombillas se apagan una a una. «Ahora me muevo solo», ha dicho. «Qué miedo da.»",
+				"disparador": "jefe:maestro_pista"
+			}
 		],
-		"recompensa": {"polvo": 90, "objetos": {"brasa_feria": 1, "ficha_carrusel": 1, "boleto_feria": 3}}
+		"recompensa": {
+			"polvo": 90,
+			"objetos": {
+				"brasa_feria": 1,
+				"ficha_carrusel": 1,
+				"boleto_feria": 3
+			}
+		}
 	},
-
 	"brasa_gigante": {
 		"titulo": "La nana correcta",
 		"tipo": "principal",
@@ -113,15 +260,34 @@
 		"npc": "guardian_sueno",
 		"resumen": "El Gigante que Ronca aprieta una Brasa en el puño. No hay pelea: solo la soltará si le cantas la nana correcta.",
 		"etapas": [
-			{"texto": "Las colinas del valle son gigantes dormidos cubiertos de césped. Uno ronca tan fuerte que el suelo sube y baja. Tiene el puño cerrado, y dentro del puño algo da calor.", "disparador": "poi:gigante_ronca"},
-			{"texto": "El Guardián del Sueño pide silencio. Dice que al Gigante que Ronca no se le quita nada por la fuerza: hay que cantarle la nana correcta para que lo suelte en sueños. Y si se despierta un gigante, se despierta una colina.", "disparador": "dialogo:guardian_sueno"},
-			{"texto": "En el valle hay tres nanas: la de las Orugas, que enseña Mamá Oruga; la del Silencio, que enseña el Guardián; y la del Lago, que se aprende escuchando junto al Lago de la Lágrima. El Gigante habla en sueños. Escúchalo.", "disparador": "dialogo:guardian_sueno"},
-			{"texto": "Dice que la de las orugas le hace cosquillas, que la del silencio le da miedo y que quiere «la que suena a agua». Si te equivocas, se dará la vuelta y el valle se moverá. No pasa nada. Vuelve a probar.", "disparador": "dialogo:gigante_ronca"},
-			{"texto": "Has cantado bien. El Gigante ha abierto el puño despacio, como se abre una flor muy grande, y ahí estaba la Brasa, calentita, con la forma de su mano por dentro. Sigue roncando. Mejor así.", "disparador": "dialogo:gigante_ronca"}
+			{
+				"texto": "Las colinas del valle son gigantes dormidos cubiertos de césped. Uno ronca tan fuerte que el suelo sube y baja. Tiene el puño cerrado, y dentro del puño algo da calor.",
+				"disparador": "poi:gigante_ronca"
+			},
+			{
+				"texto": "El Guardián del Sueño pide silencio. Dice que al Gigante que Ronca no se le quita nada por la fuerza: hay que cantarle la nana correcta para que lo suelte en sueños. Y si se despierta un gigante, se despierta una colina.",
+				"disparador": "dialogo:guardian_sueno"
+			},
+			{
+				"texto": "En el valle hay tres nanas: la de las Orugas, que enseña Mamá Oruga; la del Silencio, que enseña el Guardián; y la del Lago, que se aprende escuchando junto al Lago de la Lágrima. El Gigante habla en sueños. Escúchalo.",
+				"disparador": "dialogo:guardian_sueno"
+			},
+			{
+				"texto": "Dice que la de las orugas le hace cosquillas, que la del silencio le da miedo y que quiere «la que suena a agua». Si te equivocas, se dará la vuelta y el valle se moverá. No pasa nada. Vuelve a probar.",
+				"disparador": "dialogo:gigante_ronca"
+			},
+			{
+				"texto": "Has cantado bien. El Gigante ha abierto el puño despacio, como se abre una flor muy grande, y ahí estaba la Brasa, calentita, con la forma de su mano por dentro. Sigue roncando. Mejor así.",
+				"disparador": "dialogo:gigante_ronca"
+			}
 		],
-		"recompensa": {"polvo": 70, "objetos": {"brasa_gigante": 1}}
+		"recompensa": {
+			"polvo": 70,
+			"objetos": {
+				"brasa_gigante": 1
+			}
+		}
 	},
-
 	"brasa_lucero": {
 		"titulo": "El lucero del alba",
 		"tipo": "principal",
@@ -129,15 +295,34 @@
 		"npc": "barquero_nubes",
 		"resumen": "En lo alto de la Pirámide del Lucero, en el Mar de Nubes, espera la estrella que anuncia el alba. Para llegar hay que pagarle al Barquero con un sueño.",
 		"etapas": [
-			{"texto": "En el Muelle de Nubes, al sureste, espera una barca que navega por el Mar de Nubes. El Barquero no cobra en polvo de estrella. Cobra en sueños: tienes que contarle uno.", "disparador": "poi:muelle_nubes"},
-			{"texto": "Le has contado un sueño al Barquero de Nubes. Lo ha doblado con cuidado y se lo ha guardado en el sombrero. La barca se ha soltado sola del muelle.", "disparador": "flag:barquero_pagado"},
-			{"texto": "El Mar de Nubes se camina. Hay pirámides arcoíris que flotan y ojos enormes en el cielo. Desde la Isla del Sol Dormido se ve a lo lejos una cara dorada que duerme medio hundida en las nubes, como en un edredón. Es él.", "disparador": "poi:isla_sol_dormido"},
-			{"texto": "La Pirámide del Lucero está viva. Sus franjas de luz arcoíris son trampas y sus plataformas solo existen mientras están iluminadas. Lleva Frascos de Luz para encender las que se apagan.", "disparador": "poi:piramide_lucero"},
-			{"texto": "Has cogido el Lucero. Pesa lo que pesa una promesa pequeña. Allá lejos, el Sol ha fruncido el ceño en sueños, como quien oye su nombre desde otra habitación.", "disparador": "jefe:guardian_lucero"}
+			{
+				"texto": "En el Muelle de Nubes, al sureste, espera una barca que navega por el Mar de Nubes. El Barquero no cobra en polvo de estrella. Cobra en sueños: tienes que contarle uno.",
+				"disparador": "poi:muelle_nubes"
+			},
+			{
+				"texto": "Le has contado un sueño al Barquero de Nubes. Lo ha doblado con cuidado y se lo ha guardado en el sombrero. La barca se ha soltado sola del muelle.",
+				"disparador": "flag:barquero_pagado"
+			},
+			{
+				"texto": "El Mar de Nubes se camina. Hay pirámides arcoíris que flotan y ojos enormes en el cielo. Desde la Isla del Sol Dormido se ve a lo lejos una cara dorada que duerme medio hundida en las nubes, como en un edredón. Es él.",
+				"disparador": "poi:isla_sol_dormido"
+			},
+			{
+				"texto": "La Pirámide del Lucero está viva. Sus franjas de luz arcoíris son trampas y sus plataformas solo existen mientras están iluminadas. Lleva Frascos de Luz para encender las que se apagan.",
+				"disparador": "poi:piramide_lucero"
+			},
+			{
+				"texto": "Has cogido el Lucero. Pesa lo que pesa una promesa pequeña. Allá lejos, el Sol ha fruncido el ceño en sueños, como quien oye su nombre desde otra habitación.",
+				"disparador": "jefe:guardian_lucero"
+			}
 		],
-		"recompensa": {"polvo": 100, "objetos": {"brasa_lucero": 1}}
+		"recompensa": {
+			"polvo": 100,
+			"objetos": {
+				"brasa_lucero": 1
+			}
+		}
 	},
-
 	"escondite_ninos": {
 		"titulo": "Los niños que se esconden",
 		"tipo": "secundaria",
@@ -145,14 +330,30 @@
 		"npc": "ninos_gnomo",
 		"resumen": "Los niños gnomo de Musgovilla juegan al escondite y te han elegido para buscar. Uno de ellos dice que se esconde «en un sueño».",
 		"etapas": [
-			{"texto": "Cinco niños gnomo juegan al escondite en Musgovilla y te han nombrado buscador sin preguntarte. Te han dicho que cuentes hasta cien. Has contado hasta veinte. No se lo digas.", "disparador": "dialogo:ninos_gnomo"},
-			{"texto": "Has encontrado a cuatro: uno en el pozo de los deseos, otro dentro de una calabaza azul, otro en el sombrero del espantapájaros del huerto y otro debajo de un banco de la plaza, al lado de los pies del Alcalde. Falta Musguito. Los demás dicen que se esconde «en un sueño».", "disparador": "flag:ninos_4"},
-			{"texto": "El sueño más gordo de Musgovilla es el del Alcalde Musgo, que duerme y firma. Musguito estaba en el cajón de sus papeles, dormido también, abrazado a un decreto que decía: «Queda prohibido que me encuentren». Lo has encontrado igual.", "disparador": "dialogo:alcalde_musgo"},
-			{"texto": "Los niños gnomo te han hecho de su banda, la de los que encuentran. Te han dado un premio: lo que llevaban en los bolsillos. Era un calcetín de rayas que no es de ninguno de ellos.", "disparador": "dialogo:ninos_gnomo"}
+			{
+				"texto": "Cinco niños gnomo juegan al escondite en Musgovilla y te han nombrado buscador sin preguntarte. Te han dicho que cuentes hasta cien. Has contado hasta veinte. No se lo digas.",
+				"disparador": "dialogo:ninos_gnomo"
+			},
+			{
+				"texto": "Has encontrado a cuatro: uno en el pozo de los deseos, otro dentro de una calabaza azul, otro en el sombrero del espantapájaros del huerto y otro debajo de un banco de la plaza, al lado de los pies del Alcalde. Falta Musguito. Los demás dicen que se esconde «en un sueño».",
+				"disparador": "flag:ninos_4"
+			},
+			{
+				"texto": "El sueño más gordo de Musgovilla es el del Alcalde Musgo, que duerme y firma. Musguito estaba en el cajón de sus papeles, dormido también, abrazado a un decreto que decía: «Queda prohibido que me encuentren». Lo has encontrado igual.",
+				"disparador": "dialogo:alcalde_musgo"
+			},
+			{
+				"texto": "Los niños gnomo te han hecho de su banda, la de los que encuentran. Te han dado un premio: lo que llevaban en los bolsillos. Era un calcetín de rayas que no es de ninguno de ellos.",
+				"disparador": "dialogo:ninos_gnomo"
+			}
 		],
-		"recompensa": {"polvo": 20, "objetos": {"calcetin_desparejado": 1}}
+		"recompensa": {
+			"polvo": 20,
+			"objetos": {
+				"calcetin_desparejado": 1
+			}
+		}
 	},
-
 	"fuegos_tia_polvora": {
 		"titulo": "Fuegos para cuando algo se encienda",
 		"tipo": "secundaria",
@@ -160,14 +361,31 @@
 		"npc": "tia_polvora",
 		"resumen": "Tía Pólvora quiere celebrar cada Brasa con fuegos artificiales, pero le faltan ingredientes y un permiso firmado por un alcalde que nunca se despierta.",
 		"etapas": [
-			{"texto": "Tía Pólvora quiere tirar fuegos artificiales cada vez que vuelvas con una Brasa. Necesita tres Setas Rubí, tres Polvos de Polilla y un permiso. El permiso es lo difícil.", "disparador": "dialogo:tia_polvora"},
-			{"texto": "Le has llevado los ingredientes. Tía Pólvora ha llenado ocho cohetes y se ha chamuscado una ceja, la de siempre. Ahora falta que el Alcalde Musgo firme. El Alcalde duerme, pero firma dormido. Ponle el papel debajo de la pluma.", "disparador": "dialogo:tia_polvora"},
-			{"texto": "El Alcalde ha firmado sin abrir los ojos. El decreto permite lanzar fuegos «cada vez que algo se encienda». También dice algo de un barco. Nadie sabe qué barco.", "disparador": "dialogo:alcalde_musgo"},
-			{"texto": "Desde hoy, cada vez que vuelves a Musgovilla con una Brasa, el cielo se llena de chispas rosas y verdes. La luna mira los fuegos con mucha atención. No aplaude. Las lunas no tienen manos.", "disparador": "dialogo:tia_polvora"}
+			{
+				"texto": "Tía Pólvora quiere tirar fuegos artificiales cada vez que vuelvas con una Brasa. Necesita tres Setas Rubí, tres Polvos de Polilla y un permiso. El permiso es lo difícil.",
+				"disparador": "dialogo:tia_polvora"
+			},
+			{
+				"texto": "Le has llevado los ingredientes. Tía Pólvora ha llenado ocho cohetes y se ha chamuscado una ceja, la de siempre. Ahora falta que el Alcalde Musgo firme. El Alcalde duerme, pero firma dormido. Ponle el papel debajo de la pluma.",
+				"disparador": "dialogo:tia_polvora"
+			},
+			{
+				"texto": "El Alcalde ha firmado sin abrir los ojos. El decreto permite lanzar fuegos «cada vez que algo se encienda». También dice algo de un barco. Nadie sabe qué barco.",
+				"disparador": "dialogo:alcalde_musgo"
+			},
+			{
+				"texto": "Desde hoy, cada vez que vuelves a Musgovilla con una Brasa, el cielo se llena de chispas rosas y verdes. La luna mira los fuegos con mucha atención. No aplaude. Las lunas no tienen manos.",
+				"disparador": "dialogo:tia_polvora"
+			}
 		],
-		"recompensa": {"polvo": 30, "objetos": {"frasco_fuego": 3, "sello_alcalde": 1}}
+		"recompensa": {
+			"polvo": 30,
+			"objetos": {
+				"frasco_fuego": 3,
+				"sello_alcalde": 1
+			}
+		}
 	},
-
 	"cartel_que_miente": {
 		"titulo": "Casa, en todas direcciones",
 		"tipo": "secundaria",
@@ -175,14 +393,30 @@
 		"npc": "cartel_que_miente",
 		"resumen": "El Cartel que Miente señala CASA en seis direcciones. Sigue cada flecha y descubre adónde lleva de verdad.",
 		"etapas": [
-			{"texto": "El cartel torcido del Claro tiene seis flechas y todas dicen CASA. Ha dicho que cinco mienten y una no. Luego ha dicho que eso también era mentira.", "disparador": "dialogo:cartel_que_miente"},
-			{"texto": "Has seguido tres flechas. Una lleva a Musgovilla, que es una casa, sí, pero de otros. Otra, a la Ciénaga, a la casa de una bruja con muy mal genio. Otra, a la Puerta Sola del Bosque Añil, que da al mismo bosque, pero de día.", "disparador": "flag:flechas_3"},
-			{"texto": "Has seguido las otras tres: el Cementerio Risueño (casa definitiva, dice el Sepulturero), el Muelle de Nubes (casa de nadie) y el Castillo de la Mano (casa del Rey). Ninguna es la tuya.", "disparador": "flag:flechas_6"},
-			{"texto": "Has vuelto al cartel a quejarte. Ha girado la sexta flecha hacia arriba, hacia el cielo, hacia el sitio donde debería estar el sol. «Esa», ha dicho. «Esa no miente. Pero tampoco ayuda mucho, ¿verdad?»", "disparador": "dialogo:cartel_que_miente"}
+			{
+				"texto": "El cartel torcido del Claro tiene seis flechas y todas dicen CASA. Ha dicho que cinco mienten y una no. Luego ha dicho que eso también era mentira.",
+				"disparador": "dialogo:cartel_que_miente"
+			},
+			{
+				"texto": "Has seguido tres flechas. Una lleva a Musgovilla, que es una casa, sí, pero de otros. Otra, a la Ciénaga, a la casa de una bruja con muy mal genio. Otra, a la Puerta Sola del Bosque Añil, que da al mismo bosque, pero de día.",
+				"disparador": "flag:flechas_3"
+			},
+			{
+				"texto": "Has seguido las otras tres: el Cementerio Risueño (casa definitiva, dice el Sepulturero), el Muelle de Nubes (casa de nadie) y el Castillo de la Mano (casa del Rey). Ninguna es la tuya.",
+				"disparador": "flag:flechas_6"
+			},
+			{
+				"texto": "Has vuelto al cartel a quejarte. Ha girado la sexta flecha hacia arriba, hacia el cielo, hacia el sitio donde debería estar el sol. «Esa», ha dicho. «Esa no miente. Pero tampoco ayuda mucho, ¿verdad?»",
+				"disparador": "dialogo:cartel_que_miente"
+			}
 		],
-		"recompensa": {"polvo": 25, "objetos": {"guijarro_claro": 1}}
+		"recompensa": {
+			"polvo": 25,
+			"objetos": {
+				"guijarro_claro": 1
+			}
+		}
 	},
-
 	"sombrero_senor_palido": {
 		"titulo": "El sombrero del Señor Pálido",
 		"tipo": "secundaria",
@@ -190,14 +424,30 @@
 		"npc": "senor_palido",
 		"resumen": "Un fantasma muy educado busca su chistera por el Bosque Añil. Sin ella no recuerda adónde iba.",
 		"etapas": [
-			{"texto": "Un fantasma con levita y sin sombrero se ha disculpado contigo por estar en medio. Se llama el Señor Pálido. Ha perdido su chistera y, sin ella, no recuerda adónde iba. «Con mucha prisa, eso sí. Ya llego tarde.»", "disparador": "dialogo:senor_palido"},
-			{"texto": "Dice que el viento se la llevó hacia arriba, «más arriba que todo». Lo más alto del Bosque Añil es la Seta Madre. Las setas rebotan, y con un Frasco Creciente las pequeñas se vuelven escaleras.", "disparador": "dialogo:senor_palido"},
-			{"texto": "La chistera estaba en lo alto de la Seta Madre, enganchada en una gota de luz. Por dentro lleva una etiqueta: «Si me encuentra, devuélvame a la Viuda del Velo».", "disparador": "item:sombrero_palido"},
-			{"texto": "El Señor Pálido se ha puesto el sombrero y se ha acordado de todo: iba a visitar a alguien, hace muchísimo. Ha escrito una carta a toda prisa y te la ha dado. «Para la Viuda del Velo, en el Cementerio Risueño. Dígale que voy. Que voy despacio, pero que voy.»", "disparador": "dialogo:senor_palido"}
+			{
+				"texto": "Un fantasma con levita y sin sombrero se ha disculpado contigo por estar en medio. Se llama el Señor Pálido. Ha perdido su chistera y, sin ella, no recuerda adónde iba. «Con mucha prisa, eso sí. Ya llego tarde.»",
+				"disparador": "dialogo:senor_palido"
+			},
+			{
+				"texto": "Dice que el viento se la llevó hacia arriba, «más arriba que todo». Lo más alto del Bosque Añil es la Seta Madre. Las setas rebotan, y con un Frasco Creciente las pequeñas se vuelven escaleras.",
+				"disparador": "dialogo:senor_palido"
+			},
+			{
+				"texto": "La chistera estaba en lo alto de la Seta Madre, enganchada en una gota de luz. Por dentro lleva una etiqueta: «Si me encuentra, devuélvame a la Viuda del Velo».",
+				"disparador": "item:sombrero_palido"
+			},
+			{
+				"texto": "El Señor Pálido se ha puesto el sombrero y se ha acordado de todo: iba a visitar a alguien, hace muchísimo. Ha escrito una carta a toda prisa y te la ha dado. «Para la Viuda del Velo, en el Cementerio Risueño. Dígale que voy. Que voy despacio, pero que voy.»",
+				"disparador": "dialogo:senor_palido"
+			}
 		],
-		"recompensa": {"polvo": 30, "objetos": {"carta_palido": 1}}
+		"recompensa": {
+			"polvo": 30,
+			"objetos": {
+				"carta_palido": 1
+			}
+		}
 	},
-
 	"recetario_abuela_rizo": {
 		"titulo": "El recetario de Abuela Rizo",
 		"tipo": "secundaria",
@@ -205,14 +455,30 @@
 		"npc": "abuela_rizo",
 		"resumen": "Abuela Rizo cambia recetas por ingredientes. Tiene tres encargos y tres recetas para quien los cumpla.",
 		"etapas": [
-			{"texto": "Abuela Rizo recoge setas desde antes de que las setas fueran tan grandes. Te enseñará una receta por cada encargo. «Las recetas no se regalan, cielo. Se cambian. Como los cromos.» Primer encargo: cinco Alas de Mariposa de la Fuente de las Mariposas, que aparecen sueltas en el agua, de una en una.", "disparador": "dialogo:abuela_rizo"},
-			{"texto": "Le has llevado las alas y te ha enseñado el Frasco Menguante. Segundo encargo: tres Dientes de Duende. «Los duendes los pierden riéndose. Hazlos reír.»", "disparador": "dialogo:abuela_rizo"},
-			{"texto": "Le has llevado los dientes y te ha enseñado el Frasco de Hedor. «Es muy útil. No me preguntes para qué lo quiero yo.» Tercer encargo: un Hueso Cantor del Cementerio Risueño, al este.", "disparador": "dialogo:abuela_rizo"},
-			{"texto": "Abuela Rizo ha soplado el Hueso Cantor y se le han saltado las lágrimas: «Así silbaba mi marido.» Te ha enseñado el Filtro de Vigilia y te ha dado un beso en la frente que huele a seta.", "disparador": "dialogo:abuela_rizo"}
+			{
+				"texto": "Abuela Rizo recoge setas desde antes de que las setas fueran tan grandes. Te enseñará una receta por cada encargo. «Las recetas no se regalan, cielo. Se cambian. Como los cromos.» Primer encargo: cinco Alas de Mariposa de la Fuente de las Mariposas, que aparecen sueltas en el agua, de una en una.",
+				"disparador": "dialogo:abuela_rizo"
+			},
+			{
+				"texto": "Le has llevado las alas y te ha enseñado el Frasco Menguante. Segundo encargo: tres Dientes de Duende. «Los duendes los pierden riéndose. Hazlos reír.»",
+				"disparador": "dialogo:abuela_rizo"
+			},
+			{
+				"texto": "Le has llevado los dientes y te ha enseñado el Frasco de Hedor. «Es muy útil. No me preguntes para qué lo quiero yo.» Tercer encargo: un Hueso Cantor del Cementerio Risueño, al este.",
+				"disparador": "dialogo:abuela_rizo"
+			},
+			{
+				"texto": "Abuela Rizo ha soplado el Hueso Cantor y se le han saltado las lágrimas: «Así silbaba mi marido.» Te ha enseñado el Filtro de Vigilia y te ha dado un beso en la frente que huele a seta.",
+				"disparador": "dialogo:abuela_rizo"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {"tonico_rocio": 3}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {
+				"tonico_rocio": 3
+			}
+		}
 	},
-
 	"polilla_reina": {
 		"titulo": "La Polilla Reina",
 		"tipo": "secundaria",
@@ -220,14 +486,31 @@
 		"npc": "abuela_rizo",
 		"resumen": "En lo más hondo del Bosque Añil, la Gran Polilla persigue cualquier luz. Es un jefe opcional que se vence con ingenio y con faroles.",
 		"etapas": [
-			{"texto": "En el Nido de la Polilla Reina, en lo más hondo del Bosque Añil, algo enorme bate las alas. Todas las polillas del bosque vuelan hacia allí cuando enciendes el candil. Abuela Rizo dice que la Reina no es mala: solo quiere tu luz.", "disparador": "dialogo:abuela_rizo"},
-			{"texto": "La Gran Polilla es tan grande como una casa y en las alas tiene ojos dibujados que miran. La atraen los faroles del nido: apágalos o enciéndelos para moverla. Si apagas tu candil, te pierde.", "disparador": "poi:nido_polilla"},
-			{"texto": "Has vencido a la Polilla Reina, o la has dejado sin luz que perseguir, que para ella es lo mismo. Se ha posado en el suelo del nido, ha plegado las alas y se le ha soltado una.", "disparador": "jefe:gran_polilla"},
-			{"texto": "Te has llevado un Ala de la Polilla Reina, del tamaño de una sábana. Le crecerá otra, dice Abuela Rizo. «Les crecen siempre. Por eso las polillas no tienen miedo de nada, salvo de la oscuridad.»", "disparador": "dialogo:abuela_rizo"}
+			{
+				"texto": "En el Nido de la Polilla Reina, en lo más hondo del Bosque Añil, algo enorme bate las alas. Todas las polillas del bosque vuelan hacia allí cuando enciendes el candil. Abuela Rizo dice que la Reina no es mala: solo quiere tu luz.",
+				"disparador": "dialogo:abuela_rizo"
+			},
+			{
+				"texto": "La Gran Polilla es tan grande como una casa y en las alas tiene ojos dibujados que miran. La atraen los faroles del nido: apágalos o enciéndelos para moverla. Si apagas tu candil, te pierde.",
+				"disparador": "poi:nido_polilla"
+			},
+			{
+				"texto": "Has vencido a la Polilla Reina, o la has dejado sin luz que perseguir, que para ella es lo mismo. Se ha posado en el suelo del nido, ha plegado las alas y se le ha soltado una.",
+				"disparador": "jefe:gran_polilla"
+			},
+			{
+				"texto": "Te has llevado un Ala de la Polilla Reina, del tamaño de una sábana. Le crecerá otra, dice Abuela Rizo. «Les crecen siempre. Por eso las polillas no tienen miedo de nada, salvo de la oscuridad.»",
+				"disparador": "dialogo:abuela_rizo"
+			}
 		],
-		"recompensa": {"polvo": 80, "objetos": {"ala_polilla_reina": 1, "polvo_polilla": 6}}
+		"recompensa": {
+			"polvo": 80,
+			"objetos": {
+				"ala_polilla_reina": 1,
+				"polvo_polilla": 6
+			}
+		}
 	},
-
 	"corona_rey_croac": {
 		"titulo": "La corona del Rey Croac",
 		"tipo": "secundaria",
@@ -235,14 +518,31 @@
 		"npc": "rey_croac",
 		"resumen": "Un sapo destronado quiere recuperar su corona de siete puntas. Se la quitó un duende tamborilero en una fiesta «que no fue culpa de nadie».",
 		"etapas": [
-			{"texto": "En una charca de la Ciénaga, un sapo gordo con capa de musgo se ha presentado como el Rey Croac, soberano de siete nenúfares. Le falta la corona. «Me la quitó un duende con tambor. En una fiesta. No fue culpa de nadie. Fue culpa de él.»", "disparador": "dialogo:rey_croac"},
-			{"texto": "El tamborilero vive en la Isla del Tamborilero, en mitad de la ciénaga, rodeado de su pandilla, y lleva la corona de sombrero aunque le queda grande. Puedes dormirlos con una Nana, ganarles una adivinanza o, si eres bruja, pedírsela por favor.", "disparador": "dialogo:rey_croac"},
-			{"texto": "Tienes la corona: siete puntas, una por nenúfar. Al cogerla, todas las ranas de la ciénaga se han callado a la vez, no se sabe si por respeto o por miedo.", "disparador": "item:corona_croac"},
-			{"texto": "El Rey Croac se ha puesto la corona y ha croado un discurso de veinte minutos que nadie ha entendido. Las ranas han aplaudido con las ancas. Te ha nombrado Caballero del Nenúfar, que no da nada salvo el saludo de todas las ranas del reino cada vez que pasas.", "disparador": "dialogo:rey_croac"}
+			{
+				"texto": "En una charca de la Ciénaga, un sapo gordo con capa de musgo se ha presentado como el Rey Croac, soberano de siete nenúfares. Le falta la corona. «Me la quitó un duende con tambor. En una fiesta. No fue culpa de nadie. Fue culpa de él.»",
+				"disparador": "dialogo:rey_croac"
+			},
+			{
+				"texto": "El tamborilero vive en la Isla del Tamborilero, en mitad de la ciénaga, rodeado de su pandilla, y lleva la corona de sombrero aunque le queda grande. Puedes dormirlos con una Nana, ganarles una adivinanza o, si eres bruja, pedírsela por favor.",
+				"disparador": "dialogo:rey_croac"
+			},
+			{
+				"texto": "Tienes la corona: siete puntas, una por nenúfar. Al cogerla, todas las ranas de la ciénaga se han callado a la vez, no se sabe si por respeto o por miedo.",
+				"disparador": "item:corona_croac"
+			},
+			{
+				"texto": "El Rey Croac se ha puesto la corona y ha croado un discurso de veinte minutos que nadie ha entendido. Las ranas han aplaudido con las ancas. Te ha nombrado Caballero del Nenúfar, que no da nada salvo el saludo de todas las ranas del reino cada vez que pasas.",
+				"disparador": "dialogo:rey_croac"
+			}
 		],
-		"recompensa": {"polvo": 45, "objetos": {"lagrima_cienaga": 5, "frasco_rana": 2}}
+		"recompensa": {
+			"polvo": 45,
+			"objetos": {
+				"lagrima_cienaga": 5,
+				"frasco_rana": 2
+			}
+		}
 	},
-
 	"tambor_del_fango": {
 		"titulo": "El tambor de la Pandilla del Fango",
 		"tipo": "secundaria",
@@ -250,14 +550,30 @@
 		"npc": "pandilla_fango",
 		"resumen": "La Pandilla del Fango ha perdido la baqueta de su tamborilero, y sin tambor no hay fiesta. Proponen un acertijo a cambio de un favor.",
 		"etapas": [
-			{"texto": "La Pandilla del Fango está de luto: el tamborilero ha perdido la baqueta y sin tambor no saben cuándo reírse. Te lo han dicho en rima: «Baqueta de ciprés, perdida está; / quien nos la devuelva, fiesta tendrá.»", "disparador": "dialogo:pandilla_fango"},
-			{"texto": "Has resuelto su acertijo: la respuesta era una camisa. La del duende jefe cuelga del Árbol de los Duendes Colgados, y en el bolsillo había una pista: «Donde cuelgan los que duermen, al revés.»", "disparador": "dialogo:pandilla_fango"},
-			{"texto": "La baqueta estaba en el Árbol de los Duendes Colgados, en la mano de un duende que duerme cabeza abajo. Para cogerla sin despertarlo, mejor una Nana. O mucho cuidado. O ser muy pequeño.", "disparador": "item:baqueta_tambor"},
-			{"texto": "El tamborilero ha vuelto a tocar y la Pandilla del Fango ha bailado hasta caerse en el barro, que es lo que más le gusta. Desde hoy no te asaltan en la ciénaga: te saludan con una rima mala. Es peor, pero es mejor.", "disparador": "dialogo:pandilla_fango"}
+			{
+				"texto": "La Pandilla del Fango está de luto: el tamborilero ha perdido la baqueta y sin tambor no saben cuándo reírse. Te lo han dicho en rima: «Baqueta de ciprés, perdida está; / quien nos la devuelva, fiesta tendrá.»",
+				"disparador": "dialogo:pandilla_fango"
+			},
+			{
+				"texto": "Has resuelto su acertijo: la respuesta era una camisa. La del duende jefe cuelga del Árbol de los Duendes Colgados, y en el bolsillo había una pista: «Donde cuelgan los que duermen, al revés.»",
+				"disparador": "dialogo:pandilla_fango"
+			},
+			{
+				"texto": "La baqueta estaba en el Árbol de los Duendes Colgados, en la mano de un duende que duerme cabeza abajo. Para cogerla sin despertarlo, mejor una Nana. O mucho cuidado. O ser muy pequeño.",
+				"disparador": "item:baqueta_tambor"
+			},
+			{
+				"texto": "El tamborilero ha vuelto a tocar y la Pandilla del Fango ha bailado hasta caerse en el barro, que es lo que más le gusta. Desde hoy no te asaltan en la ciénaga: te saludan con una rima mala. Es peor, pero es mejor.",
+				"disparador": "dialogo:pandilla_fango"
+			}
 		],
-		"recompensa": {"polvo": 30, "objetos": {"diente_duende": 5}}
+		"recompensa": {
+			"polvo": 30,
+			"objetos": {
+				"diente_duende": 5
+			}
+		}
 	},
-
 	"nino_del_farol": {
 		"titulo": "El niño del farol",
 		"tipo": "secundaria",
@@ -265,14 +581,30 @@
 		"npc": "nino_farol",
 		"resumen": "Un niño con un farol apagado busca el camino a casa por la Marisma. No sabe que es un fantasma.",
 		"etapas": [
-			{"texto": "En el Embarcadero de Papel hay un niño con un farolillo apagado. Dice que se ha perdido y que su casa está «donde van los faroles». Tiene los pies mojados y no deja huellas.", "disparador": "dialogo:nino_farol"},
-			{"texto": "La Vieja Juncia dice que todos los faroles de la Marisma acaban en el Remolino de Faroles. También dice, muy bajito, que el niño no sabe lo que es y que no se lo digas. «Hay cosas que se saben solas, cuando toca.»", "disparador": "dialogo:vieja_juncia"},
-			{"texto": "Para encender el farol del niño hace falta una llama que no queme. Vale la luz de un Frasco de Luz, o la de una Vela de Vigilia, si la llevas dentro.", "disparador": "dialogo:nino_farol"},
-			{"texto": "Has acompañado al niño al Remolino de Faroles. Ha encendido su farol, lo ha soltado en el agua y el farol ha flotado con los demás, girando despacio. El niño ya no estaba. En la orilla flotaba una frase de alguien que soñó aquí: «Ya voy, mamá.»", "disparador": "dialogo:nino_farol"}
+			{
+				"texto": "En el Embarcadero de Papel hay un niño con un farolillo apagado. Dice que se ha perdido y que su casa está «donde van los faroles». Tiene los pies mojados y no deja huellas.",
+				"disparador": "dialogo:nino_farol"
+			},
+			{
+				"texto": "La Vieja Juncia dice que todos los faroles de la Marisma acaban en el Remolino de Faroles. También dice, muy bajito, que el niño no sabe lo que es y que no se lo digas. «Hay cosas que se saben solas, cuando toca.»",
+				"disparador": "dialogo:vieja_juncia"
+			},
+			{
+				"texto": "Para encender el farol del niño hace falta una llama que no queme. Vale la luz de un Frasco de Luz, o la de una Vela de Vigilia, si la llevas dentro.",
+				"disparador": "dialogo:nino_farol"
+			},
+			{
+				"texto": "Has acompañado al niño al Remolino de Faroles. Ha encendido su farol, lo ha soltado en el agua y el farol ha flotado con los demás, girando despacio. El niño ya no estaba. En la orilla flotaba una frase de alguien que soñó aquí: «Ya voy, mamá.»",
+				"disparador": "dialogo:nino_farol"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {"corazon_farol": 1}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {
+				"corazon_farol": 1
+			}
+		}
 	},
-
 	"cabellos_de_luna": {
 		"titulo": "Cabellos de luna",
 		"tipo": "secundaria",
@@ -280,14 +612,30 @@
 		"npc": "vieja_juncia",
 		"resumen": "La Vieja Juncia teje cestas con cabellos de luna. Le faltan cinco para terminar una que lleva tejiendo «desde que la luna tenía flequillo».",
 		"etapas": [
-			{"texto": "La Vieja Juncia teje cestas con cabellos de luna, unas hebras de luz finísima que se enganchan en los juncos. Le faltan cinco para terminar una. «Solo se enganchan con luna llena, cielo. Y solo en los juncos altos.»", "disparador": "dialogo:vieja_juncia"},
-			{"texto": "Has encontrado tres cabellos de luna. Al soltar uno de los juncos, alguien ha dicho «ay» desde muy arriba. Juncia dice que no te preocupes: la luna tiene mucho pelo y muy poca paciencia.", "disparador": "item:cabello_luna>=3"},
-			{"texto": "Tienes los cinco. Juncia ha terminado la cesta y la ha puesto bocabajo sobre la mesa: no es una cesta, es una jaula pequeña. «Para guardar sueños», ha dicho. «Si no, se escapan.»", "disparador": "dialogo:vieja_juncia"},
-			{"texto": "Juncia te ha regalado un trébol de musgo que apareció dentro de la cesta al terminarla. No lo puso ella. «Las cestas dan cosas cuando están contentas. Como las personas.»", "disparador": "dialogo:vieja_juncia"}
+			{
+				"texto": "La Vieja Juncia teje cestas con cabellos de luna, unas hebras de luz finísima que se enganchan en los juncos. Le faltan cinco para terminar una. «Solo se enganchan con luna llena, cielo. Y solo en los juncos altos.»",
+				"disparador": "dialogo:vieja_juncia"
+			},
+			{
+				"texto": "Has encontrado tres cabellos de luna. Al soltar uno de los juncos, alguien ha dicho «ay» desde muy arriba. Juncia dice que no te preocupes: la luna tiene mucho pelo y muy poca paciencia.",
+				"disparador": "item:cabello_luna>=3"
+			},
+			{
+				"texto": "Tienes los cinco. Juncia ha terminado la cesta y la ha puesto bocabajo sobre la mesa: no es una cesta, es una jaula pequeña. «Para guardar sueños», ha dicho. «Si no, se escapan.»",
+				"disparador": "dialogo:vieja_juncia"
+			},
+			{
+				"texto": "Juncia te ha regalado un trébol de musgo que apareció dentro de la cesta al terminarla. No lo puso ella. «Las cestas dan cosas cuando están contentas. Como las personas.»",
+				"disparador": "dialogo:vieja_juncia"
+			}
 		],
-		"recompensa": {"polvo": 35, "objetos": {"trebol_musgo": 1}}
+		"recompensa": {
+			"polvo": 35,
+			"objetos": {
+				"trebol_musgo": 1
+			}
+		}
 	},
-
 	"pierna_hojalata": {
 		"titulo": "La pierna del Capitán",
 		"tipo": "secundaria",
@@ -295,14 +643,30 @@
 		"npc": "capitan_hojalata",
 		"resumen": "Al Capitán Hojalata le falta una pierna y no puede pasar revista a su regimiento, que duerme tumbado entre helechos.",
 		"etapas": [
-			{"texto": "Un soldado de hojalata con una sola pierna te ha dado el alto desde un helecho. Es el Capitán Hojalata. Su regimiento duerme tumbado por el bosque y él no puede pasar revista a la pata coja. «Sería una deshonra. Y me caería.»", "disparador": "dialogo:capitan_hojalata"},
-			{"texto": "El Capitán sospecha de la Muñeca Remedios, «que colecciona cosas que no son suyas con mucha educación». Su casa de muñecas tiene cuatro plantas y es del tamaño de una mansión. Ve con cuidado: es muy amable.", "disparador": "dialogo:capitan_hojalata"},
-			{"texto": "La pierna estaba en la cuarta planta de la Casa de Muñecas, en una vitrina con una etiqueta: «Pierna de un señor que vino a tomar el té». Remedios dice que te la puedes llevar si te tomas un té con ella. Uno. Solo uno.", "disparador": "dialogo:muneca_remedios"},
-			{"texto": "El Capitán Hojalata vuelve a tener dos piernas. Ha pasado revista a su regimiento tumbado, uno por uno, y les ha dado las buenas noches a todos. Luego se ha cuadrado ante ti. «Si alguna vez necesitáis un ejército, no lo tengo. Pero lo intentaría.»", "disparador": "dialogo:capitan_hojalata"}
+			{
+				"texto": "Un soldado de hojalata con una sola pierna te ha dado el alto desde un helecho. Es el Capitán Hojalata. Su regimiento duerme tumbado por el bosque y él no puede pasar revista a la pata coja. «Sería una deshonra. Y me caería.»",
+				"disparador": "dialogo:capitan_hojalata"
+			},
+			{
+				"texto": "El Capitán sospecha de la Muñeca Remedios, «que colecciona cosas que no son suyas con mucha educación». Su casa de muñecas tiene cuatro plantas y es del tamaño de una mansión. Ve con cuidado: es muy amable.",
+				"disparador": "dialogo:capitan_hojalata"
+			},
+			{
+				"texto": "La pierna estaba en la cuarta planta de la Casa de Muñecas, en una vitrina con una etiqueta: «Pierna de un señor que vino a tomar el té». Remedios dice que te la puedes llevar si te tomas un té con ella. Uno. Solo uno.",
+				"disparador": "dialogo:muneca_remedios"
+			},
+			{
+				"texto": "El Capitán Hojalata vuelve a tener dos piernas. Ha pasado revista a su regimiento tumbado, uno por uno, y les ha dado las buenas noches a todos. Luego se ha cuadrado ante ti. «Si alguna vez necesitáis un ejército, no lo tengo. Pero lo intentaría.»",
+				"disparador": "dialogo:capitan_hojalata"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {"herradura_caballito": 1}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {
+				"herradura_caballito": 1
+			}
+		}
 	},
-
 	"ojo_de_pelusa": {
 		"titulo": "El ojo de botón",
 		"tipo": "secundaria",
@@ -310,14 +674,30 @@
 		"npc": "pelusa",
 		"resumen": "Pelusa, el osito sabio, perdió un ojo de botón. Lo tiene la Dríade Tuerta, en la Arboleda de los Susurros, y ella no regala ojos: los cambia.",
 		"etapas": [
-			{"texto": "Pelusa, un osito de peluche con un ojo de botón y un agujero donde estaba el otro, dice que con un solo ojo se ve la mitad de las cosas, «pero la mitad más importante». Aun así, echa de menos el otro.", "disparador": "dialogo:pelusa"},
-			{"texto": "Pelusa sabe que su ojo lo tiene la Dríade Tuerta, en la Arboleda de los Susurros, al norte. La Dríade cambia un ojo por otro y nunca regala. «Llévale algo que haya mirado mucho», dice.", "disparador": "dialogo:pelusa"},
-			{"texto": "La Dríade ha aceptado el cambio: el ojo de botón por algo que haya mirado mucho. De propina te ha dado un ojo de vidrio, porque dice que los ojos solos se aburren.", "disparador": "dialogo:driade_tuerta"},
-			{"texto": "Pelusa vuelve a tener dos ojos. Se ha quedado mirándote un rato largo con los dos. «Ahora veo la otra mitad», ha dicho. «También es bonita. Un poco más triste.»", "disparador": "dialogo:pelusa"}
+			{
+				"texto": "Pelusa, un osito de peluche con un ojo de botón y un agujero donde estaba el otro, dice que con un solo ojo se ve la mitad de las cosas, «pero la mitad más importante». Aun así, echa de menos el otro.",
+				"disparador": "dialogo:pelusa"
+			},
+			{
+				"texto": "Pelusa sabe que su ojo lo tiene la Dríade Tuerta, en la Arboleda de los Susurros, al norte. La Dríade cambia un ojo por otro y nunca regala. «Llévale algo que haya mirado mucho», dice.",
+				"disparador": "dialogo:pelusa"
+			},
+			{
+				"texto": "La Dríade ha aceptado el cambio: el ojo de botón por algo que haya mirado mucho. De propina te ha dado un ojo de vidrio, porque dice que los ojos solos se aburren.",
+				"disparador": "dialogo:driade_tuerta"
+			},
+			{
+				"texto": "Pelusa vuelve a tener dos ojos. Se ha quedado mirándote un rato largo con los dos. «Ahora veo la otra mitad», ha dicho. «También es bonita. Un poco más triste.» Te ha regalado una canica que encontró en el Río de Canicas: tiene un ojo de gato dentro, y a Pelusa ya le sobran ojos.",
+				"disparador": "dialogo:pelusa"
+			}
 		],
-		"recompensa": {"polvo": 35, "objetos": {"ojo_de_vidrio": 1}}
+		"recompensa": {
+			"polvo": 35,
+			"objetos": {
+				"canica_ojo_gato": 1
+			}
+		}
 	},
-
 	"orugas_mama": {
 		"titulo": "Las orugas de Mamá Oruga",
 		"tipo": "secundaria",
@@ -325,14 +705,30 @@
 		"npc": "mama_oruga",
 		"resumen": "Mamá Oruga pastorea orugas gigantes entre las barrigas de los gigantes dormidos. Esta noche le faltan tres.",
 		"etapas": [
-			{"texto": "Mamá Oruga pastorea orugas gigantes entre las barrigas de los gigantes dormidos. Esta noche le faltan tres. «Siempre se pierden las mismas: Lunes, Miércoles y la Pequeña.»", "disparador": "dialogo:mama_oruga"},
-			{"texto": "Lunes estaba en el Ombligo, enroscada al calor. Miércoles, en lo alto de la Nariz del Norte, mirando el paisaje. Falta la Pequeña, que es la más grande.", "disparador": "flag:orugas_2"},
-			{"texto": "La Pequeña estaba en el Pozo de Ronquido, subiendo y bajando con cada ronquido del gigante, feliz. Para bajarla, espera a que el gigante coja aire, o dale un empujoncito con una Ráfaga.", "disparador": "flag:orugas_3"},
-			{"texto": "Las tres orugas han vuelto con su madre. Mamá Oruga te ha cantado la Nana de las Orugas para darte las gracias. Hace cosquillas. Muchas.", "disparador": "dialogo:mama_oruga"}
+			{
+				"texto": "Mamá Oruga pastorea orugas gigantes entre las barrigas de los gigantes dormidos. Esta noche le faltan tres. «Siempre se pierden las mismas: Lunes, Miércoles y la Pequeña.»",
+				"disparador": "dialogo:mama_oruga"
+			},
+			{
+				"texto": "Lunes estaba en el Ombligo, enroscada al calor. Miércoles, en lo alto de la Nariz del Norte, mirando el paisaje. Falta la Pequeña, que es la más grande.",
+				"disparador": "flag:orugas_2"
+			},
+			{
+				"texto": "La Pequeña estaba en el Pozo de Ronquido, subiendo y bajando con cada ronquido del gigante, feliz. Para bajarla, espera a que el gigante coja aire, o dale un empujoncito con una Ráfaga.",
+				"disparador": "flag:orugas_3"
+			},
+			{
+				"texto": "Las tres orugas han vuelto con su madre. Mamá Oruga te ha cantado la Nana de las Orugas para darte las gracias. Hace cosquillas. Muchas.",
+				"disparador": "dialogo:mama_oruga"
+			}
 		],
-		"recompensa": {"polvo": 30, "objetos": {"musgo_plateado": 5}}
+		"recompensa": {
+			"polvo": 30,
+			"objetos": {
+				"musgo_plateado": 5
+			}
+		}
 	},
-
 	"voto_silencio": {
 		"titulo": "El voto de silencio",
 		"tipo": "secundaria",
@@ -340,14 +736,30 @@
 		"npc": "guardian_sueno",
 		"resumen": "El Guardián del Sueño te enseñará a no despertar a un gigante, pero antes tienes que aprender a callar.",
 		"etapas": [
-			{"texto": "El Guardián del Sueño es un monje enano que pide silencio con un dedo en los labios. Solo te enseñará a no despertar a un gigante si antes aprendes a no despertarte a ti.", "disparador": "dialogo:guardian_sueno"},
-			{"texto": "Primera prueba: cruzar la Mano Abierta sin hacer ruido, de menhir en menhir, mientras los cinco dedos de piedra respiran. Si corres, tiemblan.", "disparador": "dialogo:guardian_sueno"},
-			{"texto": "Segunda prueba: quedarte quieto junto al Lago de la Lágrima hasta que el gigante que llora en sueños deje de llorar. Tarda. Mientras esperas, escucha el agua. El agua canta algo.", "disparador": "flag:prueba_mano"},
-			{"texto": "El Guardián te ha enseñado la Nana del Silencio, que no tiene sonido: solo es respirar despacio. Dice que la has aprendido muy bien. Lo ha dicho por señas. Las señas decían también: «Pero no es esa la que buscas.»", "disparador": "dialogo:guardian_sueno"}
+			{
+				"texto": "El Guardián del Sueño es un monje enano que pide silencio con un dedo en los labios. Solo te enseñará a no despertar a un gigante si antes aprendes a no despertarte a ti.",
+				"disparador": "dialogo:guardian_sueno"
+			},
+			{
+				"texto": "Primera prueba: cruzar la Mano Abierta sin hacer ruido, de menhir en menhir, mientras los cinco dedos de piedra respiran. Si corres, tiemblan.",
+				"disparador": "dialogo:guardian_sueno"
+			},
+			{
+				"texto": "Segunda prueba: quedarte quieto junto al Lago de la Lágrima hasta que el gigante que llora en sueños deje de llorar. Tarda. Mientras esperas, escucha el agua. El agua canta algo.",
+				"disparador": "flag:prueba_mano"
+			},
+			{
+				"texto": "El Guardián te ha enseñado la Nana del Silencio, que no tiene sonido: solo es respirar despacio. Dice que la has aprendido muy bien. Lo ha dicho por señas. Las señas decían también: «Pero no es esa la que buscas.»",
+				"disparador": "dialogo:guardian_sueno"
+			}
 		],
-		"recompensa": {"polvo": 30, "objetos": {"cascabel_sordo": 1}}
+		"recompensa": {
+			"polvo": 30,
+			"objetos": {
+				"cascabel_sordo": 1
+			}
+		}
 	},
-
 	"hacha_lenador": {
 		"titulo": "El hacha que no quiere talar",
 		"tipo": "secundaria",
@@ -355,14 +767,30 @@
 		"npc": "lenador_arrepentido",
 		"resumen": "El Leñador Arrepentido, un esqueleto con hacha, no puede talar árboles que le miran. Quiere hacer lo contrario: plantar uno.",
 		"etapas": [
-			{"texto": "En una cabaña de la Arboleda vive un esqueleto con un hacha: el Leñador Arrepentido. Lleva siglos sin talar ni un árbol, porque los árboles de aquí tienen ojos y le miran. «¿Cómo vas a cortar algo que te mira?»", "disparador": "dialogo:lenador_arrepentido"},
-			{"texto": "Quiere hacer lo contrario, plantar uno. Pero las semillas de la Arboleda nacen ya con los ojos abiertos y no se dejan. Necesita una semilla dormida. Dice que en el Círculo de Abedules, el anillo de hadas, las bellotas bostezan.", "disparador": "dialogo:lenador_arrepentido"},
-			{"texto": "Tienes una Bellota Dormida y bosteza en tu mano. El Leñador la ha plantado en el claro frente a su cabaña, ha clavado el hacha a su lado como tutor y le ha cantado algo con la mandíbula.", "disparador": "dialogo:lenador_arrepentido"},
-			{"texto": "No ha crecido. Todavía no. «Crecerá cuando se despierte», dice el Leñador, tan contento. Te ha dado una semilla dorada que encontró dentro del primer árbol que taló, hace siglos. Está caliente. «Esta no sé qué espera. Tú a lo mejor sí.»", "disparador": "dialogo:lenador_arrepentido"}
+			{
+				"texto": "En una cabaña de la Arboleda vive un esqueleto con un hacha: el Leñador Arrepentido. Lleva siglos sin talar ni un árbol, porque los árboles de aquí tienen ojos y le miran. «¿Cómo vas a cortar algo que te mira?»",
+				"disparador": "dialogo:lenador_arrepentido"
+			},
+			{
+				"texto": "Quiere hacer lo contrario, plantar uno. Pero las semillas de la Arboleda nacen ya con los ojos abiertos y no se dejan. Necesita una semilla dormida. Dice que en el Círculo de Abedules, el anillo de hadas, las bellotas bostezan.",
+				"disparador": "dialogo:lenador_arrepentido"
+			},
+			{
+				"texto": "Tienes una Bellota Dormida y bosteza en tu mano. El Leñador la ha plantado en el claro frente a su cabaña, ha clavado el hacha a su lado como tutor y le ha cantado algo con la mandíbula.",
+				"disparador": "dialogo:lenador_arrepentido"
+			},
+			{
+				"texto": "No ha crecido. Todavía no. «Crecerá cuando se despierte», dice el Leñador, tan contento. Te ha dado una semilla dorada que encontró dentro del primer árbol que taló, hace siglos. Está caliente. «Esta no sé qué espera. Tú a lo mejor sí.»",
+				"disparador": "dialogo:lenador_arrepentido"
+			}
 		],
-		"recompensa": {"polvo": 35, "objetos": {"semilla_sol": 1}}
+		"recompensa": {
+			"polvo": 35,
+			"objetos": {
+				"semilla_sol": 1
+			}
+		}
 	},
-
 	"ceremonia_te": {
 		"titulo": "La ceremonia del té",
 		"tipo": "secundaria",
@@ -370,14 +798,30 @@
 		"npc": "maestro_sapo",
 		"resumen": "El Maestro Sapo lo sabe todo y no dice nada. Si aprendes su ceremonia, te dará la receta de su té.",
 		"etapas": [
-			{"texto": "El Maestro Sapo vive en la Pagoda Torcida y lo sabe todo. No dice nada. Te ha ofrecido una taza vacía y te ha mirado hasta que has entendido que tenías que llenarla tú.", "disparador": "dialogo:maestro_sapo"},
-			{"texto": "La Ceremonia del Té tiene tres partes: el agua, ni muy fría ni muy caliente; la espera, ni muy corta ni muy larga; y el silencio, muy largo. El Maestro te deja practicar en la Casa de Té Flotante.", "disparador": "dialogo:maestro_sapo"},
-			{"texto": "Has servido tres tazas perfectas. El Maestro Sapo se ha bebido una, ha cerrado los ojos y ha dicho la única palabra que ha pronunciado en cien años: «Bien.»", "disparador": "flag:tazas_3"},
-			{"texto": "El Maestro te ha enseñado la receta de su té, escrita en el poso del fondo de la taza. Luego ha vuelto a callarse, para siempre o hasta la próxima.", "disparador": "dialogo:maestro_sapo"}
+			{
+				"texto": "El Maestro Sapo vive en la Pagoda Torcida y lo sabe todo. No dice nada. Te ha ofrecido una taza vacía y te ha mirado hasta que has entendido que tenías que llenarla tú.",
+				"disparador": "dialogo:maestro_sapo"
+			},
+			{
+				"texto": "La Ceremonia del Té tiene tres partes: el agua, ni muy fría ni muy caliente; la espera, ni muy corta ni muy larga; y el silencio, muy largo. El Maestro te deja practicar en la Casa de Té Flotante.",
+				"disparador": "dialogo:maestro_sapo"
+			},
+			{
+				"texto": "Has servido tres tazas perfectas. El Maestro Sapo se ha bebido una, ha cerrado los ojos y ha dicho la única palabra que ha pronunciado en cien años: «Bien.»",
+				"disparador": "flag:tazas_3"
+			},
+			{
+				"texto": "El Maestro te ha enseñado la receta de su té, escrita en el poso del fondo de la taza. Luego ha vuelto a callarse, para siempre o hasta la próxima.",
+				"disparador": "dialogo:maestro_sapo"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {"te_del_ermitano": 2}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {
+				"te_del_ermitano": 2
+			}
+		}
 	},
-
 	"hermanas_te": {
 		"titulo": "Nube y Brizna",
 		"tipo": "secundaria",
@@ -385,14 +829,30 @@
 		"npc": "nube",
 		"resumen": "Dos hermanas recolectoras llevan doscientos años sin hablarse por culpa de una hoja de té que solo brota al amanecer.",
 		"etapas": [
-			{"texto": "Nube y Brizna recogen té en los Bancales de Jade. Son hermanas y no se hablan. Se pelean por la Hoja del Alba, que brota en el bancal más alto y solo se puede coger cuando amanece.", "disparador": "dialogo:nube"},
-			{"texto": "Nube dice que la hoja es suya porque la vio primero. Brizna dice que es suya porque la regó. Las dos dicen que la otra ronca. Como en Duermevela no amanece, la hoja lleva doscientos años siendo un brote.", "disparador": "dialogo:brizna"},
-			{"texto": "Has subido al bancal más alto por el Puente Colgante de las Mil Cintas. La Hoja del Alba es diminuta y está tibia. Si la coges, no será de ninguna. Si la dejas, tampoco.", "disparador": "item:hoja_alba"},
-			{"texto": "Les has llevado la hoja a las dos a la vez. Se han mirado. Han hecho un té con ella, una taza para cada una, y se lo han bebido sin decir nada. Luego se han reído. Hacía doscientos años que no se reían juntas. La hoja, en el fondo de la taza, sigue verde.", "disparador": "dialogo:nube"}
+			{
+				"texto": "Nube y Brizna recogen té en los Bancales de Jade. Son hermanas y no se hablan. Se pelean por la Hoja del Alba, que brota en el bancal más alto y solo se puede coger cuando amanece.",
+				"disparador": "dialogo:nube"
+			},
+			{
+				"texto": "Nube dice que la hoja es suya porque la vio primero. Brizna dice que es suya porque la regó. Las dos dicen que la otra ronca. Como en Duermevela no amanece, la hoja lleva doscientos años siendo un brote.",
+				"disparador": "dialogo:brizna"
+			},
+			{
+				"texto": "Has subido al bancal más alto por el Puente Colgante de las Mil Cintas. La Hoja del Alba es diminuta y está tibia. Si la coges, no será de ninguna. Si la dejas, tampoco.",
+				"disparador": "item:hoja_alba"
+			},
+			{
+				"texto": "Les has llevado la hoja a las dos a la vez. Se han mirado. Han hecho un té con ella, una taza para cada una, y se lo han bebido sin decir nada. Luego se han reído. Hacía doscientos años que no se reían juntas. La hoja, en el fondo de la taza, sigue verde.",
+				"disparador": "dialogo:nube"
+			}
 		],
-		"recompensa": {"polvo": 35, "objetos": {"hoja_te_eterna": 1}}
+		"recompensa": {
+			"polvo": 35,
+			"objetos": {
+				"hoja_te_eterna": 1
+			}
+		}
 	},
-
 	"risa_bufon": {
 		"titulo": "La risa del Bufón",
 		"tipo": "secundaria",
@@ -400,14 +860,30 @@
 		"npc": "bufon_sin_risa",
 		"resumen": "El Bufón sin Risa perdió su carcajada una noche que el Rey le pidió silencio. Rodó colina abajo hacia «algún sitio con música».",
 		"etapas": [
-			{"texto": "El Bufón sin Risa guarda la Puerta del Rastrillo del Castillo de la Mano. Perdió la risa una noche que el Rey le pidió que no hiciera ruido. «Se me cayó por la ventana. Rodó colina abajo, hacia el este, hacia algún sitio con música.»", "disparador": "dialogo:bufon_sin_risa"},
-			{"texto": "Un sitio con música, hacia el este: la Feria de Medianoche. En la Casa del Terror Amable, entre sustos que piden perdón, hay una botella de gaseosa que dice «¡ja!» cuando la agitas.", "disparador": "dialogo:bufon_sin_risa"},
-			{"texto": "Tienes la Risa Embotellada. Para que el Bufón vuelva a usarla, dice, tiene que haber algo de lo que reírse. «Una risa sin chiste es un estornudo.» En la Feria, el Payaso Triste tiene un chiste que nadie le ha reído nunca.", "disparador": "item:risa_embotellada"},
-			{"texto": "Le has dado al Bufón la risa y el chiste del Payaso. Se ha reído tanto que la carcajada ha cruzado el reino entero, y allá en la Feria el Payaso Triste la ha oído. Desde hoy el Bufón te abre la puerta sin acertijos, y cada vez que pasas se le escapa un «ja».", "disparador": "dialogo:bufon_sin_risa"}
+			{
+				"texto": "El Bufón sin Risa guarda la Puerta del Rastrillo del Castillo de la Mano. Perdió la risa una noche que el Rey le pidió que no hiciera ruido. «Se me cayó por la ventana. Rodó colina abajo, hacia el este, hacia algún sitio con música.»",
+				"disparador": "dialogo:bufon_sin_risa"
+			},
+			{
+				"texto": "Un sitio con música, hacia el este: la Feria de Medianoche. En la Casa del Terror Amable, entre sustos que piden perdón, hay una botella de gaseosa que dice «¡ja!» cuando la agitas.",
+				"disparador": "dialogo:bufon_sin_risa"
+			},
+			{
+				"texto": "Tienes la Risa Embotellada. Para que el Bufón vuelva a usarla, dice, tiene que haber algo de lo que reírse. «Una risa sin chiste es un estornudo.» En la Feria, el Payaso Triste tiene un chiste que nadie le ha reído nunca.",
+				"disparador": "item:risa_embotellada"
+			},
+			{
+				"texto": "Le has dado al Bufón la risa y el chiste del Payaso. Se ha reído tanto que la carcajada ha cruzado el reino entero, y allá en la Feria el Payaso Triste la ha oído. Desde hoy el Bufón te abre la puerta sin acertijos, y cada vez que pasas se le escapa un «ja».",
+				"disparador": "dialogo:bufon_sin_risa"
+			}
 		],
-		"recompensa": {"polvo": 50, "objetos": {"filtro_vigilia": 2}}
+		"recompensa": {
+			"polvo": 50,
+			"objetos": {
+				"filtro_vigilia": 2
+			}
+		}
 	},
-
 	"ovejas_del_rey": {
 		"titulo": "La oveja sin contar",
 		"tipo": "secundaria",
@@ -415,14 +891,28 @@
 		"npc": "guardias_desvelados",
 		"resumen": "El Rey Insomne ha contado todas las ovejas del mundo menos una, que se escapó hace siglos. Él la sigue buscando para terminar la cuenta.",
 		"etapas": [
-			{"texto": "En la Biblioteca de los Insomnes, entre listas de ovejas contadas, hay un libro con una sola línea: «Ocho mil millones cuatrocientas mil… y falta una». Un guardia desvelado te ha contado, bostezando, que una ovejita se escapó hace siglos y que el Rey la sigue buscando para terminar la cuenta.", "disparador": "dialogo:guardias_desvelados"},
-			{"texto": "La oveja ha dejado un rastro de lana por el reino: un mechón en el Columpio del Vacío, otro en la Granja de Orugas, otro en la barandilla del Faro de los Ojos. Va hacia los sitios donde alguien no duerme.", "disparador": "flag:lana_1"},
-			{"texto": "La has encontrado en el Monasterio del Silencio, dormida en un rincón. Es del tamaño de un puño y es la única oveja del reino que no ha contado nadie. Ahora decides tú: devolvérsela al Rey para que termine la cuenta, o guardarla.", "disparador": "poi:monasterio_silencio"},
-			{"texto": "Ya has decidido. Si se la devolviste, el Rey dijo «ocho mil millones cuatrocientas mil… y una» y se quedó muy callado, sin nada más que contar. Si te la quedaste, va en tu bolsa, calentita, y nadie la cuenta. Las dos cosas son tristes. Una es un poco menos.", "disparador": "dialogo:guardias_desvelados"}
+			{
+				"texto": "En la Biblioteca de los Insomnes, entre listas de ovejas contadas, hay un libro con una sola línea: «Ocho mil millones cuatrocientas mil… y falta una». Un guardia desvelado te ha contado, bostezando, que una ovejita se escapó hace siglos y que el Rey la sigue buscando para terminar la cuenta.",
+				"disparador": "dialogo:guardias_desvelados"
+			},
+			{
+				"texto": "La oveja ha dejado un rastro de lana por el reino: un mechón en el Columpio del Vacío, otro en la Granja de Orugas, otro en la barandilla del Faro de los Ojos. Va hacia los sitios donde alguien no duerme.",
+				"disparador": "flag:lana_1"
+			},
+			{
+				"texto": "La has encontrado en el Monasterio del Silencio, dormida en un rincón. Es del tamaño de un puño y es la única oveja del reino que no ha contado nadie. Ahora decides tú: devolvérsela al Rey para que termine la cuenta, o guardarla.",
+				"disparador": "poi:monasterio_silencio"
+			},
+			{
+				"texto": "Ya has decidido. Si se la devolviste, el Rey dijo «ocho mil millones cuatrocientas mil… y una» y se quedó muy callado, sin nada más que contar. Si te la quedaste, va en tu bolsa, calentita, y nadie la cuenta. Las dos cosas son tristes. Una es un poco menos.",
+				"disparador": "dialogo:guardias_desvelados"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {}
+		}
 	},
-
 	"cabras_de_niebla": {
 		"titulo": "Las cabras de niebla",
 		"tipo": "secundaria",
@@ -430,14 +920,31 @@
 		"npc": "pastora_cabras",
 		"resumen": "La Pastora de Cabras de Niebla ha perdido su rebaño en el Paso de las Cabras. Las cabras se deshacen cuando las miras.",
 		"etapas": [
-			{"texto": "La Pastora de Cabras de Niebla ha perdido el rebaño en el Paso de las Cabras. Las cabras de niebla son traviesas: cuando las miras, se deshacen, y cuando dejas de mirarlas vuelven a estar, pero en otro sitio.", "disparador": "dialogo:pastora_cabras"},
-			{"texto": "La Pastora te ha prestado su Silbato de Niebla, que suena en una nota que el Ojo del Monte no oye. Las cabras vienen cuando lo tocas, si les apetece. Si no, un Frasco de Hedor las espanta hacia el redil.", "disparador": "dialogo:pastora_cabras"},
-			{"texto": "Has reunido siete cabras. Falta la octava, Bruma, que se ha subido a la Atalaya Partida porque desde allí se ve el Ojo y a Bruma le gusta que la miren.", "disparador": "flag:cabras_7"},
-			{"texto": "Las ocho cabras están en el redil, deshaciéndose y rehaciéndose de puro contentas. La Pastora te ha dado queso de niebla (no sabe a nada, pero llena) y un poco de musgo del redil.", "disparador": "dialogo:pastora_cabras"}
+			{
+				"texto": "La Pastora de Cabras de Niebla ha perdido el rebaño en el Paso de las Cabras. Las cabras de niebla son traviesas: cuando las miras, se deshacen, y cuando dejas de mirarlas vuelven a estar, pero en otro sitio.",
+				"disparador": "dialogo:pastora_cabras"
+			},
+			{
+				"texto": "La Pastora te ha prestado su Silbato de Niebla, que suena en una nota que el Ojo del Monte no oye. Las cabras vienen cuando lo tocas, si les apetece. Si no, un Frasco de Hedor las espanta hacia el redil.",
+				"disparador": "dialogo:pastora_cabras"
+			},
+			{
+				"texto": "Has reunido siete cabras. Falta la octava, Bruma, que se ha subido a la Atalaya Partida porque desde allí se ve el Ojo y a Bruma le gusta que la miren.",
+				"disparador": "flag:cabras_7"
+			},
+			{
+				"texto": "Las ocho cabras están en el redil, deshaciéndose y rehaciéndose de puro contentas. La Pastora te ha dado queso de niebla (no sabe a nada, pero llena) y un poco de musgo del redil.",
+				"disparador": "dialogo:pastora_cabras"
+			}
 		],
-		"recompensa": {"polvo": 35, "objetos": {"musgo_plateado": 4, "pluma_buho": 1}}
+		"recompensa": {
+			"polvo": 35,
+			"objetos": {
+				"musgo_plateado": 4,
+				"pluma_buho": 1
+			}
+		}
 	},
-
 	"vigia_pestanea": {
 		"titulo": "Trescientos años sin pestañear",
 		"tipo": "secundaria",
@@ -445,14 +952,30 @@
 		"npc": "vigia",
 		"resumen": "El Vigía, un búho viejísimo, lleva trescientos años sin pestañear. Quiere hacerlo una vez, pero alguien tiene que mirar por él mientras tanto.",
 		"etapas": [
-			{"texto": "El Vigía es un búho viejísimo que vive en la Atalaya del Búho. Lleva trescientos años sin pestañear porque le pidieron que vigilara y nadie le dijo hasta cuándo. Le escuecen los ojos. Muchísimo.", "disparador": "dialogo:vigia"},
-			{"texto": "Quiere pestañear una vez, solo una, pero mientras tanto alguien tiene que mirar por él. Te ha pedido que hagas guardia desde lo alto de la atalaya, sin apartar la vista del valle.", "disparador": "dialogo:vigia"},
-			{"texto": "Has hecho guardia. Mientras el Vigía pestañeaba, que ha durado lo que dura una canción entera, has visto pasar una estrella fugaz, una procesión de faroles y algo azul y muy grande que se asomaba a una ventana roja, al noroeste. Luego se ha escondido.", "disparador": "flag:guardia_hecha"},
-			{"texto": "El Vigía ha pestañeado. Dice que ha sido lo mejor de los últimos trescientos años. Se le ha caído una pluma y te la ha dado. «Ahora mira tú, que tienes los ojos nuevos. Yo ya he visto bastante.»", "disparador": "dialogo:vigia"}
+			{
+				"texto": "El Vigía es un búho viejísimo que vive en la Atalaya del Búho. Lleva trescientos años sin pestañear porque le pidieron que vigilara y nadie le dijo hasta cuándo. Le escuecen los ojos. Muchísimo.",
+				"disparador": "dialogo:vigia"
+			},
+			{
+				"texto": "Quiere pestañear una vez, solo una, pero mientras tanto alguien tiene que mirar por él. Te ha pedido que hagas guardia desde lo alto de la atalaya, sin apartar la vista del valle.",
+				"disparador": "dialogo:vigia"
+			},
+			{
+				"texto": "Has hecho guardia. Mientras el Vigía pestañeaba, que ha durado lo que dura una canción entera, has visto pasar una estrella fugaz, una procesión de faroles y algo azul y muy grande que se asomaba a una ventana roja, al noroeste. Luego se ha escondido.",
+				"disparador": "flag:guardia_hecha"
+			},
+			{
+				"texto": "El Vigía ha pestañeado. Dice que ha sido lo mejor de los últimos trescientos años. Se le ha caído una pluma y te la ha dado. «Ahora mira tú, que tienes los ojos nuevos. Yo ya he visto bastante.»",
+				"disparador": "dialogo:vigia"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {"pluma_vigia": 1}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {
+				"pluma_vigia": 1
+			}
+		}
 	},
-
 	"cuadrilla_pico": {
 		"titulo": "La cuadrilla perdida",
 		"tipo": "secundaria",
@@ -460,14 +983,30 @@
 		"npc": "capataz_pico",
 		"resumen": "El Capataz Pico ha perdido a sus cinco mineros en la Mina de los Gnomos. Estaban cavando hacia una nota que se oía en la roca.",
 		"etapas": [
-			{"texto": "El Capataz Pico, un gnomo minero con el casco abollado, ha perdido a su cuadrilla en la Mina de los Gnomos. Cinco gnomos. Dice que cavaban hacia una nota que se oía en la roca, y que la nota se los llevó.", "disparador": "dialogo:capataz_pico"},
-			{"texto": "Has encontrado a tres mineros: uno dormido en una vagoneta, otro hablando con su reflejo en el Lago de las Estrellas Falsas y otro contando cristales en la Gran Geoda (iba por el cuatrocientos y no quería perder la cuenta).", "disparador": "flag:mineros_3"},
-			{"texto": "Faltan dos. Estaban junto al Órgano de Estalactitas, escuchando. La nota que se oía en la roca venía de ahí. Cuando han visto tu candil, se han frotado los ojos como quien despierta.", "disparador": "flag:mineros_5"},
-			{"texto": "La cuadrilla está completa. El Capataz Pico ha llorado sin disimular, ha dicho que no lloraba y te ha pagado con lo que tenía: polvo de estrella y una perla negra que «encontró por ahí». La encontró en la Gruta de las Perlas. Se le nota.", "disparador": "dialogo:capataz_pico"}
+			{
+				"texto": "El Capataz Pico, un gnomo minero con el casco abollado, ha perdido a su cuadrilla en la Mina de los Gnomos. Cinco gnomos. Dice que cavaban hacia una nota que se oía en la roca, y que la nota se los llevó.",
+				"disparador": "dialogo:capataz_pico"
+			},
+			{
+				"texto": "Has encontrado a tres mineros: uno dormido en una vagoneta, otro hablando con su reflejo en el Lago de las Estrellas Falsas y otro contando cristales en la Gran Geoda (iba por el cuatrocientos y no quería perder la cuenta).",
+				"disparador": "flag:mineros_3"
+			},
+			{
+				"texto": "Faltan dos. Estaban junto al Órgano de Estalactitas, escuchando. La nota que se oía en la roca venía de ahí. Cuando han visto tu candil, se han frotado los ojos como quien despierta.",
+				"disparador": "flag:mineros_5"
+			},
+			{
+				"texto": "La cuadrilla está completa. El Capataz Pico ha llorado sin disimular, ha dicho que no lloraba y te ha pagado con lo que tenía: polvo de estrella y una perla negra que «encontró por ahí». La encontró en la Gruta de las Perlas. Se le nota.",
+				"disparador": "dialogo:capataz_pico"
+			}
 		],
-		"recompensa": {"polvo": 60, "objetos": {"perla_negra": 1}}
+		"recompensa": {
+			"polvo": 60,
+			"objetos": {
+				"perla_negra": 1
+			}
+		}
 	},
-
 	"medusa_roca": {
 		"titulo": "La Medusa que quería ver el cielo",
 		"tipo": "secundaria",
@@ -475,14 +1014,30 @@
 		"npc": "medusa_roca",
 		"resumen": "La Medusa de Roca nunca ha salido de las grutas. Quiere ver las estrellas de verdad, y los cristales pueden llevarle la luz de fuera.",
 		"etapas": [
-			{"texto": "La Medusa de Roca flota dulcemente en la Gran Geoda. Nunca ha salido de las grutas. Ha visto las estrellas falsas del lago subterráneo y quiere ver las de verdad. «¿Son muy distintas? ¿Se mueven? ¿Te miran?»", "disparador": "dialogo:medusa_roca"},
-			{"texto": "No puede salir, porque fuera pesa demasiado. Pero los cristales amplifican la luz. Si enciendes con Frascos de Luz los cinco cristales del camino, desde la entrada de las grutas hasta la Geoda, el cielo de fuera llegará hasta ella rebotando.", "disparador": "dialogo:medusa_roca"},
-			{"texto": "Has encendido los cinco cristales. Por los túneles ha bajado un hilo de luz de luna, de cristal en cristal, hasta la Gran Geoda.", "disparador": "flag:cristales_5"},
-			{"texto": "La Medusa de Roca ha visto el cielo de verdad reflejado en el techo de la geoda y se ha quedado quieta mucho rato. «Te miran», ha dicho al final. «Sí que te miran.» Te ha regalado una esquirla del Cristal Cantor, que canta la misma nota sin parar.", "disparador": "dialogo:medusa_roca"}
+			{
+				"texto": "La Medusa de Roca flota dulcemente en la Gran Geoda. Nunca ha salido de las grutas. Ha visto las estrellas falsas del lago subterráneo y quiere ver las de verdad. «¿Son muy distintas? ¿Se mueven? ¿Te miran?»",
+				"disparador": "dialogo:medusa_roca"
+			},
+			{
+				"texto": "No puede salir, porque fuera pesa demasiado. Pero los cristales amplifican la luz. Si enciendes con Frascos de Luz los cinco cristales del camino, desde la entrada de las grutas hasta la Geoda, el cielo de fuera llegará hasta ella rebotando.",
+				"disparador": "dialogo:medusa_roca"
+			},
+			{
+				"texto": "Has encendido los cinco cristales. Por los túneles ha bajado un hilo de luz de luna, de cristal en cristal, hasta la Gran Geoda.",
+				"disparador": "flag:cristales_5"
+			},
+			{
+				"texto": "La Medusa de Roca ha visto el cielo de verdad reflejado en el techo de la geoda y se ha quedado quieta mucho rato. «Te miran», ha dicho al final. «Sí que te miran.» Te ha regalado una esquirla del Cristal Cantor, que canta la misma nota sin parar.",
+				"disparador": "dialogo:medusa_roca"
+			}
 		],
-		"recompensa": {"polvo": 35, "objetos": {"cristal_cantor": 1}}
+		"recompensa": {
+			"polvo": 35,
+			"objetos": {
+				"cristal_cantor": 1
+			}
+		}
 	},
-
 	"nido_perdido": {
 		"titulo": "El pollito de papel",
 		"tipo": "secundaria",
@@ -490,14 +1045,30 @@
 		"npc": "nido_perdido",
 		"resumen": "Un pollito de papel doblado busca a su madre en los Riscos de los Nidos. Su madre no es de allí: es de la Marisma, al otro lado del reino.",
 		"etapas": [
-			{"texto": "En la Cornisa de las Plumas, en un nido de ramas demasiado grande, pía un pollito de papel doblado. Es el Nido Perdido y busca a su madre. «Era blanca. Era alta. Tenía las patas como dos lápices.»", "disparador": "dialogo:nido_perdido"},
-			{"texto": "Lord Graznido, el alcalde cuervo, dice que ese pollito no es de los riscos, porque en los riscos no hay pájaros de papel. «Los pájaros de papel son de la Marisma, al suroeste. Las garzas. Hay un árbol entero.»", "disparador": "dialogo:lord_graznido"},
-			{"texto": "El pollito viaja en tu bolsa, con el pico fuera, y pía más fuerte cuando te acercas al agua. Hay que llevarlo al Árbol de las Garzas de Papel, en la Marisma de los Faroles, al otro lado del reino.", "disparador": "item:pollito_papel"},
-			{"texto": "En el Árbol de las Garzas de Papel, una garza blanca ha bajado la cabeza hasta tu bolsa y el pollito ha saltado. Se han quedado muy quietos, como se quedan las cosas de papel cuando son felices. La garza te ha dado una polilla de papel doblado. «Para que nunca vueles sola», ha dicho. No sabías que las garzas hablaban.", "disparador": "poi:arbol_garzas"}
+			{
+				"texto": "En la Cornisa de las Plumas, en un nido de ramas demasiado grande, pía un pollito de papel doblado. Es el Nido Perdido y busca a su madre. «Era blanca. Era alta. Tenía las patas como dos lápices.»",
+				"disparador": "dialogo:nido_perdido"
+			},
+			{
+				"texto": "Lord Graznido, el alcalde cuervo, dice que ese pollito no es de los riscos, porque en los riscos no hay pájaros de papel. «Los pájaros de papel son de la Marisma, al suroeste. Las garzas. Hay un árbol entero.»",
+				"disparador": "dialogo:lord_graznido"
+			},
+			{
+				"texto": "El pollito viaja en tu bolsa, con el pico fuera, y pía más fuerte cuando te acercas al agua. Hay que llevarlo al Árbol de las Garzas de Papel, en la Marisma de los Faroles, al otro lado del reino.",
+				"disparador": "item:pollito_papel"
+			},
+			{
+				"texto": "En el Árbol de las Garzas de Papel, una garza blanca ha bajado la cabeza hasta tu bolsa y el pollito ha saltado. Se han quedado muy quietos, como se quedan las cosas de papel cuando son felices. La garza te ha dado una polilla de papel doblado. «Para que nunca vueles sola», ha dicho. No sabías que las garzas hablaban.",
+				"disparador": "poi:arbol_garzas"
+			}
 		],
-		"recompensa": {"polvo": 50, "objetos": {"polilla_papel": 1}}
+		"recompensa": {
+			"polvo": 50,
+			"objetos": {
+				"polilla_papel": 1
+			}
+		}
 	},
-
 	"boton_de_pijama": {
 		"titulo": "Algo tuyo",
 		"tipo": "secundaria",
@@ -505,14 +1076,30 @@
 		"npc": "prestamista_urraca",
 		"resumen": "La Prestamista Urraca tiene algo que traías cuando caíste. No acepta polvo de estrella: quiere algo que brille de verdad.",
 		"etapas": [
-			{"texto": "La Prestamista Urraca tiene una casa de empeños en la Ciudad de los Cuervos, llena de cosas brillantes. Dice que tiene algo tuyo, algo que traías al caer. No te dice qué es. «Las sorpresas se pagan aparte.»", "disparador": "dialogo:prestamista_urraca"},
-			{"texto": "La Urraca no acepta polvo de estrella por eso. Quiere algo que brille de verdad. Dice que en la Taberna del Fin del Mundo, en el Muelle de Nubes, sirven el té con cucharillas de plata que nadie se lleva.", "disparador": "dialogo:prestamista_urraca"},
-			{"texto": "Le has traído la Cucharilla de Luna. La Urraca la ha mordido, la ha olido, la ha mirado al trasluz y se la ha guardado en el pico. Luego ha sacado de un cajón lo que era tuyo.", "disparador": "dialogo:prestamista_urraca"},
-			{"texto": "Es un botón de pijama. De nácar, con cuatro agujeros. Te suena. Te suena muchísimo. No te acuerdas de qué pijama. Te acuerdas de que tenía estrellas.", "disparador": "dialogo:prestamista_urraca"}
+			{
+				"texto": "La Prestamista Urraca tiene una casa de empeños en la Ciudad de los Cuervos, llena de cosas brillantes. Dice que tiene algo tuyo, algo que traías al caer. No te dice qué es. «Las sorpresas se pagan aparte.»",
+				"disparador": "dialogo:prestamista_urraca"
+			},
+			{
+				"texto": "La Urraca no acepta polvo de estrella por eso. Quiere algo que brille de verdad. Dice que en la Taberna del Fin del Mundo, en el Muelle de Nubes, sirven el té con cucharillas de plata que nadie se lleva.",
+				"disparador": "dialogo:prestamista_urraca"
+			},
+			{
+				"texto": "Le has traído la Cucharilla de Luna. La Urraca la ha mordido, la ha olido, la ha mirado al trasluz y se la ha guardado en el pico. Luego ha sacado de un cajón lo que era tuyo.",
+				"disparador": "dialogo:prestamista_urraca"
+			},
+			{
+				"texto": "Es un botón de pijama. De nácar, con cuatro agujeros. Te suena. Te suena muchísimo. No te acuerdas de qué pijama. Te acuerdas de que tenía estrellas.",
+				"disparador": "dialogo:prestamista_urraca"
+			}
 		],
-		"recompensa": {"polvo": 0, "objetos": {"boton_pijama": 1}}
+		"recompensa": {
+			"polvo": 0,
+			"objetos": {
+				"boton_pijama": 1
+			}
+		}
 	},
-
 	"granjero_espera": {
 		"titulo": "El cubo del Granjero",
 		"tipo": "secundaria",
@@ -520,14 +1107,30 @@
 		"npc": "granjero_espera",
 		"resumen": "El Granjero que Espera lleva siglos quieto con un cubo a medio vaciar. Estaba regando una semilla cuando se paró todo.",
 		"etapas": [
-			{"texto": "En mitad de las Praderas, un granjero lleva siglos quieto con un cubo a medio vaciar. Es el Granjero que Espera y habla sin mover los labios. Estaba regando una semilla cuando se paró todo. «La pobre tiene sed desde las tres y diecisiete.»", "disparador": "dialogo:granjero_espera"},
-			{"texto": "Si le das cuerda al Reloj Enterrado más cercano, el del sur, el tiempo volverá a la zona unos segundos. Puede que le dé tiempo a vaciar el cubo. Puede que no. El agua suspendida brilla como un collar.", "disparador": "dialogo:granjero_espera"},
-			{"texto": "Has dado cuerda al reloj y el agua ha caído. La semilla ha bebido y ha brotado una florecita blanca justo a tiempo, antes de que todo se volviera a parar.", "disparador": "flag:reloj_sur"},
-			{"texto": "El Granjero ha bajado el cubo por primera vez en siglos y se ha sentado en el suelo a mirar su flor. Te ha regalado su reloj de bolsillo. «Ya no me hace falta saber la hora. Ya sé qué hora es: la de mi flor.»", "disparador": "dialogo:granjero_espera"}
+			{
+				"texto": "En mitad de las Praderas, un granjero lleva siglos quieto con un cubo a medio vaciar. Es el Granjero que Espera y habla sin mover los labios. Estaba regando una semilla cuando se paró todo. «La pobre tiene sed desde las tres y diecisiete.»",
+				"disparador": "dialogo:granjero_espera"
+			},
+			{
+				"texto": "Si le das cuerda al Reloj Enterrado más cercano, el del sur, el tiempo volverá a la zona unos segundos. Puede que le dé tiempo a vaciar el cubo. Puede que no. El agua suspendida brilla como un collar.",
+				"disparador": "dialogo:granjero_espera"
+			},
+			{
+				"texto": "Has dado cuerda al reloj y el agua ha caído. La semilla ha bebido y ha brotado una florecita blanca justo a tiempo, antes de que todo se volviera a parar.",
+				"disparador": "flag:reloj_sur"
+			},
+			{
+				"texto": "El Granjero ha bajado el cubo por primera vez en siglos y se ha sentado en el suelo a mirar su flor. Te ha regalado su reloj de bolsillo. «Ya no me hace falta saber la hora. Ya sé qué hora es: la de mi flor.»",
+				"disparador": "dialogo:granjero_espera"
+			}
 		],
-		"recompensa": {"polvo": 30, "objetos": {"reloj_parado": 1}}
+		"recompensa": {
+			"polvo": 30,
+			"objetos": {
+				"reloj_parado": 1
+			}
+		}
 	},
-
 	"corazon_tic": {
 		"titulo": "El corazón de la Relojera",
 		"tipo": "secundaria",
@@ -535,14 +1138,30 @@
 		"npc": "relojera_tic",
 		"resumen": "La Relojera Tic tiene un reloj por corazón y últimamente atrasa. Le falta el muelle real, que rodó hasta el Molino de los Segundos.",
 		"etapas": [
-			{"texto": "La Relojera Tic tiene un reloj por corazón, y últimamente atrasa. Le falta el muelle real, que se le saltó del pecho una noche que se rió demasiado y rodó hasta el Molino de los Segundos.", "disparador": "dialogo:relojera_tic"},
-			{"texto": "El Molino de los Segundos muele segundos en vez de trigo. Sus aspas están paradas, como todo. Dentro, entre sacos de segundos sin moler, algo brilla enrollado.", "disparador": "poi:molino_segundos"},
-			{"texto": "Tienes el Muelle Real. Si lo sueltas, se estira hasta las 3:18 y vuelve. La Relojera te ha pedido que se lo pongas tú. «Yo no me veo bien el pecho. Nadie se ve bien el pecho.»", "disparador": "item:muelle_real"},
-			{"texto": "La Relojera Tic vuelve a hacer tic y tac a su hora. Se ha puesto la mano en el pecho para escucharse. «Qué bien suena una cuando está en hora», ha dicho. «Lástima que el mundo no.»", "disparador": "dialogo:relojera_tic"}
+			{
+				"texto": "La Relojera Tic tiene un reloj por corazón, y últimamente atrasa. Le falta el muelle real, que se le saltó del pecho una noche que se rió demasiado y rodó hasta el Molino de los Segundos.",
+				"disparador": "dialogo:relojera_tic"
+			},
+			{
+				"texto": "El Molino de los Segundos muele segundos en vez de trigo. Sus aspas están paradas, como todo. Dentro, entre sacos de segundos sin moler, algo brilla enrollado.",
+				"disparador": "poi:molino_segundos"
+			},
+			{
+				"texto": "Tienes el Muelle Real. Si lo sueltas, se estira hasta las 3:18 y vuelve. La Relojera te ha pedido que se lo pongas tú. «Yo no me veo bien el pecho. Nadie se ve bien el pecho.»",
+				"disparador": "item:muelle_real"
+			},
+			{
+				"texto": "La Relojera Tic vuelve a hacer tic y tac a su hora. Se ha puesto la mano en el pecho para escucharse. «Qué bien suena una cuando está en hora», ha dicho. «Lástima que el mundo no.»",
+				"disparador": "dialogo:relojera_tic"
+			}
 		],
-		"recompensa": {"polvo": 45, "objetos": {"elixir_anil": 2}}
+		"recompensa": {
+			"polvo": 45,
+			"objetos": {
+				"elixir_anil": 2
+			}
+		}
 	},
-
 	"payaso_triste": {
 		"titulo": "Que alguien se ría",
 		"tipo": "secundaria",
@@ -550,14 +1169,30 @@
 		"npc": "payaso_triste",
 		"resumen": "El Payaso Triste solo quiere que alguien se ría. Nadie lo hace. Tiene un chiste que considera graciosísimo.",
 		"etapas": [
-			{"texto": "En una caravana detrás de la Gran Carpa vive el Payaso Triste. Solo quiere que alguien se ría, y nadie se ríe. Ha probado con tartas, con zapatos grandes y con flores que echan agua. La flor se la echa a él.", "disparador": "dialogo:payaso_triste"},
-			{"texto": "El Payaso te ha dado su mejor chiste, escrito en una tarjeta. Dice que es graciosísimo. Lo has leído. Es… un chiste. Dice que, si encuentras a alguien que se lo ría, él lo sabrá. «Las risas viajan, ¿sabes? Viajan mucho.»", "disparador": "dialogo:payaso_triste"},
-			{"texto": "Hay alguien en el reino que tiene la risa perdida y nada de lo que reírse: el Bufón sin Risa, en el Castillo de la Mano. Si le devuelves la risa, el chiste del Payaso puede ser lo primero que se ría.", "disparador": "item:risa_embotellada"},
-			{"texto": "Una carcajada ha cruzado el reino desde el noroeste. El Payaso Triste la ha oído desde su caravana, ha salido corriendo, ha mirado al cielo y se ha reído también, por primera vez, de pura alegría de que alguien se riera. Ya no es tan triste. Sigue siendo payaso.", "disparador": "flag:risa_devuelta"}
+			{
+				"texto": "En una caravana detrás de la Gran Carpa vive el Payaso Triste. Solo quiere que alguien se ría, y nadie se ríe. Ha probado con tartas, con zapatos grandes y con flores que echan agua. La flor se la echa a él.",
+				"disparador": "dialogo:payaso_triste"
+			},
+			{
+				"texto": "El Payaso te ha dado su mejor chiste, escrito en una tarjeta. Dice que es graciosísimo. Lo has leído. Es… un chiste. Dice que, si encuentras a alguien que se lo ría, él lo sabrá. «Las risas viajan, ¿sabes? Viajan mucho.»",
+				"disparador": "dialogo:payaso_triste"
+			},
+			{
+				"texto": "Hay alguien en el reino que tiene la risa perdida y nada de lo que reírse: el Bufón sin Risa, en el Castillo de la Mano. Si le devuelves la risa, el chiste del Payaso puede ser lo primero que se ría.",
+				"disparador": "item:risa_embotellada"
+			},
+			{
+				"texto": "Una carcajada ha cruzado el reino desde el noroeste. El Payaso Triste la ha oído desde su caravana, ha salido corriendo, ha mirado al cielo y se ha reído también, por primera vez, de pura alegría de que alguien se riera. Ya no es tan triste. Sigue siendo payaso.",
+				"disparador": "flag:risa_devuelta"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {"espejito_bolsillo": 1}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {
+				"espejito_bolsillo": 1
+			}
+		}
 	},
-
 	"cara_adivina": {
 		"titulo": "La cara de la Adivina",
 		"tipo": "secundaria",
@@ -565,14 +1200,30 @@
 		"npc": "adivina_sin_cara",
 		"resumen": "La Adivina sin Cara perdió la suya hace mucho. Quiere otra, una que no sea de nadie, del Estanque Espejo del Claro.",
 		"etapas": [
-			{"texto": "La Adivina sin Cara te ha leído el futuro en la palma de la mano: vas a volver a casa, o no. Luego ha suspirado. Hace mucho que perdió la cara y echa de menos verse predecir cosas en un espejo.", "disparador": "dialogo:adivina_sin_cara"},
-			{"texto": "Dice que en el Claro del Despertar hay un estanque donde cada uno se ve con otra cara. «Tráeme una de esas. Una que no sea de nadie. Las que son de alguien pesan.»", "disparador": "dialogo:adivina_sin_cara"},
-			{"texto": "Has llenado un frasco con agua del Estanque Espejo. Dentro flota una cara que no es de nadie. Te mira. Sonríe un poco tarde.", "disparador": "item:reflejo_embotellado"},
-			{"texto": "La Adivina se ha puesto la cara y le queda bien. Se ha mirado en su bola de cristal y se ha visto predecir algo, por fin. «Vaya», ha dicho. «Pues tenía razón.» No te ha querido decir sobre qué.", "disparador": "dialogo:adivina_sin_cara"}
+			{
+				"texto": "La Adivina sin Cara te ha leído el futuro en la palma de la mano: vas a volver a casa, o no. Luego ha suspirado. Hace mucho que perdió la cara y echa de menos verse predecir cosas en un espejo.",
+				"disparador": "dialogo:adivina_sin_cara"
+			},
+			{
+				"texto": "Dice que en el Claro del Despertar hay un estanque donde cada uno se ve con otra cara. «Tráeme una de esas. Una que no sea de nadie. Las que son de alguien pesan.»",
+				"disparador": "dialogo:adivina_sin_cara"
+			},
+			{
+				"texto": "Has llenado un frasco con agua del Estanque Espejo. Dentro flota una cara que no es de nadie. Te mira. Sonríe un poco tarde.",
+				"disparador": "item:reflejo_embotellado"
+			},
+			{
+				"texto": "La Adivina se ha puesto la cara y le queda bien. Se ha mirado en su bola de cristal y se ha visto predecir algo, por fin. «Vaya», ha dicho. «Pues tenía razón.» No te ha querido decir sobre qué.",
+				"disparador": "dialogo:adivina_sin_cara"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {"escama_luna": 1}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {
+				"escama_luna": 1
+			}
+		}
 	},
-
 	"fiesta_rey_duendes": {
 		"titulo": "La fiesta del Rey de los Duendes",
 		"tipo": "secundaria",
@@ -580,14 +1231,30 @@
 		"npc": "rey_duendes",
 		"resumen": "Detrás de la Montaña Rusa Rota, el Rey de los Duendes da una fiesta que no termina nunca. Es un jefe opcional que se gana en verso y con tarta.",
 		"etapas": [
-			{"texto": "En la Feria de Medianoche, detrás de la Montaña Rusa Rota, el Rey de los Duendes da una fiesta que no termina nunca. Te ha invitado. No es una invitación: es un desafío en verso.", "disparador": "dialogo:rey_duendes"},
-			{"texto": "Para que te deje en paz (a ti y a todos los caminos de la Feria) hay que ganarle en su propia fiesta: primero un duelo de adivinanzas en rima y después un baile. Si pierdes, bailas más.", "disparador": "dialogo:rey_duendes"},
-			{"texto": "Le has ganado las adivinanzas. El Rey de los Duendes se ha puesto rojo, luego verde (su color de siempre) y ha mandado tocar a toda la pandilla. Empieza la pelea. En una fiesta. Con tarta.", "disparador": "dialogo:rey_duendes"},
-			{"texto": "El Rey de los Duendes ha caído de culo en la tarta y se ha reído tanto que se le ha caído la corona de chapas. Te la ha regalado: «¡Quien me tumba en mi fiesta, mi corona se lleva, / y que nadie la quite, que es la ley de la cueva!» No hay cueva. Da igual.", "disparador": "jefe:rey_duendes"}
+			{
+				"texto": "En la Feria de Medianoche, detrás de la Montaña Rusa Rota, el Rey de los Duendes da una fiesta que no termina nunca. Te ha invitado. No es una invitación: es un desafío en verso.",
+				"disparador": "dialogo:rey_duendes"
+			},
+			{
+				"texto": "Para que te deje en paz (a ti y a todos los caminos de la Feria) hay que ganarle en su propia fiesta: primero un duelo de adivinanzas en rima y después un baile. Si pierdes, bailas más.",
+				"disparador": "dialogo:rey_duendes"
+			},
+			{
+				"texto": "Le has ganado las adivinanzas. El Rey de los Duendes se ha puesto rojo, luego verde (su color de siempre) y ha mandado tocar a toda la pandilla. Empieza la pelea. En una fiesta. Con tarta.",
+				"disparador": "dialogo:rey_duendes"
+			},
+			{
+				"texto": "El Rey de los Duendes ha caído de culo en la tarta y se ha reído tanto que se le ha caído la corona de chapas. Te la ha regalado: «¡Quien me tumba en mi fiesta, mi corona se lleva, / y que nadie la quite, que es la ley de la cueva!» No hay cueva. Da igual.",
+				"disparador": "jefe:rey_duendes"
+			}
 		],
-		"recompensa": {"polvo": 80, "objetos": {"corona_chapas": 1}}
+		"recompensa": {
+			"polvo": 80,
+			"objetos": {
+				"corona_chapas": 1
+			}
+		}
 	},
-
 	"musgo_cortesanos": {
 		"titulo": "Lo que dicen los cortesanos",
 		"tipo": "secundaria",
@@ -595,14 +1262,30 @@
 		"npc": "cortesanos_piedra",
 		"resumen": "Las estatuas de los Jardines hablan si les quitas el musgo de la boca. Juntas cuentan la historia del Caballero Dormido.",
 		"etapas": [
-			{"texto": "En el Paseo de los Cortesanos hay estatuas de damas y caballeros dormidos con la boca llena de musgo. Si se lo quitas, hablan. Si no las miras, cambian de postura.", "disparador": "dialogo:cortesanos_piedra"},
-			{"texto": "Has limpiado tres bocas. Los cortesanos te han contado que el Caballero Dormido juró guardar la luz del Sol, que se arrodilló a esperar y que las rosas le subieron por las piernas mientras esperaba. «Una espera muy elegante», ha dicho una dama.", "disparador": "flag:bocas_3"},
-			{"texto": "Has limpiado otras dos. Estos dicen que el Caballero conoció al Rey de la Mano «cuando era tan pequeño que la corona le servía de collar», y que una vez lo vieron llorar. Al Rey, no al Caballero. Los caballeros no lloran: se oxidan.", "disparador": "flag:bocas_5"},
-			{"texto": "El último cortesano, el más viejo, te ha dicho lo único útil: en la Cripta de los Jardineros hay una llave del Invernadero Roto, y en el invernadero crecen pétalos que caen de las estrellas. Luego ha vuelto a cerrar la boca y te ha pedido musgo nuevo, que se le enfría la lengua.", "disparador": "dialogo:cortesanos_piedra"}
+			{
+				"texto": "En el Paseo de los Cortesanos hay estatuas de damas y caballeros dormidos con la boca llena de musgo. Si se lo quitas, hablan. Si no las miras, cambian de postura.",
+				"disparador": "dialogo:cortesanos_piedra"
+			},
+			{
+				"texto": "Has limpiado tres bocas. Los cortesanos te han contado que el Caballero Dormido juró guardar la luz del Sol, que se arrodilló a esperar y que las rosas le subieron por las piernas mientras esperaba. «Una espera muy elegante», ha dicho una dama.",
+				"disparador": "flag:bocas_3"
+			},
+			{
+				"texto": "Has limpiado otras dos. Estos dicen que el Caballero conoció al Rey de la Mano «cuando era tan pequeño que la corona le servía de collar», y que una vez lo vieron llorar. Al Rey, no al Caballero. Los caballeros no lloran: se oxidan.",
+				"disparador": "flag:bocas_5"
+			},
+			{
+				"texto": "El último cortesano, el más viejo, te ha dicho lo único útil: en la Cripta de los Jardineros hay una llave del Invernadero Roto, y en el invernadero crecen pétalos que caen de las estrellas. Luego ha vuelto a cerrar la boca y te ha pedido musgo nuevo, que se le enfría la lengua.",
+				"disparador": "dialogo:cortesanos_piedra"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {"petalo_estelar": 5}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {
+				"petalo_estelar": 5
+			}
+		}
 	},
-
 	"rosa_espina": {
 		"titulo": "La rosa que no es negra",
 		"tipo": "secundaria",
@@ -610,14 +1293,30 @@
 		"npc": "jardinera_espina",
 		"resumen": "La Jardinera Espina, una mujer-rosal, solo ha cuidado rosas negras. Le gustaría, una vez, cuidar una flor de otro color.",
 		"etapas": [
-			{"texto": "La Jardinera Espina es una mujer-rosal que cuida los jardines con sus propias manos de espinas. Todas sus rosas son negras, siempre. Le gustaría, solo una vez, cuidar una flor de otro color.", "disparador": "dialogo:jardinera_espina"},
-			{"texto": "En el Invernadero Roto crecen rosas raras, pero tampoco son de otro color: son negras con pintas negras. Espina ha oído hablar de un oasis de leche, al este, en las dunas. «Allí todo sale blanco. Hasta los disgustos.»", "disparador": "dialogo:jardinera_espina"},
-			{"texto": "En el Oasis de Leche, entre dunas de azúcar de luna, ha crecido una rosa blanca que huele a desayuno. Llévala con cuidado: en los Jardines las espinas son celosas.", "disparador": "item:rosa_leche"},
-			{"texto": "La Jardinera Espina se ha plantado la Rosa de Leche en el pecho, entre sus ramas, y ha florecido blanca entre tanta rosa negra. Se ha mirado en la Fuente del Cisne Negro. «Parezco una novia. O una nube. O una persona.»", "disparador": "dialogo:jardinera_espina"}
+			{
+				"texto": "La Jardinera Espina es una mujer-rosal que cuida los jardines con sus propias manos de espinas. Todas sus rosas son negras, siempre. Le gustaría, solo una vez, cuidar una flor de otro color.",
+				"disparador": "dialogo:jardinera_espina"
+			},
+			{
+				"texto": "En el Invernadero Roto crecen rosas raras, pero tampoco son de otro color: son negras con pintas negras. Espina ha oído hablar de un oasis de leche, al este, en las dunas. «Allí todo sale blanco. Hasta los disgustos.»",
+				"disparador": "dialogo:jardinera_espina"
+			},
+			{
+				"texto": "En el Oasis de Leche, entre dunas de azúcar de luna, ha crecido una rosa blanca que huele a desayuno. Llévala con cuidado: en los Jardines las espinas son celosas.",
+				"disparador": "item:rosa_leche"
+			},
+			{
+				"texto": "La Jardinera Espina se ha plantado la Rosa de Leche en el pecho, entre sus ramas, y ha florecido blanca entre tanta rosa negra. Se ha mirado en la Fuente del Cisne Negro. «Parezco una novia. O una nube. O una persona.»",
+				"disparador": "dialogo:jardinera_espina"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {"petalo_estelar": 6}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {
+				"petalo_estelar": 6
+			}
+		}
 	},
-
 	"estrella_caida": {
 		"titulo": "La Estrella Caída",
 		"tipo": "secundaria",
@@ -625,14 +1324,30 @@
 		"npc": "estrella_caida",
 		"resumen": "Una niña-estrella se soltó del cielo jugando y no sabe volver. Alguien tiene que lanzarla muy alto.",
 		"etapas": [
-			{"texto": "En el Jardín de Meteoritos del Observatorio hay una niña que brilla. Es una estrella caída: se soltó del cielo jugando y no sabe volver. «Desde aquí abajo todo el cielo parece igual. Ahí arriba no; ahí arriba yo tenía un sitio.»", "disparador": "dialogo:estrella_caida"},
-			{"texto": "El Astrólogo Ptolomillo ha buscado su sitio en las Cartas Celestes: es un hueco pequeño en la constelación del Columpio. Para volver haría falta lanzarla muy alto. Ptolomillo dice que no tiene catapultas. Tuvo una, pero se lanzó a sí misma.", "disparador": "dialogo:ptolomillo"},
-			{"texto": "El Pescador de Estrellas saca estrellas del reflejo del Lago con su caña de luz. Dice que, si recoge el sedal al revés, la caña lanza en vez de pescar. Lleva a la Estrella Caída hasta su muelle, al sur.", "disparador": "dialogo:pescador_estrellas"},
-			{"texto": "El Pescador ha lanzado a la Estrella Caída al cielo con un golpe de caña muy suave. Ha subido despacio, diciendo adiós con la mano, hasta quedarse en su hueco. Ahora la constelación del Columpio está entera. Si la miras, parpadea. Te saluda.", "disparador": "dialogo:pescador_estrellas"}
+			{
+				"texto": "En el Jardín de Meteoritos del Observatorio hay una niña que brilla. Es una estrella caída: se soltó del cielo jugando y no sabe volver. «Desde aquí abajo todo el cielo parece igual. Ahí arriba no; ahí arriba yo tenía un sitio.»",
+				"disparador": "dialogo:estrella_caida"
+			},
+			{
+				"texto": "El Astrólogo Ptolomillo ha buscado su sitio en las Cartas Celestes: es un hueco pequeño en la constelación del Columpio. Para volver haría falta lanzarla muy alto. Ptolomillo dice que no tiene catapultas. Tuvo una, pero se lanzó a sí misma.",
+				"disparador": "dialogo:ptolomillo"
+			},
+			{
+				"texto": "El Pescador de Estrellas saca estrellas del reflejo del Lago con su caña de luz. Dice que, si recoge el sedal al revés, la caña lanza en vez de pescar. Lleva a la Estrella Caída hasta su muelle, al sur.",
+				"disparador": "dialogo:pescador_estrellas"
+			},
+			{
+				"texto": "El Pescador ha lanzado a la Estrella Caída al cielo con un golpe de caña muy suave. Ha subido despacio, diciendo adiós con la mano, hasta quedarse en su hueco. Ahora la constelación del Columpio está entera. Si la miras, parpadea. Te saluda.",
+				"disparador": "dialogo:pescador_estrellas"
+			}
 		],
-		"recompensa": {"polvo": 50, "objetos": {"lagrima_luna": 1}}
+		"recompensa": {
+			"polvo": 50,
+			"objetos": {
+				"lagrima_luna": 1
+			}
+		}
 	},
-
 	"constelaciones": {
 		"titulo": "Las constelaciones de Ptolomillo",
 		"tipo": "secundaria",
@@ -640,14 +1355,31 @@
 		"npc": "ptolomillo",
 		"resumen": "Alinear los anillos del Planetario Mecánico dibuja constelaciones en el cielo de verdad, y cada una señala un tesoro.",
 		"etapas": [
-			{"texto": "El Astrólogo Ptolomillo lleva siglos dibujando estrellas que se mueven solas. El Planetario Mecánico tiene siete anillos: si los alineas bien, dibuja una constelación en el cielo de verdad, y su forma señala un sitio del mapa.", "disparador": "dialogo:ptolomillo"},
-			{"texto": "Primera constelación: el Cucharón. Señala, dice Ptolomillo, «una cosa que se cuece mucho». Cerca de la cabaña de la Madre Ciénaga, bajo el Caldero Hundido, hay un cofre de musgo.", "disparador": "flag:constelacion_1"},
-			{"texto": "Segunda constelación: la Peonza. Señala un sitio que gira sin parar, la Peonza que no Para del Bosque de los Juguetes. Debajo, en un hueco que no deja de dar vueltas, hay algo.", "disparador": "flag:constelacion_2"},
-			{"texto": "Tercera constelación: el Niño Acostado. Ptolomillo nunca la había visto y no está en sus cartas. Señala el Castillo de la Mano. «Esa no es mía», dice muy serio. «Esa la ha puesto alguien.»", "disparador": "flag:constelacion_3"}
+			{
+				"texto": "El Astrólogo Ptolomillo lleva siglos dibujando estrellas que se mueven solas. El Planetario Mecánico tiene siete anillos: si los alineas bien, dibuja una constelación en el cielo de verdad, y su forma señala un sitio del mapa.",
+				"disparador": "dialogo:ptolomillo"
+			},
+			{
+				"texto": "Primera constelación: el Cucharón. Señala, dice Ptolomillo, «una cosa que se cuece mucho». Cerca de la cabaña de la Madre Ciénaga, bajo el Caldero Hundido, hay un cofre de musgo.",
+				"disparador": "flag:constelacion_1"
+			},
+			{
+				"texto": "Segunda constelación: la Peonza. Señala un sitio que gira sin parar, la Peonza que no Para del Bosque de los Juguetes. Debajo, en un hueco que no deja de dar vueltas, hay algo.",
+				"disparador": "flag:constelacion_2"
+			},
+			{
+				"texto": "Tercera constelación: el Niño Acostado. Ptolomillo nunca la había visto y no está en sus cartas. Señala el Castillo de la Mano. «Esa no es mía», dice muy serio. «Esa la ha puesto alguien.»",
+				"disparador": "flag:constelacion_3"
+			}
 		],
-		"recompensa": {"polvo": 60, "objetos": {"carta_celeste": 1, "peonza_diminuta": 1}}
+		"recompensa": {
+			"polvo": 60,
+			"objetos": {
+				"carta_celeste": 1,
+				"peonza_diminuta": 1
+			}
+		}
 	},
-
 	"coleccionista_espejismos": {
 		"titulo": "El espejismo que falta",
 		"tipo": "secundaria",
@@ -655,14 +1387,30 @@
 		"npc": "coleccionista_espejismos",
 		"resumen": "El Coleccionista de Espejismos guarda en frascos las ilusiones de las Dunas. Le falta la mejor: la Casa que no Está.",
 		"etapas": [
-			{"texto": "El Coleccionista de Espejismos guarda en frascos los espejismos de las Dunas: un oasis que no está, una torre que no está, un camello (aquí no hay camellos). Le falta el mejor: la Casa que no Está.", "disparador": "dialogo:coleccionista_espejismos"},
-			{"texto": "La Casa que no Está aparece cuando la luna está baja, al este de las Costillas del Titán. Cuando te acercas, desaparece. La Luz la revela.", "disparador": "dialogo:coleccionista_espejismos"},
-			{"texto": "Con el Frasco de Luz, la casa se ha quedado quieta lo justo para meterla en un frasco. Desde fuera se ven sus ventanas encendidas. Dentro, alguien ha corrido una cortina.", "disparador": "flag:casa_embotellada"},
-			{"texto": "El Coleccionista ha mirado el frasco mucho rato y luego te lo ha devuelto. «Esta no puedo. Esta casa es de alguien, se nota. Llévatela tú, que a lo mejor es la tuya.» Te ha pagado igual, por las molestias.", "disparador": "dialogo:coleccionista_espejismos"}
+			{
+				"texto": "El Coleccionista de Espejismos guarda en frascos los espejismos de las Dunas: un oasis que no está, una torre que no está, un camello (aquí no hay camellos). Le falta el mejor: la Casa que no Está.",
+				"disparador": "dialogo:coleccionista_espejismos"
+			},
+			{
+				"texto": "La Casa que no Está aparece cuando la luna está baja, al este de las Costillas del Titán. Cuando te acercas, desaparece. La Luz la revela.",
+				"disparador": "dialogo:coleccionista_espejismos"
+			},
+			{
+				"texto": "Con el Frasco de Luz, la casa se ha quedado quieta lo justo para meterla en un frasco. Desde fuera se ven sus ventanas encendidas. Dentro, alguien ha corrido una cortina.",
+				"disparador": "flag:casa_embotellada"
+			},
+			{
+				"texto": "El Coleccionista ha mirado el frasco mucho rato y luego te lo ha devuelto. «Esta no puedo. Esta casa es de alguien, se nota. Llévatela tú, que a lo mejor es la tuya.» Te ha pagado igual, por las molestias.",
+				"disparador": "dialogo:coleccionista_espejismos"
+			}
 		],
-		"recompensa": {"polvo": 70, "objetos": {"espejismo_frasco": 1}}
+		"recompensa": {
+			"polvo": 70,
+			"objetos": {
+				"espejismo_frasco": 1
+			}
+		}
 	},
-
 	"tormenta_azucar": {
 		"titulo": "La tormenta de azúcar",
 		"tipo": "secundaria",
@@ -670,14 +1418,30 @@
 		"npc": "caravana_caracoles",
 		"resumen": "En la última Tormenta de Azúcar se perdió el caracol más pequeño de la Caravana. Solo se puede cruzar la tormenta a lomos de un caracol.",
 		"etapas": [
-			{"texto": "La Caravana de los Caracoles cruza las Dunas con sus casas a cuestas. En la última Tormenta de Azúcar se perdió el más pequeño, Caracolillo, con su casita del tamaño de un dedal.", "disparador": "dialogo:caravana_caracoles"},
-			{"texto": "La única manera de cruzar la Tormenta de Azúcar es a lomos de un caracol gigante: despacio, muy despacio, con los ojos cerrados para que no se te llenen de azúcar. Los caracoles te prestan uno.", "disparador": "dialogo:caravana_caracoles"},
-			{"texto": "En el centro de la tormenta, en el ojo, donde no sopla, estaba Caracolillo comiéndose una duna. Tiene la casita encendida y la barriga muy redonda.", "disparador": "item:caracolillo"},
-			{"texto": "Caracolillo ha vuelto con la Caravana. Los caracoles te han dado las gracias muy despacio (ha durado un buen rato) y te harán descuento para siempre. Lento, pero para siempre.", "disparador": "dialogo:caravana_caracoles"}
+			{
+				"texto": "La Caravana de los Caracoles cruza las Dunas con sus casas a cuestas. En la última Tormenta de Azúcar se perdió el más pequeño, Caracolillo, con su casita del tamaño de un dedal.",
+				"disparador": "dialogo:caravana_caracoles"
+			},
+			{
+				"texto": "La única manera de cruzar la Tormenta de Azúcar es a lomos de un caracol gigante: despacio, muy despacio, con los ojos cerrados para que no se te llenen de azúcar. Los caracoles te prestan uno.",
+				"disparador": "dialogo:caravana_caracoles"
+			},
+			{
+				"texto": "En el centro de la tormenta, en el ojo, donde no sopla, estaba Caracolillo comiéndose una duna. Tiene la casita encendida y la barriga muy redonda.",
+				"disparador": "item:caracolillo"
+			},
+			{
+				"texto": "Caracolillo ha vuelto con la Caravana. Los caracoles te han dado las gracias muy despacio (ha durado un buen rato) y te harán descuento para siempre. Lento, pero para siempre.",
+				"disparador": "dialogo:caravana_caracoles"
+			}
 		],
-		"recompensa": {"polvo": 50, "objetos": {"moneda_enterrada": 2}}
+		"recompensa": {
+			"polvo": 50,
+			"objetos": {
+				"moneda_enterrada": 2
+			}
+		}
 	},
-
 	"quiere_ser_pajaro": {
 		"titulo": "El espantapájaros que quería volar",
 		"tipo": "secundaria",
@@ -685,14 +1449,30 @@
 		"npc": "espantapajaros_pajaro",
 		"resumen": "En el Campo de Espantapájaros hay uno que no espanta a nadie: quiere ser pájaro. Le bastarían siete plumas de cuervo.",
 		"etapas": [
-			{"texto": "En el Campo de Espantapájaros hay uno que no espanta a nadie. Al revés: llama a los pájaros. Es el Espantapájaros que Quiere ser Pájaro. Los cuervos se ríen de él desde las cercas. Él les sonríe con su boca cosida.", "disparador": "dialogo:espantapajaros_pajaro"},
-			{"texto": "Quiere unas alas, y dice que siete plumas de cuervo bastarían. Los cuervos sombrereros sueltan plumas cuando se espantan, y espantar es, a fin de cuentas, el oficio de un espantapájaros. Lo harás tú, por él.", "disparador": "dialogo:espantapajaros_pajaro"},
-			{"texto": "Tienes las siete plumas. Lord Graznido, en los Riscos, se ha enterado y te ha mandado una nota con un cuervo: «Las plumas son prestadas. Que no se acostumbre.»", "disparador": "item:pluma_cuervo>=7"},
-			{"texto": "El Espantapájaros se ha puesto sus alas de siete plumas y ha saltado desde lo alto del Molino Azul. No ha volado: ha planeado tres metros y ha caído de culo en el trigo azul. Ha sido el mejor día de su vida. Lo ha dicho él, sin parar de reírse.", "disparador": "dialogo:espantapajaros_pajaro"}
+			{
+				"texto": "En el Campo de Espantapájaros hay uno que no espanta a nadie. Al revés: llama a los pájaros. Es el Espantapájaros que Quiere ser Pájaro. Los cuervos se ríen de él desde las cercas. Él les sonríe con su boca cosida.",
+				"disparador": "dialogo:espantapajaros_pajaro"
+			},
+			{
+				"texto": "Quiere unas alas, y dice que siete plumas de cuervo bastarían. Los cuervos sombrereros sueltan plumas cuando se espantan, y espantar es, a fin de cuentas, el oficio de un espantapájaros. Lo harás tú, por él.",
+				"disparador": "dialogo:espantapajaros_pajaro"
+			},
+			{
+				"texto": "Tienes las siete plumas. Lord Graznido, en los Riscos, se ha enterado y te ha mandado una nota con un cuervo: «Las plumas son prestadas. Que no se acostumbre.»",
+				"disparador": "item:pluma_cuervo>=7"
+			},
+			{
+				"texto": "El Espantapájaros se ha puesto sus alas de siete plumas y ha saltado desde lo alto del Molino Azul. No ha volado: ha planeado tres metros y ha caído de culo en el trigo azul. Ha sido el mejor día de su vida. Lo ha dicho él, sin parar de reírse.",
+				"disparador": "dialogo:espantapajaros_pajaro"
+			}
 		],
-		"recompensa": {"polvo": 35, "objetos": {"huevo_luna": 1}}
+		"recompensa": {
+			"polvo": 35,
+			"objetos": {
+				"huevo_luna": 1
+			}
+		}
 	},
-
 	"concurso_calabazas": {
 		"titulo": "El Concurso de Calabazas",
 		"tipo": "secundaria",
@@ -700,14 +1480,30 @@
 		"npc": "alcalde_calabacin",
 		"resumen": "En el Pueblo de los Espantapájaros siempre es fiesta de la cosecha. La Señora Avena lleva cien años dando el premio a la misma calabaza.",
 		"etapas": [
-			{"texto": "El Alcalde Calabacín ha anunciado el Concurso de Calabazas, que se celebra siempre porque siempre es fiesta de la cosecha. La jueza es la Señora Avena, que lleva cien años dando el premio a la misma calabaza.", "disparador": "dialogo:alcalde_calabacin"},
-			{"texto": "Necesitas una Semilla de Calabaza Azul del huerto de Musgovilla y un Frasco Creciente para que crezca en una noche. Aquí todo crece en una noche. Es lo que tiene que solo haya noches.", "disparador": "dialogo:alcalde_calabacin"},
-			{"texto": "Tu calabaza es enorme, azul y brilla por dentro. La has plantado en la Plaza de la Cosecha. Los espantapájaros giran la cabeza para mirarla cuando no los miras.", "disparador": "flag:calabaza_plantada"},
-			{"texto": "La Señora Avena ha dado el premio a tu calabaza. Ha sido un escándalo: la calabaza de siempre se ha ido rodando sola hasta el Granero Encantado, ofendidísima. El Alcalde Calabacín te ha dado una moneda antigua y un abrazo que olía a pastel.", "disparador": "dialogo:senora_avena"}
+			{
+				"texto": "El Alcalde Calabacín ha anunciado el Concurso de Calabazas, que se celebra siempre porque siempre es fiesta de la cosecha. La jueza es la Señora Avena, que lleva cien años dando el premio a la misma calabaza.",
+				"disparador": "dialogo:alcalde_calabacin"
+			},
+			{
+				"texto": "Necesitas una Semilla de Calabaza Azul del huerto de Musgovilla y un Frasco Creciente para que crezca en una noche. Aquí todo crece en una noche. Es lo que tiene que solo haya noches.",
+				"disparador": "dialogo:alcalde_calabacin"
+			},
+			{
+				"texto": "Tu calabaza es enorme, azul y brilla por dentro. La has plantado en la Plaza de la Cosecha. Los espantapájaros giran la cabeza para mirarla cuando no los miras.",
+				"disparador": "flag:calabaza_plantada"
+			},
+			{
+				"texto": "La Señora Avena ha dado el premio a tu calabaza. Ha sido un escándalo: la calabaza de siempre se ha ido rodando sola hasta el Granero Encantado, ofendidísima. El Alcalde Calabacín te ha dado una moneda antigua y un abrazo que olía a pastel.",
+				"disparador": "dialogo:senora_avena"
+			}
 		],
-		"recompensa": {"polvo": 50, "objetos": {"moneda_sol": 1}}
+		"recompensa": {
+			"polvo": 50,
+			"objetos": {
+				"moneda_sol": 1
+			}
+		}
 	},
-
 	"banda_huesos": {
 		"titulo": "La Banda de los Huesos",
 		"tipo": "secundaria",
@@ -715,14 +1511,31 @@
 		"npc": "banda_huesos",
 		"resumen": "La Banda de los Huesos no puede tocar: le faltan cuatro instrumentos que «se fueron de fiesta solos».",
 		"etapas": [
-			{"texto": "La Banda de los Huesos toca en el Panteón Musical, pero esta noche no puede: le faltan cuatro instrumentos. El director, un esqueleto con pajarita, dice que «se fueron de fiesta solos, como todo lo que suena».", "disparador": "dialogo:banda_huesos"},
-			{"texto": "La flauta de tibia estaba en la Pista de Baile, bailando sola. El violín de costillas lo tenía un cuervo en un nido del campanario.", "disparador": "item:violin_costilla"},
-			{"texto": "La pandereta de rótulas estaba en una tumba abierta, haciéndole compañía a alguien que no estaba. El trombón de clavícula, enterrado bajo la lápida del chiste más malo del cementerio.", "disparador": "item:trombon_clavicula"},
-			{"texto": "La Banda de los Huesos ha tocado completa por primera vez en siglos. Ha sonado tan bonito que los muertos del Cementerio Risueño han salido a bailar, y algún vivo también. Al terminar, en el atril, había una nota que no era de ninguna partitura.", "disparador": "dialogo:banda_huesos"}
+			{
+				"texto": "La Banda de los Huesos toca en el Panteón Musical, pero esta noche no puede: le faltan cuatro instrumentos. El director, un esqueleto con pajarita, dice que «se fueron de fiesta solos, como todo lo que suena».",
+				"disparador": "dialogo:banda_huesos"
+			},
+			{
+				"texto": "La flauta de tibia estaba en la Pista de Baile, bailando sola. El violín de costillas lo tenía un cuervo en un nido del campanario.",
+				"disparador": "item:violin_costilla"
+			},
+			{
+				"texto": "La pandereta de rótulas estaba en una tumba abierta, haciéndole compañía a alguien que no estaba. El trombón de clavícula, enterrado bajo la lápida del chiste más malo del cementerio.",
+				"disparador": "item:trombon_clavicula"
+			},
+			{
+				"texto": "La Banda de los Huesos ha tocado completa por primera vez en siglos. Ha sonado tan bonito que los muertos del Cementerio Risueño han salido a bailar, y algún vivo también. Al terminar, en el atril, había una nota que no era de ninguna partitura.",
+				"disparador": "dialogo:banda_huesos"
+			}
 		],
-		"recompensa": {"polvo": 50, "objetos": {"espoleta_suerte": 1, "nota_nana_6": 1}}
+		"recompensa": {
+			"polvo": 50,
+			"objetos": {
+				"espoleta_suerte": 1,
+				"nota_nana_6": 1
+			}
+		}
 	},
-
 	"velo_viuda": {
 		"titulo": "El velo de la Viuda",
 		"tipo": "secundaria",
@@ -730,14 +1543,31 @@
 		"npc": "viuda_velo",
 		"resumen": "La Viuda del Velo espera a alguien que salió a dar un paseo «y se entretuvo». Hace muchísimo.",
 		"etapas": [
-			{"texto": "Junto a una lápida con un chiste muy malo espera la Viuda del Velo. Su velo es de niebla y nunca se lo quita. Espera a alguien que salió a dar un paseo «y se entretuvo». Hace mucho.", "disparador": "dialogo:viuda_velo"},
-			{"texto": "Dice que él llevaba una chistera blanca y que se despistaba con cualquier cosa. Si has conocido a un fantasma educado en el Bosque Añil, al sur, ya sabes de quién habla.", "disparador": "dialogo:viuda_velo"},
-			{"texto": "Le has dado la carta del Señor Pálido. La ha leído tres veces debajo del velo. «Se le hizo tarde», ha dicho. «Siempre se le hacía tarde. Para todo menos para mí.»", "disparador": "dialogo:viuda_velo"},
-			{"texto": "La Viuda se ha levantado el velo por primera vez. Debajo había una cara muy normal, muy cansada y muy contenta. Va a esperar un poco más, dice: ahora sabe que viene. Esperar sabiendo es otra cosa. Es casi como estar acompañada.", "disparador": "dialogo:viuda_velo"}
+			{
+				"texto": "Junto a una lápida con un chiste muy malo espera la Viuda del Velo. Su velo es de niebla y nunca se lo quita. Espera a alguien que salió a dar un paseo «y se entretuvo». Hace mucho.",
+				"disparador": "dialogo:viuda_velo"
+			},
+			{
+				"texto": "Dice que él llevaba una chistera blanca y que se despistaba con cualquier cosa. Si has conocido a un fantasma educado en el Bosque Añil, al sur, ya sabes de quién habla.",
+				"disparador": "dialogo:viuda_velo"
+			},
+			{
+				"texto": "Le has dado la carta del Señor Pálido. La ha leído tres veces debajo del velo. «Se le hizo tarde», ha dicho. «Siempre se le hacía tarde. Para todo menos para mí.»",
+				"disparador": "dialogo:viuda_velo"
+			},
+			{
+				"texto": "La Viuda se ha levantado el velo por primera vez. Debajo había una cara muy normal, muy cansada y muy contenta. Va a esperar un poco más, dice: ahora sabe que viene. Esperar sabiendo es otra cosa. Es casi como estar acompañada.",
+				"disparador": "dialogo:viuda_velo"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {"hueso_cantor": 3, "lagrima_luna": 1}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {
+				"hueso_cantor": 3,
+				"lagrima_luna": 1
+			}
+		}
 	},
-
 	"sirena_varada": {
 		"titulo": "Un mar que ya no existe",
 		"tipo": "secundaria",
@@ -745,14 +1575,30 @@
 		"npc": "sirena_varada",
 		"resumen": "Hace mucho, el reino fue un sueño de agua. La Sirena Varada se quedó cuando el sueño cambió, y solo quiere oír su mar una vez más.",
 		"etapas": [
-			{"texto": "En la arena seca del Arrecife hay una sirena tumbada entre corales de neón. No puede volver al mar porque el mar ya no existe: hace mucho, el reino fue un sueño de agua, y luego el sueño cambió. Ella se quedó.", "disparador": "dialogo:sirena_varada"},
-			{"texto": "No quiere volver. Solo quiere oírlo. «Una vez. Para saber si me lo inventé.» Los peces del aire, si los sigues, llevan a la Ballena de Nubes Varada, que tenía un mar entero dentro de la barriga.", "disparador": "dialogo:sirena_varada"},
-			{"texto": "Dentro de la Ballena, en un rincón húmedo, hay una caracola. Al oído suena un mar. No uno cualquiera: uno concreto, con olas que vuelven siempre en el mismo orden.", "disparador": "item:caracola_mar_viejo"},
-			{"texto": "La Sirena Varada se ha acercado la caracola al oído y ha cerrado los ojos. «Era este», ha dicho. «No me lo inventé.» Luego te ha dado su propia caracola, la que no suena a mar sino a gente hablando bajito.", "disparador": "dialogo:sirena_varada"}
+			{
+				"texto": "En la arena seca del Arrecife hay una sirena tumbada entre corales de neón. No puede volver al mar porque el mar ya no existe: hace mucho, el reino fue un sueño de agua, y luego el sueño cambió. Ella se quedó.",
+				"disparador": "dialogo:sirena_varada"
+			},
+			{
+				"texto": "No quiere volver. Solo quiere oírlo. «Una vez. Para saber si me lo inventé.» Los peces del aire, si los sigues, llevan a la Ballena de Nubes Varada, que tenía un mar entero dentro de la barriga.",
+				"disparador": "dialogo:sirena_varada"
+			},
+			{
+				"texto": "Dentro de la Ballena, en un rincón húmedo, hay una caracola. Al oído suena un mar. No uno cualquiera: uno concreto, con olas que vuelven siempre en el mismo orden.",
+				"disparador": "item:caracola_mar_viejo"
+			},
+			{
+				"texto": "La Sirena Varada se ha acercado la caracola al oído y ha cerrado los ojos. «Era este», ha dicho. «No me lo inventé.» Luego te ha dado su propia caracola, la que no suena a mar sino a gente hablando bajito.",
+				"disparador": "dialogo:sirena_varada"
+			}
 		],
-		"recompensa": {"polvo": 45, "objetos": {"caracola_susurros": 1}}
+		"recompensa": {
+			"polvo": 45,
+			"objetos": {
+				"caracola_susurros": 1
+			}
+		}
 	},
-
 	"concha_ermitano": {
 		"titulo": "Una casa nueva",
 		"tipo": "secundaria",
@@ -760,14 +1606,30 @@
 		"npc": "ermitano_cangrejo",
 		"resumen": "El Ermitaño Cangrejo ha crecido y su concha ya no le cabe. Quiere una casa nueva, con asa y con vistas.",
 		"etapas": [
-			{"texto": "El Ermitaño Cangrejo ha crecido y su concha ya no le cabe. Lleva tres siglos encogido. «No me quejo. Bueno, sí. Me quejo un poco.» Quiere una casa nueva, más grande y con vistas.", "disparador": "dialogo:ermitano_cangrejo"},
-			{"texto": "Quiere algo con asa, «para colgar el sombrero», y con una ventana, «para mirar sin salir». Ha rechazado un casco, una cesta y una calabaza: «Muy grande. Muy redonda. Muy naranja.»", "disparador": "dialogo:ermitano_cangrejo"},
-			{"texto": "En las Terrazas de Té, al oeste, hay una tetera de hierro con el pico partido y el asa intacta. El pico, si lo miras bien, es una ventana con vistas.", "disparador": "item:tetera_rota"},
-			{"texto": "El Ermitaño se ha mudado a la Tetera Rota. Asoma las pinzas por el pico y dice que es la casa más bonita del Arrecife. Te ha invitado a tomar el té. No tiene té. Tiene vistas.", "disparador": "dialogo:ermitano_cangrejo"}
+			{
+				"texto": "El Ermitaño Cangrejo ha crecido y su concha ya no le cabe. Lleva tres siglos encogido. «No me quejo. Bueno, sí. Me quejo un poco.» Quiere una casa nueva, más grande y con vistas.",
+				"disparador": "dialogo:ermitano_cangrejo"
+			},
+			{
+				"texto": "Quiere algo con asa, «para colgar el sombrero», y con una ventana, «para mirar sin salir». Ha rechazado un casco, una cesta y una calabaza: «Muy grande. Muy redonda. Muy naranja.»",
+				"disparador": "dialogo:ermitano_cangrejo"
+			},
+			{
+				"texto": "En las Terrazas de Té, al oeste, hay una tetera de hierro con el pico partido y el asa intacta. El pico, si lo miras bien, es una ventana con vistas.",
+				"disparador": "item:tetera_rota"
+			},
+			{
+				"texto": "El Ermitaño se ha mudado a la Tetera Rota. Asoma las pinzas por el pico y dice que es la casa más bonita del Arrecife. Te ha invitado a tomar el té. No tiene té. Tiene vistas.",
+				"disparador": "dialogo:ermitano_cangrejo"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {"escama_ballena": 1}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {
+				"escama_ballena": 1
+			}
+		}
 	},
-
 	"patos_cristal": {
 		"titulo": "El pato que se rajó",
 		"tipo": "secundaria",
@@ -775,14 +1637,30 @@
 		"npc": "patos_cristal",
 		"resumen": "El patito más pequeño de los Patos de Cristal cayó al fondo del Lago de las Estrellas, a la Torre Hundida.",
 		"etapas": [
-			{"texto": "Los Patos de Cristal nadan en fila por el Lago de las Estrellas, tintineando. Falta el más pequeño, que se cayó al fondo, a la Torre Hundida. Desde abajo pía con un sonido de vaso de agua.", "disparador": "dialogo:patos_cristal"},
-			{"texto": "La Torre Hundida está en el fondo del lago. El Caballero puede bajar andando. Los demás pueden congelar el agua con Frascos de Escarcha o buscar el Camino del Reflejo, que solo existe mirado desde la orilla.", "disparador": "dialogo:patos_cristal"},
-			{"texto": "Has encontrado al Patito de Cristal en lo alto de la Torre Hundida, con una rajita en un costado. Al trasluz se ve dentro el lago al revés.", "disparador": "item:patito_cristal"},
-			{"texto": "El patito ha vuelto a la fila. Su madre le ha tapado la raja con un poco de musgo y ahora suena distinto que los demás, más grave. Dicen que así es más fácil encontrarlo. Te han regalado una canica que encontraron en el fondo.", "disparador": "dialogo:patos_cristal"}
+			{
+				"texto": "Los Patos de Cristal nadan en fila por el Lago de las Estrellas, tintineando. Falta el más pequeño, que se cayó al fondo, a la Torre Hundida. Desde abajo pía con un sonido de vaso de agua.",
+				"disparador": "dialogo:patos_cristal"
+			},
+			{
+				"texto": "La Torre Hundida está en el fondo del lago. El Caballero puede bajar andando. Los demás pueden congelar el agua con Frascos de Escarcha o buscar el Camino del Reflejo, que solo existe mirado desde la orilla.",
+				"disparador": "dialogo:patos_cristal"
+			},
+			{
+				"texto": "Has encontrado al Patito de Cristal en lo alto de la Torre Hundida, con una rajita en un costado. Al trasluz se ve dentro el lago al revés.",
+				"disparador": "item:patito_cristal"
+			},
+			{
+				"texto": "El patito ha vuelto a la fila. Su madre le ha tapado la raja con un poco de musgo y ahora suena distinto que los demás, más grave. Dicen que así es más fácil encontrarlo. Te han regalado una canica que encontraron en el fondo.",
+				"disparador": "dialogo:patos_cristal"
+			}
 		],
-		"recompensa": {"polvo": 35, "objetos": {"canica_galaxia": 1}}
+		"recompensa": {
+			"polvo": 35,
+			"objetos": {
+				"canica_galaxia": 1
+			}
+		}
 	},
-
 	"autor_olvidado": {
 		"titulo": "Lo que escribió el Autor",
 		"tipo": "secundaria",
@@ -790,14 +1668,30 @@
 		"npc": "autor",
 		"resumen": "El Autor de la Biblioteca Ahogada escribió el libro más importante de su vida y no recuerda de qué iba. Los libros-pez se llevaron las páginas.",
 		"etapas": [
-			{"texto": "En la Mesa del Autor, bajo el agua de la Biblioteca Ahogada, un fantasma moja la pluma en un tintero que no se acaba. Es el Autor. Escribió el libro más importante de su vida y no recuerda de qué iba. Los libros-pez se llevaron las páginas.", "disparador": "dialogo:autor"},
-			{"texto": "Has recuperado dos páginas del Banco de Libros-Pez. Hablan de un niño en una cama, de una luz de pasillo encendida y de una canción que alguien cantaba al otro lado de una pared.", "disparador": "item:pagina_autor>=2"},
-			{"texto": "Tienes cuatro páginas. Hablan de un escalón que no está, de una caída muy larga y de un niño que, al llegar abajo, decidió no volver a cerrar los ojos nunca.", "disparador": "item:pagina_autor>=4"},
-			{"texto": "La quinta página estaba en lo alto de la Escalera Infinita. Es la portada. El Autor la ha leído en voz alta, muy despacio: «La nana que no acababa». Se ha acordado de todo. Luego te ha pedido que no se lo cuentes al Rey. «Ya lo sabe. Pero no le gusta que lo sepa nadie más.»", "disparador": "dialogo:autor"}
+			{
+				"texto": "En la Mesa del Autor, bajo el agua de la Biblioteca Ahogada, un fantasma moja la pluma en un tintero que no se acaba. Es el Autor. Escribió el libro más importante de su vida y no recuerda de qué iba. Los libros-pez se llevaron las páginas.",
+				"disparador": "dialogo:autor"
+			},
+			{
+				"texto": "Has recuperado dos páginas del Banco de Libros-Pez. Hablan de un niño en una cama, de una luz de pasillo encendida y de una canción que alguien cantaba al otro lado de una pared.",
+				"disparador": "item:pagina_autor>=2"
+			},
+			{
+				"texto": "Tienes cuatro páginas. Hablan de un escalón que no está, de una caída muy larga y de un niño que, al llegar abajo, decidió no volver a cerrar los ojos nunca.",
+				"disparador": "item:pagina_autor>=4"
+			},
+			{
+				"texto": "La quinta página estaba en lo alto de la Escalera Infinita. Es la portada. El Autor la ha leído en voz alta, muy despacio: «La nana que no acababa». Se ha acordado de todo. Luego te ha pedido que no se lo cuentes al Rey. «Ya lo sabe. Pero no le gusta que lo sepa nadie más.»",
+				"disparador": "dialogo:autor"
+			}
 		],
-		"recompensa": {"polvo": 60, "objetos": {"elixir_anil": 2}}
+		"recompensa": {
+			"polvo": 60,
+			"objetos": {
+				"elixir_anil": 2
+			}
+		}
 	},
-
 	"faro_de_los_ojos": {
 		"titulo": "El faro que no gira",
 		"tipo": "secundaria",
@@ -805,14 +1699,30 @@
 		"npc": "barquero_nubes",
 		"resumen": "La luz del Faro de los Ojos es un ojo que gira. Se ha quedado mirando fijamente al Castillo de la Mano y las barcas de nubes van a ciegas.",
 		"etapas": [
-			{"texto": "En la costa del Muelle de Nubes hay un faro cuya luz es un ojo que gira. Ha dejado de girar: se ha quedado mirando fijamente al noroeste, al Castillo de la Mano, y las barcas de nubes no ven por dónde van.", "disparador": "dialogo:barquero_nubes"},
-			{"texto": "El Barquero dice que el ojo del faro está asustado. «Ha visto algo azul asomarse a una ventana roja y ya no puede dejar de mirar.» Hay que subir al faro y hacerle mirar otra cosa.", "disparador": "dialogo:barquero_nubes"},
-			{"texto": "En lo alto del faro, el ojo gigante tiembla. Una Nana le daría sueño, una Luz lo deslumbraría, o puedes ponerte delante y que te mire a ti.", "disparador": "poi:faro_ojos"},
-			{"texto": "El ojo del faro vuelve a girar despacio, barriendo las nubes. Al pasar sobre ti se detiene medio segundo. Como si te diera las gracias. O como si te contara.", "disparador": "flag:faro_gira"}
+			{
+				"texto": "En la costa del Muelle de Nubes hay un faro cuya luz es un ojo que gira. Ha dejado de girar: se ha quedado mirando fijamente al noroeste, al Castillo de la Mano, y las barcas de nubes no ven por dónde van.",
+				"disparador": "dialogo:barquero_nubes"
+			},
+			{
+				"texto": "El Barquero dice que el ojo del faro está asustado. «Ha visto algo azul asomarse a una ventana roja y ya no puede dejar de mirar.» Hay que subir al faro y hacerle mirar otra cosa.",
+				"disparador": "dialogo:barquero_nubes"
+			},
+			{
+				"texto": "En lo alto del faro, el ojo gigante tiembla. Una Nana le daría sueño, una Luz lo deslumbraría, o puedes ponerte delante y que te mire a ti.",
+				"disparador": "poi:faro_ojos"
+			},
+			{
+				"texto": "El ojo del faro vuelve a girar despacio, barriendo las nubes. Al pasar sobre ti se detiene medio segundo. Como si te diera las gracias. O como si te contara.",
+				"disparador": "flag:faro_gira"
+			}
 		],
-		"recompensa": {"polvo": 40, "objetos": {"lagrima_luna": 1}}
+		"recompensa": {
+			"polvo": 40,
+			"objetos": {
+				"lagrima_luna": 1
+			}
+		}
 	},
-
 	"farera_vela": {
 		"titulo": "Mil noches esperando un barco",
 		"tipo": "secundaria",
@@ -820,14 +1730,30 @@
 		"npc": "farera_vela",
 		"resumen": "La Farera Vela lleva mil noches encendiendo la luz del Gran Faro del Sur para un barco con su nombre en la proa.",
 		"etapas": [
-			{"texto": "En el Gran Faro del Sur vive la Farera Vela. Lleva mil noches encendiendo la luz para un barco que tiene que llegar. «Me lo prometieron. Un barco con mi nombre en la proa.» Por aquí no pasan barcos. Por aquí solo hay nubes.", "disparador": "dialogo:farera_vela"},
-			{"texto": "Vela dice que el barco salió hace mucho del puerto viejo, el que ahora son ruinas, más al este por la costa. «Puede que se perdiera. Puede que fuera muy pequeño y no lo viera.»", "disparador": "dialogo:farera_vela"},
-			{"texto": "En las Ruinas del Puerto, entre redes de niebla, hay una botella con un velero dentro y las velas hinchadas. En la proa pone VELA.", "disparador": "item:barco_botella"},
-			{"texto": "La Farera ha cogido la botella con las dos manos. Se ha reído, luego ha llorado y luego se ha reído otra vez. «Era pequeñito», ha dicho. «Siempre estuvo aquí al lado.» Ha puesto el barco en la ventana del faro. Ahora la luz alumbra para él.", "disparador": "dialogo:farera_vela"}
+			{
+				"texto": "En el Gran Faro del Sur vive la Farera Vela. Lleva mil noches encendiendo la luz para un barco que tiene que llegar. «Me lo prometieron. Un barco con mi nombre en la proa.» Por aquí no pasan barcos. Por aquí solo hay nubes.",
+				"disparador": "dialogo:farera_vela"
+			},
+			{
+				"texto": "Vela dice que el barco salió hace mucho del puerto viejo, el que ahora son ruinas, más al este por la costa. «Puede que se perdiera. Puede que fuera muy pequeño y no lo viera.»",
+				"disparador": "dialogo:farera_vela"
+			},
+			{
+				"texto": "En las Ruinas del Puerto, entre redes de niebla, hay una botella con un velero dentro y las velas hinchadas. En la proa pone VELA.",
+				"disparador": "item:barco_botella"
+			},
+			{
+				"texto": "La Farera ha cogido la botella con las dos manos. Se ha reído, luego ha llorado y luego se ha reído otra vez. «Era pequeñito», ha dicho. «Siempre estuvo aquí al lado.» Ha puesto el barco en la ventana del faro. Ahora la luz alumbra para él.",
+				"disparador": "dialogo:farera_vela"
+			}
 		],
-		"recompensa": {"polvo": 45, "objetos": {"lagrima_luna": 1}}
+		"recompensa": {
+			"polvo": 45,
+			"objetos": {
+				"lagrima_luna": 1
+			}
+		}
 	},
-
 	"columpiador": {
 		"titulo": "El niño que no quería bajar",
 		"tipo": "secundaria",
@@ -835,14 +1761,30 @@
 		"npc": "columpiador",
 		"resumen": "Un niño se columpia sobre el vacío y no quiere bajar. Si baja, lo mandarán a dormir. Y si se duerme, se cae.",
 		"etapas": [
-			{"texto": "En el Columpio del Vacío, colgado sobre las nubes, un niño se columpia sin parar. Es el Columpiador y no quiere bajar. Cada vez que el columpio va hacia delante, se asoma al vacío y se ríe. Cada vez que vuelve, deja de reírse.", "disparador": "dialogo:columpiador"},
-			{"texto": "Te ha contado por qué no baja: «Si bajo, me mandan a dormir. Y si me duermo, me caigo.» Lo ha dicho como quien dice la hora.", "disparador": "dialogo:columpiador"},
-			{"texto": "No hay forma de hacerlo bajar, pero sí de hacerle compañía. Has esperado en el borde, mirándolo ir y venir, hasta que se ha columpiado más despacio. Si te sabes alguna nana, tararéasela: no le hará bajar, pero le gusta.", "disparador": "dialogo:columpiador"},
-			{"texto": "El Columpiador no ha bajado, pero al pasar te ha dado algo desde el aire: una pluma de búho que se le había enganchado en la cuerda. «Para que vuelvas», ha dicho. «Que aquí no viene nadie.»", "disparador": "dialogo:columpiador"}
+			{
+				"texto": "En el Columpio del Vacío, colgado sobre las nubes, un niño se columpia sin parar. Es el Columpiador y no quiere bajar. Cada vez que el columpio va hacia delante, se asoma al vacío y se ríe. Cada vez que vuelve, deja de reírse.",
+				"disparador": "dialogo:columpiador"
+			},
+			{
+				"texto": "Te ha contado por qué no baja: «Si bajo, me mandan a dormir. Y si me duermo, me caigo.» Lo ha dicho como quien dice la hora.",
+				"disparador": "dialogo:columpiador"
+			},
+			{
+				"texto": "No hay forma de hacerlo bajar, pero sí de hacerle compañía. Has esperado en el borde, mirándolo ir y venir, hasta que se ha columpiado más despacio. Si te sabes alguna nana, tararéasela: no le hará bajar, pero le gusta.",
+				"disparador": "dialogo:columpiador"
+			},
+			{
+				"texto": "El Columpiador no ha bajado, pero al pasar te ha dado algo desde el aire: una pluma de búho que se le había enganchado en la cuerda. «Para que vuelvas», ha dicho. «Que aquí no viene nadie.»",
+				"disparador": "dialogo:columpiador"
+			}
 		],
-		"recompensa": {"polvo": 30, "objetos": {"pluma_buho": 1}}
+		"recompensa": {
+			"polvo": 30,
+			"objetos": {
+				"pluma_buho": 1
+			}
+		}
 	},
-
 	"cinco_piramides": {
 		"titulo": "Las cinco pirámides",
 		"tipo": "secundaria",
@@ -850,14 +1792,30 @@
 		"npc": "barquero_nubes",
 		"resumen": "En el Mar de Nubes flotan cinco pirámides arcoíris menores, cada una con un enigma de luz.",
 		"etapas": [
-			{"texto": "En el Mar de Nubes flotan cinco pirámides arcoíris menores, cada una de un color. Cada una tiene un enigma de luz: rayos que hay que llevar de cara en cara hasta el vértice.", "disparador": "poi:piramides_menores"},
-			{"texto": "Has resuelto dos, la roja y la naranja. En el vértice de cada una había un ojo pequeño que se ha cerrado al encenderse la luz.", "disparador": "flag:piramides_2"},
-			{"texto": "Has resuelto otras dos, la amarilla y la verde. Desde lo alto de la verde se ve la Isla del Sol Dormido y, sobre ella, la cara del Sol. Ha movido la nariz, como quien huele el desayuno.", "disparador": "flag:piramides_4"},
-			{"texto": "Has resuelto la quinta, la azul. Las cinco se han encendido a la vez y, por un instante, el Mar de Nubes ha tenido un arcoíris de verdad. Los ojos del cielo han parpadeado todos. A ellos no les ha gustado. A ti sí.", "disparador": "flag:piramides_5"}
+			{
+				"texto": "En el Mar de Nubes flotan cinco pirámides arcoíris menores, cada una de un color. Cada una tiene un enigma de luz: rayos que hay que llevar de cara en cara hasta el vértice.",
+				"disparador": "poi:piramides_menores"
+			},
+			{
+				"texto": "Has resuelto dos, la roja y la naranja. En el vértice de cada una había un ojo pequeño que se ha cerrado al encenderse la luz.",
+				"disparador": "flag:piramides_2"
+			},
+			{
+				"texto": "Has resuelto otras dos, la amarilla y la verde. Desde lo alto de la verde se ve la Isla del Sol Dormido y, sobre ella, la cara del Sol. Ha movido la nariz, como quien huele el desayuno.",
+				"disparador": "flag:piramides_4"
+			},
+			{
+				"texto": "Has resuelto la quinta, la azul. Las cinco se han encendido a la vez y, por un instante, el Mar de Nubes ha tenido un arcoíris de verdad. Los ojos del cielo han parpadeado todos. A ellos no les ha gustado. A ti sí.",
+				"disparador": "flag:piramides_5"
+			}
 		],
-		"recompensa": {"polvo": 100, "objetos": {"lagrima_luna": 2}}
+		"recompensa": {
+			"polvo": 100,
+			"objetos": {
+				"lagrima_luna": 2
+			}
+		}
 	},
-
 	"encargos_buhonero": {
 		"titulo": "Los encargos del Buhonero",
 		"tipo": "secundaria",
@@ -865,11 +1823,28 @@
 		"npc": "buhonero_goblin",
 		"resumen": "El Buhonero Goblin tiene tres encargos raros de clientes que no quiere nombrar.",
 		"etapas": [
-			{"texto": "El Buhonero Goblin aparece en cualquier camino con su carro de cachivaches. Tiene encargos raros de clientes que no quiere nombrar. «Uno quiere un huevo de luna. Otro, un ala de la Polilla Reina. El tercero, algo que nadie haya mordido.»", "disparador": "dialogo:buhonero_goblin"},
-			{"texto": "Le has llevado un Huevo de Luna. Lo ha envuelto en un calcetín. «Para el cliente de los huevos. No preguntes. Él tampoco pregunta.»", "disparador": "dialogo:buhonero_goblin"},
-			{"texto": "Le has llevado un Ala de la Polilla Reina. La ha doblado como una sábana y se la ha metido en un bolsillo que no parecía tan grande.", "disparador": "dialogo:buhonero_goblin"},
-			{"texto": "El tercer encargo era «algo que nadie haya mordido», y ninguna moneda vale porque los gnomos las muerden todas. Le has llevado una Lágrima de Luna. El Buhonero se ha quedado callado, cosa rara, y te ha pagado con una cajita de lata. Dentro hay un diente de leche. «Este no es de duende», ha dicho. «Es de los vuestros. De fuera.»", "disparador": "dialogo:buhonero_goblin"}
+			{
+				"texto": "El Buhonero Goblin aparece en cualquier camino con su carro de cachivaches. Tiene encargos raros de clientes que no quiere nombrar. «Uno quiere un huevo de luna. Otro, un ala de la Polilla Reina. El tercero, algo que nadie haya mordido.»",
+				"disparador": "dialogo:buhonero_goblin"
+			},
+			{
+				"texto": "Le has llevado un Huevo de Luna. Lo ha envuelto en un calcetín. «Para el cliente de los huevos. No preguntes. Él tampoco pregunta.»",
+				"disparador": "dialogo:buhonero_goblin"
+			},
+			{
+				"texto": "Le has llevado un Ala de la Polilla Reina. La ha doblado como una sábana y se la ha metido en un bolsillo que no parecía tan grande.",
+				"disparador": "dialogo:buhonero_goblin"
+			},
+			{
+				"texto": "El tercer encargo era «algo que nadie haya mordido», y ninguna moneda vale porque los gnomos las muerden todas. Le has llevado una Lágrima de Luna. El Buhonero se ha quedado callado, cosa rara, y te ha pagado con una cajita de lata. Dentro hay un diente de leche. «Este no es de duende», ha dicho. «Es de los vuestros. De fuera.»",
+				"disparador": "dialogo:buhonero_goblin"
+			}
 		],
-		"recompensa": {"polvo": 120, "objetos": {"diente_de_leche": 1}}
+		"recompensa": {
+			"polvo": 120,
+			"objetos": {
+				"diente_de_leche": 1
+			}
+		}
 	}
 }
