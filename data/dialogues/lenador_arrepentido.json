@@ -1,0 +1,69 @@
+{
+	"npc": "lenador_arrepentido",
+	"nombre": "El Leñador Arrepentido",
+	"voz": "caballero",
+	"entradas": [
+		{"condicion": "mision:hacha_lenador=hecha", "ir": "despues"},
+		{"condicion": "mision:hacha_lenador>=1;item:bellota_dormida", "ir": "plantar"},
+		{"condicion": "mision:hacha_lenador>=0", "ir": "esperando"},
+		{"condicion": "personaje:caballero", "ir": "inicio_caballero"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "(Un esqueleto con camisa de cuadros y un hacha al hombro te saluda con la mandíbula, clac, clac.) ¡Buenas noches! No te asustes, que el hacha es de adorno. Hace siglos que no la uso. Soy el Leñador. El Leñador Arrepentido, me llaman, y llevan razón.",
+			"opciones": [
+				{"texto": "¿Por qué arrepentido?", "ir": "arrepentido"}
+			]
+		},
+		"inicio_caballero": {
+			"texto": "(El esqueleto con camisa de cuadros se cuadra, se quita una gorra que no tiene y te hace una reverencia con mucho castañeteo.) ¡Compañero! ¡Otro que va vacío por dentro! Bueno, tú llevas una vela. Yo llevo aire y alguna polilla de paso. Bienvenido a la Arboleda, colega. Siéntate, que se descansa mejor entre huesos.",
+			"opciones": [
+				{"texto": "¿Qué haces aquí, colega?", "ir": "arrepentido"}
+			]
+		},
+		"arrepentido": {
+			"texto": "Fui leñador. Talaba, como todos. Hasta que vine aquí. Los árboles de esta arboleda tienen ojos, ¿los ves? Te miran. ¿Cómo vas a cortar algo que te mira? Lo intenté una vez. El árbol parpadeó. Desde entonces el hacha es de adorno.",
+			"opciones": [
+				{"texto": "¿Y qué haces ahora?", "ir": "plantar_idea"}
+			]
+		},
+		"plantar_idea": {
+			"texto": "Ahora quiero hacer lo contrario: plantar uno. Pero las semillas de aquí nacen con los ojos abiertos y no se dejan enterrar; se asustan. Necesito una semilla dormida. Dicen que en el Círculo de Abedules, en el anillo de hadas, las bellotas bostezan. ¿Me traerías una?",
+			"opciones": [
+				{"texto": "Te traeré una bellota.", "ir": "fin", "efecto": "mision:hacha_lenador=0;mision:hacha_lenador=1"},
+				{"texto": "Ahora no puedo.", "ir": "fin"}
+			]
+		},
+		"esperando": {
+			"texto": "¿La tienes? ¿La bellota que bosteza? Las del Círculo de Abedules, al este de aquí, donde los troncos hacen corro. Cógela sin hacer ruido, que si se despierta, se le abren los ojos y ya no se deja plantar.",
+			"opciones": [
+				{"texto": "Voy a buscarla.", "ir": "fin"}
+			]
+		},
+		"plantar": {
+			"texto": "¡Una bellota dormida! Mírala, bosteza. Ven, ven. (Cava un hoyo con las manos, la mete dentro, la tapa con cuidado y clava el hacha a su lado, como un tutor. Luego le canta algo con la mandíbula: clac, clac, clac-clac.) Ya está. Ahora a esperar.",
+			"opciones": [
+				{"texto": "¿Cuándo crecerá?", "ir": "crecera", "efecto": "quitar:bellota_dormida:1;mision:hacha_lenador=2"}
+			]
+		},
+		"crecera": {
+			"texto": "Cuando se despierte. ¿Cuándo se despiertan las bellotas? No lo sé. Por la mañana, supongo. Aquí no hay mañanas, pero yo soy paciente; tengo todo el tiempo del mundo y ningún músculo que se canse. Toma: esto lo encontré dentro del primer árbol que talé, hace siglos. Está caliente. Esta semilla no sé qué espera. Tú a lo mejor sí.",
+			"opciones": [
+				{"texto": "Gracias, Leñador.", "ir": "fin", "efecto": "mision:hacha_lenador=hecha"}
+			]
+		},
+		"despues": {
+			"texto": "(El Leñador está sentado junto al hacha clavada, mirando un trocito de tierra donde todavía no ha salido nada.) Nada, todavía. Pero esta noche me ha parecido oírla roncar. Eso es buena señal. Las cosas que roncan siempre acaban despertándose.",
+			"opciones": [
+				{"texto": "¿Qué te contaban los árboles?", "ir": "arboles"},
+				{"texto": "Adiós, Leñador.", "ir": "fin"}
+			]
+		},
+		"arboles": {
+			"texto": "Cosas. Si te quedas quieto, hablan. Que en el Árbol que Llora Polillas hay algo que no se debe despertar. Que el Arroyo de Tinta escribe palabras en la orilla y las borra antes de que las leas. Y que una vez, hace mucho, pasó por aquí un niño muy azul, muy grande, que no paraba de contar los árboles. Contó todos. A mí también.",
+			"opciones": [
+				{"texto": "Adiós, Leñador.", "ir": "fin"}
+			]
+		}
+	}
+}

@@ -17,6 +17,7 @@ Documentos (la fuente de verdad):
 - **`docs/ESTRELLA_POLAR.md`: las 2 referencias FAVORITAS del usuario (luna de purpurina y camino de tormenta). Mandan sobre todo lo demás en lo visual.**
 - `docs/CIELO.md`: especificación OBLIGATORIA del cielo. El primero era un fallo: plano y apagado comparado con las referencias.
 - `docs/referencias/`: fotogramas de los vídeos de referencia del usuario. **Compara cada captura con ellos.**
+- `docs/MUSICA.md`: la música sintetizada NO le convence. Lo único salvable es el tema principal hacia el 2:18 (coro, caja de música, misterio en dórico). Sigue el plan de ese documento.
 - `docs/ARQUITECTURA_UNREAL.md`: cómo se traduce cada sistema del GDD a clases y plugins de Unreal (síguelo).
 - `docs/GUION.md` y `data/*.json`: historia, diálogos, misiones, lore, objetos, recetas y bestiario.
 - `Unreal/LEEME.md`: primer arranque del proyecto Unreal (compilar, importar assets y montar el terreno).
@@ -33,7 +34,8 @@ Documentos (la fuente de verdad):
 
 ## Motor
 - **El usuario quiere Unreal Engine 5.9.** Unreal solo puede correr en SU PC (tiene GPU), no en un contenedor de la nube.
-- **Estado:** pendiente de que el usuario confirme las especificaciones de su PC (mínimo RTX 2070 / RX 6700, 32 GB de RAM, 250 GB de SSD) y lo instale todo (UE 5.9, Visual Studio 2022 con "Desarrollo de juegos con C++", Git + Git LFS y la app de escritorio de Claude).
+- **PC del usuario (confirmado):** RTX 5080, Ryzen 7 9800X3D, 32 GB DDR5-6000 CL30. Es potente: Lumen, Nanite, sombras virtuales y vegetación densa sin miedo; objetivo de 1440p/4K a 60 fps o más en Épico.
+- **Ya ha instalado:** UE 5.9, Visual Studio 2022, Git + Git LFS y la app de escritorio de Claude.
 - **Si eres una sesión LOCAL en el PC del usuario,** tu trabajo es montar el proyecto Unreal siguiendo el "Plan Unreal" de abajo.
 - **Prototipo Godot 4.7:** existe en `src/`, `scenes/` y `project.godot`. Es la alternativa si Unreal no fuera viable. No lo borres sin preguntar.
 

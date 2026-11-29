@@ -1,0 +1,105 @@
+{
+	"npc": "muneca_remedios",
+	"nombre": "La Muñeca Remedios",
+	"voz": "bruja",
+	"entradas": [
+		{"condicion": "flag:te_remedios", "ir": "despues"},
+		{"condicion": "personaje:gnomo", "ir": "inicio_gnomo"},
+		{"condicion": "personaje:caballero", "ir": "inicio_caballero"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "¡Una visita! ¡Una visita de verdad! Pasa, pasa, límpiate los pies. No, así no: con más cariño. Soy Remedios y esta es mi casa. ¿Verdad que es bonita? Tiene cuatro plantas y en todas hay sitio. En todas.",
+			"opciones": [
+				{"texto": "Es muy bonita.", "ir": "bonita"},
+				{"texto": "Busco la pierna del Capitán Hojalata.", "ir": "pierna", "condicion": "mision:pierna_hojalata>=1"}
+			]
+		},
+		"inicio_gnomo": {
+			"texto": "¡Ay, qué muñequito más rico! ¿Eres de porcelana? Déjame ver… no, eres de gnomo. Qué pena. Qué bien. Pasa, pasa, siéntate en esa sillita, que es justo de tu tamaño. Siempre ha sido justo de tu tamaño. Qué casualidad.",
+			"opciones": [
+				{"texto": "Prefiero quedarme de pie.", "ir": "bonita"},
+				{"texto": "Busco la pierna del Capitán Hojalata.", "ir": "pierna", "condicion": "mision:pierna_hojalata>=1"}
+			]
+		},
+		"inicio_caballero": {
+			"texto": "¡Huy, qué visita tan grande! No vas a caber por la puerta. No importa: te quito el yelmo y pasas por partes. … Es broma. Era broma. Agáchate mucho, que el techo es bajito. Soy Remedios. ¿Te gusta mi casa?",
+			"opciones": [
+				{"texto": "Es muy bonita.", "ir": "bonita"},
+				{"texto": "Busco la pierna del Capitán Hojalata.", "ir": "pierna", "condicion": "mision:pierna_hojalata>=1"}
+			]
+		},
+		"bonita": {
+			"texto": "¿Verdad? Todo lo que hay aquí me lo han regalado los que vinieron a tomar el té. Bueno, regalado. Me lo dejaron. Se lo dejaron todo. Mira esa vitrina: un sargento de plomo, un sombrero de cuervo, la peluca de una marioneta… ¿Te apetece un té?",
+			"opciones": [
+				{"texto": "Una taza, gracias.", "ir": "te"},
+				{"texto": "No, gracias.", "ir": "no_te"}
+			]
+		},
+		"no_te": {
+			"texto": "Oh. (Remedios deja de sonreír un segundo. Luego vuelve a sonreír, exactamente igual que antes.) No pasa nada. Otro día. Siempre hay otro día en esta casa. Siempre.",
+			"opciones": [
+				{"texto": "Bueno, una taza.", "ir": "te"},
+				{"texto": "Me tengo que ir.", "ir": "fin"}
+			]
+		},
+		"pierna": {
+			"texto": "¿Una pierna? ¿De hojalata, con una bota negra pintada y una llavecita en el tobillo? Ay, sí. Está en la cuarta planta, en la vitrina. La dejó un señor que vino a tomar el té. Te la doy encantada… si te tomas un té conmigo. Uno. Solo uno.",
+			"opciones": [
+				{"texto": "Una taza, entonces.", "ir": "te"}
+			]
+		},
+		"te": {
+			"texto": "(Remedios sirve té en una tacita de porcelana con flores azules. Está caliente. Sabe a té de verdad, y también a domingo por la tarde.) ¿Está rico? ¿Verdad que sí? Toma otra tacita. Insisto.",
+			"opciones": [
+				{"texto": "Solo una, gracias. Era el trato.", "ir": "una", "efecto": "flag:te_remedios"},
+				{"texto": "Bueno, otra tacita.", "ir": "dos"}
+			]
+		},
+		"dos": {
+			"texto": "(Remedios aplaude. Sirve la segunda taza. Al beberla se te duermen los pies. Te miras los zapatos: tienen un brillo raro, como de porcelana.) ¡Qué bien! ¡Te quedas! Ahora te pongo en la vitrina del tercer piso, que tiene vistas al…",
+			"opciones": [
+				{"texto": "¡No! Me tengo que ir.", "ir": "broma"}
+			]
+		},
+		"broma": {
+			"texto": "(Los pies vuelven a ser tus pies. Remedios se ríe con una risa de campanita.) ¡Es broma! Qué cara has puesto. Era broma. Casi. Anda, toma lo que venías a buscar y vete, que me voy a encariñar.",
+			"opciones": [
+				{"texto": "Gracias por el té.", "ir": "regalo", "efecto": "flag:te_remedios"}
+			]
+		},
+		"una": {
+			"texto": "Ay, qué educación. Una, y ni una más. Así se hace. Así no se queda nadie. (Suspira, muy contenta y un poco triste.) Venías por algo, ¿verdad? Todos vienen por algo.",
+			"opciones": [
+				{"texto": "Por la pierna del Capitán.", "ir": "regalo", "condicion": "mision:pierna_hojalata>=1;!item:pierna_hojalata;!mision:pierna_hojalata=hecha"},
+				{"texto": "Solo por el té.", "ir": "solo_te"}
+			]
+		},
+		"regalo": {
+			"texto": "Toma, toma, la pierna. Dile al Capitán que la he cuidado mucho y que le he limpiado la bota cada noche. Y que venga él a por la próxima. Que nunca viene. Nadie viene dos veces.",
+			"opciones": [
+				{"texto": "Se lo diré.", "ir": "fin", "condicion": "mision:pierna_hojalata>=1;!item:pierna_hojalata;!mision:pierna_hojalata=hecha", "efecto": "dar:pierna_hojalata:1;mision:pierna_hojalata=2"},
+				{"texto": "Adiós, Remedios.", "ir": "fin"}
+			]
+		},
+		"solo_te": {
+			"texto": "¿Solo por el té? Ay. Nadie había venido nunca solo por el té. (Remedios se queda muy quieta, con la tetera en el aire.) Vuelve cuando quieras. Te prometo servirte solo una.",
+			"opciones": [
+				{"texto": "Adiós, Remedios.", "ir": "fin"}
+			]
+		},
+		"despues": {
+			"texto": "¡Has vuelto! Nadie vuelve. ¿Un té? Solo uno, ya lo sé, ya lo sé. Mira qué bien he puesto la casa. He movido la vitrina del sargento hacia la ventana, para que vea pasar el tren.",
+			"opciones": [
+				{"texto": "¿Quién vivía aquí antes?", "ir": "antes"},
+				{"texto": "Adiós, Remedios.", "ir": "fin"}
+			]
+		},
+		"antes": {
+			"texto": "Una niña. Jugaba conmigo cada tarde: me daba té de mentira, me peinaba, me contaba cosas al oído. Un día creció y dejó de venir. No pasa nada. Es lo que hacen las niñas. Desde entonces le pongo el té a quien viene. Para practicar, por si vuelve. No vuelve.",
+			"opciones": [
+				{"texto": "Adiós, Remedios.", "ir": "fin"}
+			]
+		}
+	}
+}

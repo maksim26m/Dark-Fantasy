@@ -1,0 +1,79 @@
+{
+	"npc": "driade_tuerta",
+	"nombre": "La Dríade Tuerta",
+	"voz": "bruja",
+	"entradas": [
+		{"condicion": "mision:ojo_de_pelusa>=1;!item:ojo_boton;!mision:ojo_de_pelusa=hecha;!flag:ojo_cambiado", "ir": "pelusa"},
+		{"condicion": "flag:driade_conocida", "ir": "menu"},
+		{"condicion": "personaje:bruja", "ir": "inicio_bruja"},
+		{"condicion": "personaje:peregrino", "ir": "inicio_peregrino"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "Quieto. Así. No te muevas, que te estoy mirando con el ojo bueno. (La Dríade sale de un tronco blanco. Tiene la piel de corteza pálida y un solo ojo, verde, en mitad de la frente. El otro sitio está vacío, como una ventana sin cristal.) Tienes ojos de fuera. Se nota. Miran como si todo fuera a desaparecer.",
+			"opciones": [
+				{"texto": "¿Quién eres?", "ir": "quien", "efecto": "flag:driade_conocida"}
+			]
+		},
+		"inicio_bruja": {
+			"texto": "Una bruja. Las brujas siempre me miran el ojo vacío, como si fuera un caldero que se puede llenar. (La Dríade sale de un tronco blanco. Tiene un solo ojo, verde.) No se llena, niña. Se cambia.",
+			"opciones": [
+				{"texto": "¿Quién eres?", "ir": "quien", "efecto": "flag:driade_conocida"}
+			]
+		},
+		"inicio_peregrino": {
+			"texto": "Un lector de runas. Lo veo en cómo miras los troncos: buscas letras en la corteza. Las hay. Pero estas no se leen: se escuchan. (La Dríade sale de un tronco blanco, con un solo ojo verde en la frente.) Quédate quieto y te dirán dónde están las cosas.",
+			"opciones": [
+				{"texto": "¿Quién eres?", "ir": "quien", "efecto": "flag:driade_conocida"}
+			]
+		},
+		"quien": {
+			"texto": "La Dríade Tuerta. Guardo la Arboleda. Los árboles de aquí tienen ojos, y yo tengo los ojos de los árboles. Bueno, tengo uno. El otro lo cambio. Siempre hay alguien que trae un ojo que ha visto algo que yo no he visto, y yo le doy otro a cambio. Así veo un poco de todo.",
+			"opciones": [
+				{"texto": "¿Qué dicen los árboles?", "ir": "susurros"},
+				{"texto": "Adiós.", "ir": "fin"}
+			]
+		},
+		"menu": {
+			"texto": "Otra vez tú. Quédate quieto, que te miro. … Ya. ¿Qué quieres?",
+			"opciones": [
+				{"texto": "¿Qué dicen los árboles?", "ir": "susurros"},
+				{"texto": "¿Qué pasa si corro aquí?", "ir": "correr"},
+				{"texto": "Adiós.", "ir": "fin"}
+			]
+		},
+		"susurros": {
+			"texto": "Si te quedas quieto, te cuentan dónde están las cosas: un cofre bajo una raíz, una vela escondida, un camino que solo existe con niebla. Si corres, cierran los ojos y los caminos se cambian de sitio. Ahora mismo dicen que en el Círculo de Abedules las bellotas bostezan, y que el arroyo negro baja hacia la ciénaga, al oeste.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"correr": {
+			"texto": "Que te pierdes. No mucho: los árboles no son malos, solo son tímidos. Si te pierdes, quédate quieto y cuenta hasta veinte. Te volverán a mirar y el camino volverá a su sitio. Siempre vuelve. Casi siempre.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"pelusa": {
+			"texto": "Vienes por el botón. El ojo del osito. Lo tengo, sí: un botón negro de cuatro agujeros que ha visto una ventana con luz amarilla durante muchos años. Es muy bonito. ¿Qué me das a cambio? Algo que haya mirado mucho. Mucho.",
+			"opciones": [
+				{"texto": "Unas gafas de un Caído.", "ir": "cambio", "condicion": "item:gafas_caido", "efecto": "quitar:gafas_caido:1"},
+				{"texto": "La pluma del Vigía.", "ir": "cambio", "condicion": "item:pluma_vigia", "efecto": "quitar:pluma_vigia:1"},
+				{"texto": "Un espejito de bolsillo.", "ir": "cambio", "condicion": "item:espejito_bolsillo", "efecto": "quitar:espejito_bolsillo:1"},
+				{"texto": "No tengo nada que haya mirado tanto.", "ir": "pista"}
+			]
+		},
+		"pista": {
+			"texto": "Busca. Las gafas miran más que nadie; a veces los de fuera las pierden al caer, en mitad del camino del Claro. Los búhos miran sin descanso, y hay uno en el monte que lleva trescientos años sin pestañear. Y los espejos lo miran todo dos veces. Vuelve cuando tengas algo así.",
+			"opciones": [
+				{"texto": "Volveré.", "ir": "fin"}
+			]
+		},
+		"cambio": {
+			"texto": "(La Dríade se lo acerca al ojo vacío. Se lo prueba. Parpadea.) Ah. Sí. Esto ha mirado mucho. Toma el botón del osito. Y toma esto también, de propina: es un ojo de vidrio. Los ojos solos se aburren. Ese, al menos, te hará compañía y verá lo que tú no ves.",
+			"opciones": [
+				{"texto": "Gracias, Dríade.", "ir": "fin", "efecto": "dar:ojo_boton:1;dar:ojo_de_vidrio:1;flag:ojo_cambiado;mision:ojo_de_pelusa=2"}
+			]
+		}
+	}
+}

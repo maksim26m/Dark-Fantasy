@@ -1,0 +1,70 @@
+{
+	"npc": "mama_oruga",
+	"nombre": "Mamá Oruga",
+	"voz": "madre_cienaga",
+	"entradas": [
+		{"condicion": "mision:orugas_mama=hecha", "ir": "despues"},
+		{"condicion": "mision:orugas_mama>=2;flag:orugas_3", "ir": "vuelven"},
+		{"condicion": "mision:orugas_mama>=0", "ir": "esperando"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "Shhh. Habla bajito, cariño, que los gigantes tienen el sueño ligero y mis niñas también. Soy Mamá Oruga. Pastoreo orugas entre las barrigas. Comen hierba de gigante, que es la más tierna, porque sube y baja con la respiración.",
+			"opciones": [
+				{"texto": "¿Cuántas orugas tienes?", "ir": "cuantas"},
+				{"texto": "¿Qué son estas colinas?", "ir": "colinas"}
+			]
+		},
+		"colinas": {
+			"texto": "Gigantes, cariño. Gigantes dormidos, con musgo por manta. Esa piedra es una nariz. Esa ladera, un párpado. Esos menhires, dedos. Duermen desde siempre. Si haces mucho ruido, se dan la vuelta, y entonces mis niñas ruedan colina abajo. No les hace daño, pero se marean.",
+			"opciones": [
+				{"texto": "¿Cuántas orugas tienes?", "ir": "cuantas"}
+			]
+		},
+		"cuantas": {
+			"texto": "Treinta y una. Bueno, esta noche veintiocho. Siempre se pierden las mismas: Lunes, Miércoles y la Pequeña. ¿Me ayudas a buscarlas? Te cantaré algo bonito cuando vuelvan.",
+			"opciones": [
+				{"texto": "Te ayudo.", "ir": "pistas", "efecto": "mision:orugas_mama=0"},
+				{"texto": "Ahora no puedo.", "ir": "fin"}
+			]
+		},
+		"pistas": {
+			"texto": "Lunes busca siempre el calor: estará en el Ombligo, enroscada. Miércoles es curiosa y le gustan las vistas: mira en lo alto de la Nariz del Norte. Y la Pequeña, que es la más grande, se va donde hay aire que sube. Le encanta flotar.",
+			"opciones": [
+				{"texto": "Voy a buscarlas.", "ir": "fin"}
+			]
+		},
+		"esperando": {
+			"texto": "¿Las has visto? Lunes, en el Ombligo, donde hace calor. Miércoles, en la Nariz del Norte, mirando el paisaje. Y la Pequeña donde el aire sube, en el Pozo de Ronquido. Para bajarla, espera a que el gigante coja aire. O sóplala un poquito.",
+			"opciones": [
+				{"texto": "Sigo buscando.", "ir": "fin"}
+			]
+		},
+		"vuelven": {
+			"texto": "¡Mis niñas! ¡Las tres! Lunes, qué calentita. Miércoles, qué despeinada. Pequeña, ¡qué grande estás! Gracias, cariño. Ven, siéntate, que te canto la nana que les canto a ellas. Cierra los ojos. No del todo.",
+			"opciones": [
+				{"texto": "Escuchar la nana.", "ir": "nana"}
+			]
+		},
+		"nana": {
+			"texto": "«Arrorró, la oruga, arrorró, la hoja, / quien se duerme en la rama ya no se moja. / Arrorró, la seda, arrorró, el capullo, / lo que sueñas de noche mañana es tuyo.» (Te hace cosquillas por dentro. Muchas. Es imposible escucharla sin reírse un poco.) ¿Ves? Así se duermen. Riéndose.",
+			"opciones": [
+				{"texto": "Gracias, Mamá Oruga.", "ir": "fin", "efecto": "flag:nana_orugas;mision:orugas_mama=hecha"}
+			]
+		},
+		"despues": {
+			"texto": "Treinta y una, todas en su sitio. Gracias a ti. Si quieres, te vuelvo a cantar la nana. Aunque te advierto que al gigante que ronca no le gusta: le hace cosquillas en la nariz. A él le cantaba otra su madre, una que sonaba a agua.",
+			"opciones": [
+				{"texto": "Cántamela otra vez.", "ir": "nana"},
+				{"texto": "¿Una nana que sonaba a agua?", "ir": "agua"},
+				{"texto": "Adiós.", "ir": "fin"}
+			]
+		},
+		"agua": {
+			"texto": "Eso dicen las orugas viejas. Que su madre lloraba al cantarla, y que de esas lágrimas salió el lago que hay junto a su oreja, el Lago de la Lágrima. Si te quedas quieto en la orilla el tiempo suficiente, el agua te la canta. Pero hay que estar muy, muy quieto.",
+			"opciones": [
+				{"texto": "Adiós, Mamá Oruga.", "ir": "fin"}
+			]
+		}
+	}
+}
