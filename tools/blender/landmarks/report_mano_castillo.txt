@@ -1,0 +1,10 @@
+=== mano_castillo.glb ===
+  castillo                     tris= 10023  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(36.49 x 36.99 x 78.80)
+  castillo-colonly             tris=   256  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(30.50 x 30.50 x 44.20)
+  mano                         tris= 21672  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(80.72 x 104.87 x 127.98)
+  mano_brazo-colonly           tris=   140  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(38.64 x 38.80 x 79.50)
+  mano_dedos-colonly           tris=   168  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(71.57 x 78.87 x 45.32)
+  mano_palma-colonly           tris=    60  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(38.48 x 51.32 x 20.50)
+  TOTAL visibles: 31695 tris (presupuesto 40000)  bbox min=(-34.3, -30.2, -15.1) max=(46.4, 74.6, 151.4)
+  Base del castillo (suelo del patio) a z=76.8 m (Blender) = y 76.8 en Godot.
+  Colision: mano_brazo, mano_palma (plataforma plana a la cota del castillo), mano_dedos, castillo.

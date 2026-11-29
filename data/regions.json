@@ -1,0 +1,468 @@
+{
+ "musgovilla": {
+  "id": 1,
+  "nombre": "Musgovilla",
+  "sub": "aldea de los gnomos",
+  "centro": [
+   0,
+   0
+  ],
+  "radio": 380,
+  "estilo": "aldea",
+  "musica": "musgovilla",
+  "ambiente": "amb_aldea",
+  "niebla": "#7a6bc4",
+  "encuentros": [],
+  "prob_encuentro": 0.0
+ },
+ "claro": {
+  "id": 2,
+  "nombre": "El Claro del Despertar",
+  "sub": "donde caen los Caídos",
+  "centro": [
+   350,
+   800
+  ],
+  "radio": 170,
+  "estilo": "claro",
+  "musica": "bosque_anil",
+  "ambiente": "amb_bosque",
+  "niebla": "#6E5BB5",
+  "encuentros": [],
+  "prob_encuentro": 0.0
+ },
+ "bosque": {
+  "id": 3,
+  "nombre": "Bosque Añil",
+  "sub": "las setas recuerdan",
+  "centro": [
+   -200,
+   1700
+  ],
+  "radio": 900,
+  "estilo": "colinas",
+  "musica": "bosque_anil",
+  "ambiente": "amb_bosque",
+  "niebla": "#5f58b8",
+  "encuentros": [
+   "hongos",
+   "fatuos",
+   "duendes",
+   "polilla"
+  ],
+  "prob_encuentro": 0.22
+ },
+ "cienaga": {
+  "id": 4,
+  "nombre": "La Ciénaga Esmeralda",
+  "sub": "donde el agua brilla y algo croa",
+  "centro": [
+   -2300,
+   100
+  ],
+  "radio": 900,
+  "estilo": "cienaga",
+  "musica": "cienaga",
+  "ambiente": "amb_cienaga",
+  "niebla": "#2f8f8a",
+  "encuentros": [
+   "duendes",
+   "duendes",
+   "fatuos",
+   "hongos"
+  ],
+  "prob_encuentro": 0.3
+ },
+ "marisma": {
+  "id": 5,
+  "nombre": "La Marisma de los Faroles",
+  "sub": "los faroles bajan solos",
+  "centro": [
+   -3000,
+   1300
+  ],
+  "radio": 700,
+  "estilo": "marisma",
+  "musica": "cienaga",
+  "ambiente": "amb_lago",
+  "niebla": "#8a7f9e",
+  "encuentros": [
+   "procesion_amiga",
+   "sombras"
+  ],
+  "prob_encuentro": 0.18
+ },
+ "juguetes": {
+  "id": 6,
+  "nombre": "El Bosque de los Juguetes Olvidados",
+  "sub": "aquí acaban los juguetes que nadie recuerda",
+  "centro": [
+   -1900,
+   2300
+  ],
+  "radio": 800,
+  "estilo": "colinas",
+  "musica": "jardines",
+  "ambiente": "amb_bosque",
+  "niebla": "#7a5a8a",
+  "encuentros": [
+   "soldaditos",
+   "duendes"
+  ],
+  "prob_encuentro": 0.25
+ },
+ "gigantes": {
+  "id": 7,
+  "nombre": "El Valle de los Gigantes Dormidos",
+  "sub": "no hagas ruido",
+  "centro": [
+   -1100,
+   800
+  ],
+  "radio": 650,
+  "estilo": "gigantes",
+  "musica": "monte_ojo",
+  "ambiente": "amb_monte",
+  "niebla": "#6f86a8",
+  "encuentros": [
+   "sombras"
+  ],
+  "prob_encuentro": 0.1
+ },
+ "arboleda": {
+  "id": 8,
+  "nombre": "La Arboleda de los Susurros",
+  "sub": "los árboles te miran",
+  "centro": [
+   -1500,
+   -1100
+  ],
+  "radio": 650,
+  "estilo": "colinas",
+  "musica": "bosque_anil",
+  "ambiente": "amb_bosque",
+  "niebla": "#9a8fc0",
+  "encuentros": [
+   "sombras",
+   "cuervos"
+  ],
+  "prob_encuentro": 0.25
+ },
+ "terrazas": {
+  "id": 9,
+  "nombre": "Las Terrazas de Té del Ermitaño",
+  "sub": "el vapor sube despacio",
+  "centro": [
+   -3000,
+   -1300
+  ],
+  "radio": 600,
+  "estilo": "terrazas",
+  "musica": "musgovilla",
+  "ambiente": "amb_lago",
+  "niebla": "#6f9f9a",
+  "encuentros": [
+   "monos",
+   "polilla"
+  ],
+  "prob_encuentro": 0.2
+ },
+ "castillo": {
+  "id": 10,
+  "nombre": "El Castillo de la Mano",
+  "sub": "el rey no duerme",
+  "centro": [
+   -2400,
+   -2700
+  ],
+  "radio": 900,
+  "estilo": "castillo",
+  "musica": "castillo_mano",
+  "ambiente": "amb_castillo",
+  "niebla": "#4a2f78",
+  "encuentros": [
+   "sombras",
+   "esqueletos"
+  ],
+  "prob_encuentro": 0.22
+ },
+ "monte": {
+  "id": 11,
+  "nombre": "El Monte del Ojo",
+  "sub": "no le sostengas la mirada",
+  "centro": [
+   0,
+   -2600
+  ],
+  "radio": 1200,
+  "estilo": "monte",
+  "musica": "monte_ojo",
+  "ambiente": "amb_monte",
+  "niebla": "#6f7fc9",
+  "encuentros": [
+   "cuervos",
+   "esqueletos",
+   "sombras"
+  ],
+  "prob_encuentro": 0.22
+ },
+ "riscos": {
+  "id": 12,
+  "nombre": "Los Riscos de los Nidos",
+  "sub": "allá arriba se roba con educación",
+  "centro": [
+   -500,
+   -1100
+  ],
+  "radio": 450,
+  "estilo": "riscos",
+  "musica": "monte_ojo",
+  "ambiente": "amb_monte",
+  "niebla": "#5a5f8a",
+  "encuentros": [
+   "cuervos",
+   "polilla"
+  ],
+  "prob_encuentro": 0.22
+ },
+ "praderas": {
+  "id": 13,
+  "nombre": "Las Praderas del Reloj Parado",
+  "sub": "son las tres y diecisiete, siempre",
+  "centro": [
+   1200,
+   -700
+  ],
+  "radio": 900,
+  "estilo": "praderas",
+  "musica": "mar_nubes",
+  "ambiente": "amb_monte",
+  "niebla": "#8f9fd8",
+  "encuentros": [
+   "soldaditos",
+   "polilla"
+  ],
+  "prob_encuentro": 0.18
+ },
+ "feria": {
+  "id": 14,
+  "nombre": "La Feria de Medianoche",
+  "sub": "la música suena sola",
+  "centro": [
+   700,
+   -1700
+  ],
+  "radio": 350,
+  "estilo": "llano",
+  "musica": "cementerio",
+  "ambiente": "amb_aldea",
+  "niebla": "#8a3f6a",
+  "encuentros": [
+   "duendes",
+   "duendes"
+  ],
+  "prob_encuentro": 0.3
+ },
+ "jardines": {
+  "id": 15,
+  "nombre": "Jardines del Caballero Dormido",
+  "sub": "las rosas también sueñan",
+  "centro": [
+   2200,
+   -2100
+  ],
+  "radio": 700,
+  "estilo": "mesa",
+  "musica": "jardines",
+  "ambiente": "amb_jardines",
+  "niebla": "#8a5fb0",
+  "encuentros": [
+   "sombras",
+   "cuervos",
+   "procesion"
+  ],
+  "prob_encuentro": 0.25
+ },
+ "observatorio": {
+  "id": 16,
+  "nombre": "El Observatorio del Astrólogo",
+  "sub": "las estrellas se mueven si no miras",
+  "centro": [
+   3100,
+   -3100
+  ],
+  "radio": 400,
+  "estilo": "cabo",
+  "musica": "mar_nubes",
+  "ambiente": "amb_nubes",
+  "niebla": "#3f4f9f",
+  "encuentros": [],
+  "prob_encuentro": 0.05
+ },
+ "dunas": {
+  "id": 17,
+  "nombre": "Las Dunas de Azúcar Lunar",
+  "sub": "el azúcar canta con el viento",
+  "centro": [
+   3000,
+   -700
+  ],
+  "radio": 800,
+  "estilo": "dunas",
+  "musica": "mar_nubes",
+  "ambiente": "amb_nubes",
+  "niebla": "#b8a8d8",
+  "encuentros": [
+   "gusanos",
+   "esqueletos"
+  ],
+  "prob_encuentro": 0.2
+ },
+ "espantapajaros": {
+  "id": 18,
+  "nombre": "El Pueblo de los Espantapájaros",
+  "sub": "siempre es fiesta de la cosecha",
+  "centro": [
+   1200,
+   800
+  ],
+  "radio": 550,
+  "estilo": "campos",
+  "musica": "musgovilla",
+  "ambiente": "amb_aldea",
+  "niebla": "#9a6f5a",
+  "encuentros": [
+   "cuervos"
+  ],
+  "prob_encuentro": 0.15
+ },
+ "cementerio": {
+  "id": 19,
+  "nombre": "El Cementerio Risueño",
+  "sub": "aquí nadie descansa del todo",
+  "centro": [
+   2300,
+   700
+  ],
+  "radio": 600,
+  "estilo": "colinas",
+  "musica": "cementerio",
+  "ambiente": "amb_cementerio",
+  "niebla": "#5a6aa8",
+  "encuentros": [
+   "esqueletos",
+   "esqueletos",
+   "procesion",
+   "cuervos"
+  ],
+  "prob_encuentro": 0.35
+ },
+ "arrecife": {
+  "id": 20,
+  "nombre": "El Arrecife Seco",
+  "sub": "los peces nadan en el aire",
+  "centro": [
+   2900,
+   1500
+  ],
+  "radio": 500,
+  "estilo": "arrecife",
+  "musica": "mar_nubes",
+  "ambiente": "amb_lago",
+  "niebla": "#d88fb8",
+  "encuentros": [
+   "medusas"
+  ],
+  "prob_encuentro": 0.2
+ },
+ "lago": {
+  "id": 21,
+  "nombre": "El Lago de las Estrellas",
+  "sub": "el cielo se mira en él",
+  "centro": [
+   1700,
+   2100
+  ],
+  "radio": 650,
+  "estilo": "lago",
+  "musica": "mar_nubes",
+  "ambiente": "amb_lago",
+  "niebla": "#4f6fd0",
+  "encuentros": [
+   "fatuos",
+   "polilla",
+   "buhonero"
+  ],
+  "prob_encuentro": 0.18
+ },
+ "biblioteca": {
+  "id": 22,
+  "nombre": "La Biblioteca Ahogada",
+  "sub": "silencio, los libros nadan",
+  "centro": [
+   1000,
+   2900
+  ],
+  "radio": 420,
+  "estilo": "canon",
+  "musica": "castillo_mano",
+  "ambiente": "amb_cueva",
+  "niebla": "#3f5f9f",
+  "encuentros": [
+   "sombras"
+  ],
+  "prob_encuentro": 0.15
+ },
+ "muelle": {
+  "id": 23,
+  "nombre": "El Muelle de Nubes",
+  "sub": "la barca espera",
+  "centro": [
+   3200,
+   2700
+  ],
+  "radio": 320,
+  "estilo": "costa",
+  "musica": "mar_nubes",
+  "ambiente": "amb_nubes",
+  "niebla": "#9b8fe0",
+  "encuentros": [],
+  "prob_encuentro": 0.0
+ },
+ "orilla": {
+  "id": 24,
+  "nombre": "La Orilla del Fin",
+  "sub": "el mundo acaba aquí, y sigue",
+  "centro": [
+   200,
+   3300
+  ],
+  "radio": 600,
+  "estilo": "costa",
+  "musica": "mar_nubes",
+  "ambiente": "amb_nubes",
+  "niebla": "#a8a8e0",
+  "encuentros": [
+   "cuervos"
+  ],
+  "prob_encuentro": 0.1
+ },
+ "grutas": {
+  "id": 25,
+  "nombre": "Las Grutas de Cristal",
+  "sub": "un mundo bajo el mundo",
+  "centro": [
+   -300,
+   -1700
+  ],
+  "radio": 380,
+  "estilo": "colinas",
+  "musica": "castillo_mano",
+  "ambiente": "amb_cueva",
+  "niebla": "#6a3fa8",
+  "encuentros": [
+   "sombras"
+  ],
+  "prob_encuentro": 0.2
+ }
+}

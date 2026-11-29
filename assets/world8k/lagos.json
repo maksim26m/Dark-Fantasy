@@ -1,0 +1,25 @@
+{
+ "lago_estrellas": {
+  "centro": [
+   1700,
+   2100
+  ],
+  "nivel": 38.0
+ },
+ "cienaga": {
+  "centro": [
+   -2300,
+   100
+  ],
+  "nivel": 9.2,
+  "radio": 950
+ },
+ "marisma": {
+  "centro": [
+   -3000,
+   1300
+  ],
+  "nivel": 5.4,
+  "radio": 760
+ }
+}

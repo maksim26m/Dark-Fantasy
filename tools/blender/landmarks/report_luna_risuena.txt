@@ -1,0 +1,11 @@
+=== luna_risuena.glb ===
+  eye_L                        tris=   720  pivote(blender)=(1.72, -0.88, 3.05) godot=(1.72, 3.05, 0.884)  dims=(1.48 x 1.48 x 1.48)  parent=luna
+  eye_R                        tris=   720  pivote(blender)=(-1.72, -0.87, 3.05) godot=(-1.72, 3.05, 0.871)  dims=(1.48 x 1.48 x 1.48)  parent=luna
+  lid_L                        tris=   744  pivote(blender)=(1.72, -0.88, 3.05) godot=(1.72, 3.05, 0.884)  dims=(1.63 x 1.55 x 0.94)  parent=luna
+  lid_R                        tris=   744  pivote(blender)=(-1.72, -0.87, 3.05) godot=(-1.72, 3.05, 0.871)  dims=(1.63 x 1.55 x 0.94)  parent=luna
+  luna                         tris= 18152  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(10.08 x 3.88 x 8.10)
+  teeth                        tris=  1560  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(5.53 x 0.56 x 1.41)  parent=luna
+  TOTAL visibles: 22640 tris (presupuesto 40000)  bbox min=(-5.1, -1.9, -0.0) max=(5.0, 1.9, 8.1)
+  Origen en la base (punto mas bajo). Centro del disco ~ (0, 0, 5) en Blender.
+  eye_L/eye_R: pivote en el centro del ojo; girar para mirar (frente -Y Blender = +Z Godot).
+  lid_L/lid_R: pivote en el centro del ojo; ABIERTO en reposo. Cerrar = rotar +70 grados en X.

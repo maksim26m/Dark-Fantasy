@@ -1,0 +1,26 @@
+{
+	"claro_despertar": {"nombre": "El Claro del Despertar", "tipo": "inicio", "region": "claro", "x": 86, "z": 392, "aplanar": 14},
+	"vela_claro": {"nombre": "Vela del Claro", "tipo": "vela", "region": "claro", "x": 70, "z": 352, "aplanar": 6},
+	"vela_musgovilla": {"nombre": "Vela de la Plaza", "tipo": "vela", "region": "musgovilla", "x": 24, "z": 22, "aplanar": 6},
+	"vela_bosque": {"nombre": "Vela del Bosque Hondo", "tipo": "vela", "region": "bosque", "x": -140, "z": 700, "aplanar": 6},
+	"vela_cienaga_borde": {"nombre": "Vela de la Pasarela", "tipo": "vela", "region": "cienaga", "x": -400, "z": 70, "aplanar": 6},
+	"vela_cienaga_hondo": {"nombre": "Vela del Sapo Viejo", "tipo": "vela", "region": "cienaga", "x": -690, "z": 230, "aplanar": 7, "altura_min": 8.0},
+	"vela_monte_pie": {"nombre": "Vela del Pie del Monte", "tipo": "vela", "region": "monte", "x": 10, "z": -360, "aplanar": 6},
+	"vela_monte_mirada": {"nombre": "Vela de la Mirada", "tipo": "vela", "region": "monte", "x": -90, "z": -470, "aplanar": 7},
+	"vela_jardines": {"nombre": "Vela de las Rosas", "tipo": "vela", "region": "jardines", "x": 470, "z": -410, "aplanar": 6},
+	"vela_cementerio": {"nombre": "Vela del Sepulturero", "tipo": "vela", "region": "cementerio", "x": 620, "z": 150, "aplanar": 6},
+	"vela_lago": {"nombre": "Vela de la Orilla", "tipo": "vela", "region": "lago", "x": 360, "z": 430, "aplanar": 6},
+	"vela_muelle": {"nombre": "Vela del Muelle", "tipo": "vela", "region": "muelle", "x": 690, "z": 680, "aplanar": 6},
+	"vela_castillo": {"nombre": "Vela del Umbral", "tipo": "vela", "region": "castillo", "x": -420, "z": -430, "aplanar": 8},
+
+	"torre_ormund": {"nombre": "La Torre-Seta de Ormund", "tipo": "hito", "region": "musgovilla", "x": -46, "z": -52, "aplanar": 32},
+	"taberna_sapo": {"nombre": "Taberna El Sapo Dormido", "tipo": "hito", "region": "musgovilla", "x": 62, "z": 48, "aplanar": 16},
+	"ojo_monte": {"nombre": "El Ojo del Monte", "tipo": "hito", "region": "monte", "x": 0, "z": -560},
+	"mano_castillo": {"nombre": "La Mano", "tipo": "hito", "region": "castillo", "x": -640, "z": -600},
+	"puente_alba": {"nombre": "Puente de Alba", "tipo": "hito", "region": "castillo", "x": -470, "z": -462, "aplanar": 14},
+	"palacio_jardin": {"nombre": "El Palacio Dormido", "tipo": "hito", "region": "jardines", "x": 600, "z": -540, "aplanar": 46},
+	"campanario": {"nombre": "El Campanario Torcido", "tipo": "hito", "region": "cementerio", "x": 770, "z": 140, "aplanar": 14},
+	"cabana_cienaga": {"nombre": "La Cabaña de la Madre Ciénaga", "tipo": "hito", "region": "cienaga", "x": -770, "z": 60, "aplanar": 20, "altura_min": 9.0},
+	"muelle_nubes": {"nombre": "El Muelle de Nubes", "tipo": "hito", "region": "muelle", "x": 742, "z": 726, "aplanar": 18},
+	"isla_piramide": {"nombre": "La Isla de la Pirámide", "tipo": "hito", "region": "lago", "x": 500, "z": 545, "aplanar": 18}
+}

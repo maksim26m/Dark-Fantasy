@@ -1,0 +1,56 @@
+; Duermevela - configuracion del proyecto Godot
+config_version=5
+
+[application]
+config/name="Duermevela"
+config/description="Un cuento de fantasía oscura onírica."
+config/version="0.1.0"
+run/main_scene="res://scenes/boot.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.039, 0.031, 0.149, 1)
+boot_splash/show_image=false
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Duermevela"
+
+[autoload]
+Events="*res://src/autoload/events.gd"
+Settings="*res://src/autoload/settings.gd"
+Controls="*res://src/autoload/controls.gd"
+DB="*res://src/autoload/db.gd"
+Game="*res://src/autoload/game.gd"
+Audio="*res://src/autoload/audio.gd"
+Loader="*res://src/autoload/loader.gd"
+
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=3
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+mouse_cursor/custom_image=""
+
+[gui]
+theme/custom_font="res://assets/fonts/Alegreya_wght.ttf"
+theme/default_font_antialiasing=1
+
+[input_devices]
+pointing/emulate_touch_from_mouse=false
+
+[physics]
+3d/physics_engine="Jolt Physics"
+common/physics_ticks_per_second=60
+common/physics_interpolation=true
+
+[rendering]
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=1
+textures/default_filters/anisotropic_filtering_level=3
+environment/volumetric_fog/volume_size=96
+environment/volumetric_fog/volume_depth=96
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=2
+global_illumination/sdfgi/probe_ray_count=1
+textures/canvas_textures/default_texture_filter=1
