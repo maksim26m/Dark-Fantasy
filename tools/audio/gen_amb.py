@@ -77,7 +77,7 @@ def zlib_seed(s):
 def amb_bosque():
     a = Amb("amb_bosque", 80.0)
     r = a.rng
-    a.bed2(lambda g: lp(wind(a.n, g, base=600, spread=0.8, gust_rate=0.06, whistle=0.02), 3000), 0.22, 0.2)
+    a.bed2(lambda g: lp(wind(a.n, g, base=600, spread=0.8, gust_rate=0.06, whistle=0.02), 2500), 0.11, 0.2)
     # coro de grillos: cada grillo con su tono, ritmo y lugar
     for c in range(7):
         f = r.uniform(4200, 5200)
@@ -85,7 +85,7 @@ def amb_bosque():
         far = r.uniform(0, 1)
         gap = r.uniform(0.35, 0.8)
         pulses = int(r.integers(2, 5))
-        g = (0.10 if far < 0.5 else 0.05)
+        g = (0.16 if far < 0.5 else 0.08)
         t = r.uniform(0, 1)
         while t < a.L:
             if r.uniform() < 0.85:  # a veces callan un momento
@@ -101,7 +101,7 @@ def amb_bosque():
         a.ev(lp(owl_call(r, r.uniform(340, 400)), 1400), t, r.uniform(-0.8, 0.8), 0.1, 0.9)
     # hojas
     for t in a.times(9, 0.6):
-        a.ev(grains(r.uniform(0.5, 1.2), 60, r, 3000, 0.5, (0.001, 0.004)), t, r.uniform(-1, 1), 0.05, 0.3)
+        a.ev(lp(grains(r.uniform(0.5, 1.2), 60, r, 3000, 0.5, (0.001, 0.004)), 5500), t, r.uniform(-1, 1), 0.04, 0.3)
     return a.render(2.8, target_rms=-25)
 
 
@@ -167,7 +167,7 @@ def amb_jardines():
     a.bed2(lambda g: wind(a.n, g, base=800, spread=0.9, gust_rate=0.07, whistle=0.3, q=1.0), 0.1, 0.3)
     a.bed2(lambda g: lp(wind(a.n, g, base=450, spread=0.6, gust_rate=0.05, whistle=0.0), 2000), 0.12, 0.2)
     for t in a.times(6, 0.6):
-        a.ev(grains(r.uniform(0.6, 1.4), 90, r, 3500, 0.5, (0.001, 0.004)), t, r.uniform(-1, 1), 0.04, 0.3)
+        a.ev(lp(grains(r.uniform(0.6, 1.4), 90, r, 3500, 0.5, (0.001, 0.004)), 5500), t, r.uniform(-1, 1), 0.035, 0.3)
     # silbidos finos entre las espinas
     for t in a.times(13, 0.5):
         n = ns(r.uniform(1.5, 3.0))
@@ -264,7 +264,7 @@ def amb_lago():
 def amb_nubes():
     a = Amb("amb_nubes", 80.0)
     r = a.rng
-    a.bed2(lambda g: wind(a.n, g, base=1500, spread=1.0, gust_rate=0.06, whistle=0.1, q=0.6), 0.2, 0.35)
+    a.bed2(lambda g: lp(wind(a.n, g, base=1100, spread=1.0, gust_rate=0.06, whistle=0.1, q=0.7), 6000), 0.16, 0.35)
     a.bed2(lambda g: lp(wind(a.n, g, base=300, spread=0.7, gust_rate=0.05, whistle=0.0), 1200), 0.18, 0.2)
     chords = [("F3", "A3", "C4", "E4"), ("G3", "B3", "D4", "E4"), ("D3", "A3", "C4", "F4"), ("C3", "G3", "C4", "E4")]
     t = 0.0

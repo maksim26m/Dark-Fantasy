@@ -407,7 +407,13 @@ def fire(n: int, rng, circular: bool = True) -> np.ndarray:
     rum *= 0.7 + 0.3 * smooth_random(n, 3.0, rng, circular_len=cl)
     hiss = colored_noise(n, -2.0, rng, lo=1500, hi=7000) * 0.06 * (0.6 + 0.4 * smooth_random(n, 5, rng, circular_len=cl))
     cr = crackle(n / SR, rng, density=14, fc=2600, pops=0.18, circular=circular)
-    return rum * 0.12 + hiss * 0.6 + cr * 1.6
+    cr = circ_lp(cr, 6500) if circular else lp(cr, 6500)
+    return rum * 0.12 + hiss * 0.6 + cr * 1.8
+
+
+def circ_lp(x, fc):
+    from synth import circ_apply
+    return circ_apply(lambda v: lp(v, fc), x, 0.05)
 
 
 def drip(rng, f: float = 1400, wet: bool = True) -> np.ndarray:
