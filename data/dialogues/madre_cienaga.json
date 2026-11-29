@@ -1,0 +1,129 @@
+{
+	"npc": "madre_cienaga",
+	"nombre": "La Madre Ciénaga",
+	"voz": "madre_cienaga",
+	"entradas": [
+		{"condicion": "flag:madre_cienaga_despedida", "ir": "despues"},
+		{"condicion": "flag:vencido_madre_cienaga", "ir": "tras_combate"},
+		{"condicion": "mision:brasa_caldero>=2", "ir": "listo"},
+		{"condicion": "personaje:bruja", "ir": "inicio_bruja"},
+		{"condicion": "personaje:caballero", "ir": "inicio_caballero"},
+		{"condicion": "personaje:gnomo", "ir": "inicio_gnomo"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "¿Quién pisa mis pilotes? ¡Ah, un renacuajo de fuera! Siéntate, que hay sopa. No toques el caldero. No mires el caldero. ¿Por qué miras el caldero?",
+			"opciones": [
+				{"texto": "¿Qué cueces?", "ir": "sopa"},
+				{"texto": "Vengo por la Brasa.", "ir": "negativa", "efecto": "mision:brasa_caldero=1"}
+			]
+		},
+		"inicio_bruja": {
+			"texto": "Vaya, vaya. Una brujita con barro en el dobladillo. Hija del fango, ¿de qué charca eres? Da igual: todas las charcas son la misma. Siéntate. Come. Estás en los huesos.",
+			"opciones": [
+				{"texto": "¿Qué cueces?", "ir": "sopa"},
+				{"texto": "Vengo por la Brasa.", "ir": "negativa_bruja", "efecto": "mision:brasa_caldero=1"}
+			]
+		},
+		"inicio_caballero": {
+			"texto": "¡Una olla con patas! ¡Fuera de mis pilotes, que me los abollas! … ¿Eso de dentro es una vela? Ay, pobre. Siéntate, siéntate. En la silla no, que la rompes. En el suelo, renacuajo de hojalata.",
+			"opciones": [
+				{"texto": "¿Qué cueces?", "ir": "sopa"},
+				{"texto": "Vengo por la Brasa.", "ir": "negativa", "efecto": "mision:brasa_caldero=1"}
+			]
+		},
+		"inicio_gnomo": {
+			"texto": "¡Un gnomo! ¿Cómo has entrado? ¿Por la gatera? Esa gatera es para el gato. No tengo gato, pero es para el gato. Siéntate, renacuajo, que hay sopa, y no te acerques al caldero por detrás, que te conozco.",
+			"opciones": [
+				{"texto": "¿Qué cueces?", "ir": "sopa"},
+				{"texto": "Vengo por la Brasa.", "ir": "negativa", "efecto": "mision:brasa_caldero=1"}
+			]
+		},
+		"sopa": {
+			"texto": "La Sopa de Todos. Nabo, laurel, lágrima de ciénaga y un poco de mal genio, que es lo que le da el punto. Comen de aquí todos los duendes que no tienen madre, que son todos. Y no se enfría nunca. ¿Sabes lo que vale eso, renacuajo? Una sopa que no se enfría nunca.",
+			"opciones": [
+				{"texto": "Vengo por la Brasa.", "ir": "negativa", "condicion": "!personaje:bruja", "efecto": "mision:brasa_caldero=1"},
+				{"texto": "Vengo por la Brasa.", "ir": "negativa_bruja", "condicion": "personaje:bruja", "efecto": "mision:brasa_caldero=1"}
+			]
+		},
+		"negativa": {
+			"texto": "¿La Brasa? ¿La de debajo del caldero? ¿Mi fuego? Ni hablar. La encontré rodando por el fango una noche que la Luna estaba rara, y desde entonces aquí no pasa frío nadie. Si la quieres, tendrás que quitármela. Y yo no me dejo quitar nada. Que se lo pregunten al Rey Croac.",
+			"opciones": [
+				{"texto": "¿Cómo te la quito?", "ir": "reto"},
+				{"texto": "Por favor.", "ir": "por_favor"}
+			]
+		},
+		"negativa_bruja": {
+			"texto": "Ya sé a qué vienes. Se te ve en la escoba. Mira, a ti no te voy a dar con el cucharón, que eres de la familia. Te propongo una cosa de brujas: un duelo de cocina. Yo cocino y tú me estropeas el guiso. Si me estropeas tres calderadas, la Brasa es tuya. Y una receta mía, de propina.",
+			"opciones": [
+				{"texto": "¿Cómo se estropea un guiso tuyo?", "ir": "reto"}
+			]
+		},
+		"por_favor": {
+			"texto": "«Por favor», dice. Qué bien educado. Me caes bien. Sigues sin darme pena. No.",
+			"opciones": [
+				{"texto": "Entonces, ¿cómo te la quito?", "ir": "reto"}
+			]
+		},
+		"reto": {
+			"texto": "Muy fácil. Yo cocino y tú me estropeas lo que cocino. Si me estropeas tres calderadas, te la doy y encima te invito a cenar. Te aviso: lo que yo cuezo quema, encoge o duerme. Y a cada cosa hay que echarle su contraria. Lo que hierve se enfría. Lo que encoge, crece. Y lo que duerme…",
+			"opciones": [
+				{"texto": "¿Lo que duerme?", "ir": "duerme"}
+			]
+		},
+		"duerme": {
+			"texto": "Lo que duerme se despierta con una buena peste, renacuajo. Como los maridos. ¿Lo has entendido? Escarcha, Creciente y Hedor, uno de cada para echármelo en el caldero. Vuelve cuando lleves los tres. O no vuelvas. Me da igual. Bueno, no me da igual. Vuelve.",
+			"opciones": [
+				{"texto": "Volveré.", "ir": "fin", "efecto": "mision:brasa_caldero=2"}
+			]
+		},
+		"listo": {
+			"texto": "¿Ya? ¿Traes la escarcha, el creciente y el hedor? Pues arremángate, renacuajo, que esto quema.",
+			"opciones": [
+				{"texto": "A cocinar.", "ir": "fin", "condicion": "item:frasco_escarcha;item:frasco_creciente;item:frasco_hedor", "efecto": "flag:combate_madre_cienaga"},
+				{"texto": "Recuérdame qué hace falta.", "ir": "duerme"},
+				{"texto": "Todavía no.", "ir": "fin"}
+			]
+		},
+		"tras_combate": {
+			"texto": "(La Madre Ciénaga se ha sentado en un montículo, resoplando. Saca la Brasa del fuego con el cucharón y te la tiende.) Toma. Quema menos de lo que parece. Como yo.",
+			"opciones": [
+				{"texto": "¿Y ahora con qué calentarás la sopa?", "ir": "sin_fuego"},
+				{"texto": "Gracias, Madre.", "ir": "cena"}
+			]
+		},
+		"sin_fuego": {
+			"texto": "Con mal genio, supongo. Tengo para años. Y con la leña que me traigan los duendes. No te preocupes por mi sopa, renacuajo. Preocúpate por lo que vas a hacer con eso.",
+			"opciones": [
+				{"texto": "Gracias, Madre.", "ir": "cena"}
+			]
+		},
+		"cena": {
+			"texto": "Ven a cenar cuando quieras. No es una invitación: es una orden. Y escucha una cosa que no le digo a cualquiera: esa brasa no es de nadie de aquí. Ninguna lo es. Las trajo alguien. Alguien de arriba.",
+			"opciones": [
+				{"texto": "Me prometiste una receta.", "ir": "receta_bruja", "condicion": "personaje:bruja;!flag:receta_madre", "efecto": "receta:frasco_rana;flag:receta_madre"},
+				{"texto": "Adiós, Madre.", "ir": "fin", "efecto": "flag:madre_cienaga_despedida"}
+			]
+		},
+		"receta_bruja": {
+			"texto": "La de la rana, hija. Lágrima de ciénaga y un hueso que cante. Para cuando alguien se ponga pesado. Úsala con cariño. Bueno, úsala como quieras, que ya eres mayorcita.",
+			"opciones": [
+				{"texto": "Adiós, Madre.", "ir": "fin", "efecto": "flag:madre_cienaga_despedida"}
+			]
+		},
+		"despues": {
+			"texto": "¿Otra vez por aquí, renacuajo? Siéntate. Hay sopa. Está tibia, ya no hierve. La verdad es que así está más rica. No se lo digas a nadie.",
+			"opciones": [
+				{"texto": "¿Qué sabes de la Luna?", "ir": "luna"},
+				{"texto": "¿Quién dejó la Brasa en el fango?", "ir": "luna"},
+				{"texto": "Adiós, Madre.", "ir": "fin"}
+			]
+		},
+		"luna": {
+			"texto": "Que mira mucho y ayuda poco. Que sonríe con todos los dientes. Y que una noche, hace mucho, la vi bajar casi hasta los cipreses con algo naranja entre las manos, como quien recoge brasas del suelo para que no se queme la casa. Dejó una aquí. Yo la cogí. ¿Qué iba a hacer? Hacía frío.",
+			"opciones": [
+				{"texto": "Adiós, Madre.", "ir": "fin"}
+			]
+		}
+	}
+}

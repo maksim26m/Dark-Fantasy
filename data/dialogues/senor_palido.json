@@ -1,0 +1,77 @@
+{
+	"npc": "senor_palido",
+	"nombre": "El Señor Pálido",
+	"voz": "peregrino",
+	"entradas": [
+		{"condicion": "mision:sombrero_senor_palido=hecha;mision:velo_viuda=hecha", "ir": "final_feliz"},
+		{"condicion": "mision:sombrero_senor_palido=hecha", "ir": "despues"},
+		{"condicion": "mision:sombrero_senor_palido>=0;item:sombrero_palido", "ir": "devolver"},
+		{"condicion": "mision:sombrero_senor_palido>=0", "ir": "esperando"},
+		{"condicion": "personaje:caballero", "ir": "inicio_caballero"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "Oh, disculpe, disculpe. Estoy en medio. Siempre estoy en medio. Es lo malo de ser medio transparente: uno no se da cuenta de dónde se pone. Me presento: el Señor Pálido. Encantado. O lo estaría, si no me faltara el sombrero.",
+			"opciones": [
+				{"texto": "¿Qué le pasó a su sombrero?", "ir": "sombrero", "efecto": "mision:sombrero_senor_palido=0"},
+				{"texto": "Perdone, tengo prisa.", "ir": "prisa"}
+			]
+		},
+		"inicio_caballero": {
+			"texto": "Oh, disculpe, caballero. ¿O debo decir armadura? Usted sin cara y yo sin sombrero; qué pareja haríamos en un baile. Me presento: el Señor Pálido. Encantado. O lo estaría, si no me faltara el sombrero.",
+			"opciones": [
+				{"texto": "¿Qué le pasó a su sombrero?", "ir": "sombrero", "efecto": "mision:sombrero_senor_palido=0"},
+				{"texto": "Perdone, tengo prisa.", "ir": "prisa"}
+			]
+		},
+		"prisa": {
+			"texto": "¿Prisa? Qué suerte. Yo también tenía prisa. Muchísima. Iba a algún sitio, y llegaba tarde. Lo que no recuerdo es adónde. Sin sombrero no me acuerdo de nada. Uno guarda las cosas importantes en el sombrero, ¿no lo sabía?",
+			"opciones": [
+				{"texto": "¿Qué le pasó al sombrero?", "ir": "sombrero", "efecto": "mision:sombrero_senor_palido=0"}
+			]
+		},
+		"sombrero": {
+			"texto": "Una chistera blanca, mullida, de muy buena niebla. El viento me la quitó. No un viento cualquiera: uno que subía. Se la llevó hacia arriba, más arriba que todo. La vi perderse entre los sombreros de las setas, y luego ya no la vi.",
+			"opciones": [
+				{"texto": "¿Más arriba que todo?", "ir": "arriba", "efecto": "mision:sombrero_senor_palido=1"}
+			]
+		},
+		"arriba": {
+			"texto": "Lo más alto de este bosque es la Seta Madre. No tiene pérdida: es la que toca la luna con la punta. Yo no puedo subir, porque las setas no rebotan a los fantasmas; los atravesamos. Usted sí. Las setas saltan, y dicen que con un frasco que hace crecer, las pequeñas se vuelven escaleras.",
+			"opciones": [
+				{"texto": "Iré a buscarla.", "ir": "fin"}
+			]
+		},
+		"esperando": {
+			"texto": "¿Ha visto mi sombrero? Blanco. Mullido. En lo más alto de la Seta Madre, me temo. Yo le espero aquí. Bueno, no le espero: estoy. Que es casi lo mismo.",
+			"opciones": [
+				{"texto": "Sigo buscando.", "ir": "fin"}
+			]
+		},
+		"devolver": {
+			"texto": "¡Mi sombrero! ¡Mi querido sombrero! (Se lo pone. Se queda muy quieto.) Oh. Oh, Dios mío. Ya me acuerdo. Iba a verla. Iba a ver a mi mujer. Le dije que salía a dar un paseo, solo un paseo, y me entretuve mirando una seta. Hace… ¿cuánto hace?",
+			"opciones": [
+				{"texto": "Mucho, creo.", "ir": "carta"},
+				{"texto": "No lo sé.", "ir": "carta"}
+			]
+		},
+		"carta": {
+			"texto": "Ella estará esperando en el cementerio, al este, junto a una lápida con un chiste malísimo. Siempre le gustaron los chistes malos. Tome, déjeme escribirle algo… (escribe muy deprisa con el dedo en un papel de niebla) …Ya está. Para la Viuda del Velo. Dígale que voy. Que voy despacio, pero que voy.",
+			"opciones": [
+				{"texto": "Se lo diré.", "ir": "fin", "efecto": "quitar:sombrero_palido:1;mision:sombrero_senor_palido=hecha"}
+			]
+		},
+		"despues": {
+			"texto": "Voy de camino, voy de camino. Despacio. A los fantasmas nos cuesta mucho andar en línea recta. ¿Le ha dado ya la carta? Dígale que llevo el sombrero puesto. Le gustaba verme con sombrero.",
+			"opciones": [
+				{"texto": "Adiós, Señor Pálido.", "ir": "fin"}
+			]
+		},
+		"final_feliz": {
+			"texto": "Me ha dicho que me espera. Que ahora sabe que vengo. Ya no tengo ninguna prisa, ¿sabe? Es la mejor manera de llegar a los sitios donde te esperan: sin prisa y con sombrero.",
+			"opciones": [
+				{"texto": "Buen paseo.", "ir": "fin"}
+			]
+		}
+	}
+}
