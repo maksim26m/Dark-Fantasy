@@ -1,0 +1,80 @@
+{
+	"npc": "florindo",
+	"nombre": "Florindo",
+	"voz": "gnomo",
+	"tienda": {"tipo": "objetos", "articulos": ["tonico_rocio", "seta_rubi", "campanilla_lunar", "musgo_plateado", "seta_fosfo"]},
+	"entradas": [
+		{"condicion": "flag:florindo_conocido", "ir": "menu"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "¡Bienvenido a El Sapo Dormido! Yo soy Florindo, el sapo, y no estoy dormido: el que duerme es el del cartel. Aquí se sirve sopa, licor de seta y rumores. Los rumores, gratis. La sopa, casi.",
+			"opciones": [
+				{"texto": "Encantado, Florindo.", "ir": "menu", "efecto": "flag:florindo_conocido"}
+			]
+		},
+		"menu": {
+			"texto": "¿Qué va a ser? ¿Sopa, licor o un rumor recién hecho?",
+			"opciones": [
+				{"texto": "¿Dónde están las otras Brasas?", "ir": "brasas", "condicion": "mision:despertar_al_sol>=3"},
+				{"texto": "Quiero oír rumores.", "ir": "rumores"},
+				{"texto": "Quiero tomar algo.", "ir": "fin", "efecto": "tienda"},
+				{"texto": "¿Por qué se llama El Sapo Dormido?", "ir": "nombre"},
+				{"texto": "Adiós.", "ir": "fin"}
+			]
+		},
+		"brasas": {
+			"texto": "¡Ah, las brasas! Ormund siempre se olvida de las mismas cuatro. Apunta, apunta. Una la tiene un reloj gordo en las praderas que no se mueven, al nordeste, pasado el Río Lento. Otra enciende las bombillas de una feria, al norte de esas praderas: si oyes un organillo sin nadie, vas bien. Otra la aprieta en el puño un gigante que ronca, en el valle que respira, al oeste. Y la última está en lo alto de una pirámide, en el Mar de Nubes. Para eso hace falta barca, y el muelle está al sureste, donde se acaba el mundo.",
+			"opciones": [
+				{"texto": "Gracias, Florindo.", "ir": "menu", "efecto": "flag:rumor_brasas;mision:brasa_caldero=0"}
+			]
+		},
+		"rumores": {
+			"texto": "Rumores, rumores… Tengo de todo. ¿De qué quieres?",
+			"opciones": [
+				{"texto": "De la ciénaga.", "ir": "rumor_cienaga"},
+				{"texto": "De la Luna.", "ir": "rumor_luna", "condicion": "mision:despertar_al_sol>=4"},
+				{"texto": "De la Luna.", "ir": "rumor_luna0", "condicion": "mision:despertar_al_sol<4"},
+				{"texto": "De gente que necesite ayuda.", "ir": "encargos"},
+				{"texto": "De los Caídos.", "ir": "rumor_caidos"},
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"rumor_cienaga": {
+			"texto": "Que la Madre Ciénaga cuece una sopa que no se enfría nunca. Que tiene un genio de mil demonios. Y que si le estropeas el caldero echando lo contrario de lo que cuece, se le pasa el enfado. Eso lo dijo un duende, así que vete tú a saber. Pero rimaba.",
+			"opciones": [
+				{"texto": "Otro rumor.", "ir": "rumores"}
+			]
+		},
+		"rumor_luna0": {
+			"texto": "De la Luna se dice poco, que está ahí arriba escuchando. Bueno, un rumor sí: dicen que cada vez que alguien enciende una vela, ella sonríe un poquito más. Yo no lo he medido. No tengo regla tan grande.",
+			"opciones": [
+				{"texto": "Otro rumor.", "ir": "rumores"}
+			]
+		},
+		"rumor_luna": {
+			"texto": "Mi abuela, que era sapo de mucho mundo, decía: «La Noche es la Luna con el sombrero puesto». Nunca supe qué quería decir. Ahora, de viejo, me da un poco de frío pensarlo.",
+			"opciones": [
+				{"texto": "Otro rumor.", "ir": "rumores"}
+			]
+		},
+		"encargos": {
+			"texto": "Siempre hay alguien. Un fantasma muy educado busca su sombrero por el Bosque Añil. Un sapo con capa quiere su corona en la ciénaga, y ese es primo lejano mío, así que trátamelo bien. En la feria hay un payaso que no consigue que nadie se ría. Y en el faro del sur una farera espera un barco desde hace mil noches. Ah, y los niños de la plaza buscan a alguien que los busque.",
+			"opciones": [
+				{"texto": "Otro rumor.", "ir": "rumores"}
+			]
+		},
+		"rumor_caidos": {
+			"texto": "Los Caídos llegan al Claro, al sur. A veces de uno en uno; a veces pasan años sin que caiga nadie. La mayoría se van al rato, de golpe, a mitad de una frase. Se les queda la cuchara en el aire. Yo les cobro la sopa por adelantado. No por desconfianza: por pena de no saber si acabarán.",
+			"opciones": [
+				{"texto": "Otro rumor.", "ir": "rumores"}
+			]
+		},
+		"nombre": {
+			"texto": "Por el sapo del cartel. Lleva dormido desde que lo pintaron. Una noche abrió un ojo, me miró y lo volvió a cerrar. Desde entonces no le cobro la sopa.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		}
+	}
+}

@@ -1,0 +1,72 @@
+{
+	"npc": "ninos_gnomo",
+	"nombre": "Los niños gnomo",
+	"voz": "gnomo",
+	"entradas": [
+		{"condicion": "mision:escondite_ninos=hecha", "ir": "despues"},
+		{"condicion": "mision:escondite_ninos>=2", "ir": "premio"},
+		{"condicion": "mision:escondite_ninos>=1", "ir": "falta_musguito"},
+		{"condicion": "mision:escondite_ninos>=0", "ir": "buscando"},
+		{"condicion": "personaje:gnomo", "ir": "inicio_gnomo"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "¡Tú la llevas! ¡Tú la llevas! Cuenta hasta cien con los ojos tapados y luego nos buscas. ¡Somos cinco! ¡No vale mirar! ¡No vale volar! ¡No vale ser alto!",
+			"opciones": [
+				{"texto": "Vale, cuento.", "ir": "contar", "efecto": "mision:escondite_ninos=0"},
+				{"texto": "Ahora no puedo.", "ir": "fin"}
+			]
+		},
+		"inicio_gnomo": {
+			"texto": "¡Pimpollo juega! ¡Pimpollo juega! Pero tú te escondes y nosotros te buscamos… ¡No! Mejor tú la llevas, que eres de fuera y no te sabes los escondites. Es más divertido.",
+			"opciones": [
+				{"texto": "Vale, cuento.", "ir": "contar", "efecto": "mision:escondite_ninos=0"},
+				{"texto": "Ahora no puedo.", "ir": "fin"}
+			]
+		},
+		"contar": {
+			"texto": "¡Uno, dos, tres…! ¡Más alto, que no te oímos! … ¡Ya! ¡Ya estamos! Pista, porque somos buenos: uno está donde se piden deseos, otro dentro de algo azul, otro en un sombrero que no es de nadie y otro debajo de un banco, junto a alguien que no se despierta nunca. ¡Y Musguito se esconde en un sueño!",
+			"opciones": [
+				{"texto": "¡Allá voy!", "ir": "fin"}
+			]
+		},
+		"buscando": {
+			"texto": "¡No vale preguntar! Bueno, vale. Pero solo un poquito. Donde se piden deseos. Dentro de algo azul. En un sombrero que no es de nadie. Debajo de un banco, junto a alguien que no se despierta. ¡Y Musguito en un sueño!",
+			"opciones": [
+				{"texto": "Sigo buscando.", "ir": "fin"}
+			]
+		},
+		"falta_musguito": {
+			"texto": "¡Nos has pillado a los cuatro! Pero a Musguito no, ¡a Musguito no lo encuentra nadie! Se esconde en un sueño. En el sueño más gordo del pueblo. ¡El que firma!",
+			"opciones": [
+				{"texto": "¿El que firma?", "ir": "pista_alcalde"},
+				{"texto": "Voy a buscarlo.", "ir": "fin"}
+			]
+		},
+		"pista_alcalde": {
+			"texto": "¡Nooo, no podemos decirlo! Bueno: el que firma duerme en una butaca y tiene un cajón muy grande. ¡Ya lo hemos dicho! ¡Musguito nos va a matar a cosquillas!",
+			"opciones": [
+				{"texto": "Voy a buscarlo.", "ir": "fin"}
+			]
+		},
+		"premio": {
+			"texto": "¡Nos has encontrado a todos! ¡Hasta a Musguito, que no lo encuentra nunca nadie! Ahora eres de la banda, de la de los que encuentran. Toma tu premio: es lo que llevábamos en los bolsillos. Es un calcetín. No es de ninguno de nosotros. Lo encontramos en el camino del Claro.",
+			"opciones": [
+				{"texto": "Gracias, banda.", "ir": "fin", "efecto": "mision:escondite_ninos=hecha"}
+			]
+		},
+		"despues": {
+			"texto": "¡Hola, de la banda! Ahora jugamos a otra cosa: a quedarnos quietos como en las praderas. ¡El primero que se mueve pierde! … ¡Has perdido! ¡Siempre pierde el que habla!",
+			"opciones": [
+				{"texto": "¿Qué es eso de esconderse en un sueño?", "ir": "sueno"},
+				{"texto": "Adiós, banda.", "ir": "fin"}
+			]
+		},
+		"sueno": {
+			"texto": "Musguito dice que, si te escondes muy bien, muy bien, tan bien que no te encuentra ni tu sombra, te quedas dentro del sueño de otro y ya no sales. Nosotros no le creemos. Pero no nos escondemos tan bien. Por si acaso.",
+			"opciones": [
+				{"texto": "Adiós, banda.", "ir": "fin"}
+			]
+		}
+	}
+}

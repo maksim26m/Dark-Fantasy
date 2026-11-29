@@ -227,7 +227,7 @@ def escoba_bucle(rng, v):
     sh *= (0.5 + 0.5 * np.sin(TAU * circ_phase(n, 7.0, 0.3, rng))) ** 2
     air = band_noise(n, 1800, 2.0, rng) * (0.7 + 0.3 * np.sin(TAU * 1 / 3 * t))
     y = hum * 0.5 + sh * 0.12 + air * 0.25
-    return circ_room(lp(y, 6000), 0.9, 0.3)
+    return circ_room(circ_lp(y, 6000), 0.9, 0.3)
 
 
 @sfx("esquiva", 3)
@@ -264,7 +264,7 @@ def bajo_agua_bucle(rng, v):
         b = lp(bubble(rng.uniform(200, 700), rng.uniform(0.06, 0.15), rng), 1200)
         add_at(y, b * rng.uniform(0.1, 0.35), int(rng.integers(0, n)), circular=True)
     y += loop_tone(55, n) * 0.08
-    return circ_room(lp(y, 1500), 1.2, 0.35)
+    return circ_room(circ_lp(y, 1500), 1.2, 0.35)
 
 
 # ============================================================================
@@ -639,7 +639,7 @@ def polilla_aleteo_bucle(rng, v):
     am = np.abs(np.sin(np.pi * ph)) ** 4
     am *= 0.75 + 0.25 * smooth_random(n, 3, rng, circular_len=n)
     y = band_noise(n, 700, 1.8, rng) * am + band_noise(n, 250, 1.0, rng) * am * 0.5
-    return lp(y, 3000)
+    return circ_lp(y, 3000)
 
 
 @sfx("fantasma_lamento", 2)

@@ -1,0 +1,74 @@
+{
+	"npc": "yunque",
+	"nombre": "Yunque",
+	"voz": "gnomo",
+	"tienda": {"tipo": "mejoras", "articulos": ["baston_1", "baston_2", "baston_3", "espada_1", "espada_2", "espada_3", "tirachinas_1", "tirachinas_2", "tirachinas_3", "escoba_1", "escoba_2", "escoba_3"]},
+	"entradas": [
+		{"condicion": "flag:yunque_conocido", "ir": "menu"},
+		{"condicion": "personaje:caballero", "ir": "inicio_caballero"},
+		{"condicion": "personaje:gnomo", "ir": "inicio_gnomo"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "¡Clang! Perdona, era el yunque. Yo también me llamo Yunque. Así, cuando alguien grita «¡Yunque!», siempre contesta uno de los dos.",
+			"opciones": [
+				{"texto": "¿Qué haces aquí?", "ir": "oficio", "efecto": "flag:yunque_conocido"}
+			]
+		},
+		"inicio_caballero": {
+			"texto": "¡Madre mía! ¡Qué chapa! ¿Quién te forjó a ti? Esas junturas… esos remaches… Déjame ver por dentro. … Polillas. Y una vela. No toco nada, no toco nada. Me llamo Yunque, como el yunque.",
+			"opciones": [
+				{"texto": "¿Qué haces aquí?", "ir": "oficio", "efecto": "flag:yunque_conocido"}
+			]
+		},
+		"inicio_gnomo": {
+			"texto": "¡Primo! ¿Tú también te llamas como algo? Yo me llamo Yunque, como el yunque. Mi hermano se llamaba Fuelle. Le iba muy bien con los pulmones.",
+			"opciones": [
+				{"texto": "¿Qué haces aquí?", "ir": "oficio", "efecto": "flag:yunque_conocido"}
+			]
+		},
+		"oficio": {
+			"texto": "Mejoro armas. Bastones, espadas, tirachinas, escobas. Le doy a cada una lo que le falta: a los bastones, nudos; a las espadas, filo y paciencia; a los tirachinas, goma de seta; a las escobas, cerdas de jabalí de niebla. Traigo los materiales de muy lejos. Bueno, de la tienda de enfrente.",
+			"opciones": [
+				{"texto": "Mejora mi arma.", "ir": "fin", "efecto": "tienda"},
+				{"texto": "¿Qué es ese dedal?", "ir": "dedal", "condicion": "!flag:dedal_comprado"},
+				{"texto": "Adiós.", "ir": "fin"}
+			]
+		},
+		"menu": {
+			"texto": "¡Clang! Ah, eres tú. ¿Qué te mejoro hoy?",
+			"opciones": [
+				{"texto": "Mejora mi arma.", "ir": "fin", "efecto": "tienda"},
+				{"texto": "¿Qué es ese dedal?", "ir": "dedal", "condicion": "!flag:dedal_comprado"},
+				{"texto": "¿Algún consejo de herrero?", "ir": "consejo"},
+				{"texto": "Adiós.", "ir": "fin"}
+			]
+		},
+		"dedal": {
+			"texto": "Ese dedal lo usaba de casco cuando era aprendiz. Tiene grabado «PARA CUANDO SEA MAYOR». Lo grabé yo. … No lo grabé yo. Apareció grabado una mañana. Bueno, una noche. Aquí todo son noches.",
+			"opciones": [
+				{"texto": "¿Me lo das, primo?", "ir": "dedal_gnomo", "condicion": "personaje:gnomo", "efecto": "dar:dedal_gnomo:1;flag:dedal_comprado"},
+				{"texto": "¿Me lo vendes? (120 de polvo)", "ir": "dedal_venta", "condicion": "!personaje:gnomo;polvo>=120", "efecto": "polvo:-120;dar:dedal_gnomo:1;flag:dedal_comprado"},
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"dedal_gnomo": {
+			"texto": "Para ti, que te queda como un casco. Que te dure. A mí ya no me cabe: me creció la cabeza de tanto pensar. Bueno, de tanto pensar no. De tanto golpe. Pero suena mejor lo otro.",
+			"opciones": [
+				{"texto": "Gracias.", "ir": "menu"}
+			]
+		},
+		"dedal_venta": {
+			"texto": "Trato hecho. Que te proteja. Protege poco, eso sí, pero protege siempre, que es más de lo que hace casi todo.",
+			"opciones": [
+				{"texto": "Gracias.", "ir": "menu"}
+			]
+		},
+		"consejo": {
+			"texto": "Los muros agrietados se rompen embistiendo, si tienes peso para ello. Si no lo tienes, busca la madriguera de al lado: todo muro agrietado tiene una. Y las zarzas no se cortan, se queman. Una espada contra una zarza es una pena para las dos.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		}
+	}
+}

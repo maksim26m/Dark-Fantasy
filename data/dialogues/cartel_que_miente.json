@@ -1,0 +1,64 @@
+{
+	"npc": "cartel_que_miente",
+	"nombre": "El Cartel que Miente",
+	"voz": "gnomo",
+	"entradas": [
+		{"condicion": "mision:cartel_que_miente=hecha", "ir": "despues"},
+		{"condicion": "mision:cartel_que_miente>=2", "ir": "quejas"},
+		{"condicion": "mision:cartel_que_miente>=0", "ir": "siguiendo"},
+		{"condicion": "personaje:gnomo", "ir": "inicio_gnomo"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "¡Buenas noches! Soy un cartel. Señalo a CASA. Todas mis flechas dicen CASA y todas dicen la verdad. Bueno, cinco mienten. Bueno, eso también es mentira. ¿Adónde vas?",
+			"opciones": [
+				{"texto": "A casa.", "ir": "casa"},
+				{"texto": "¿Cuál es la flecha buena?", "ir": "buena"},
+				{"texto": "Eres un cartel muy raro.", "ir": "raro"}
+			]
+		},
+		"inicio_gnomo": {
+			"texto": "¡Primo! Mira, a ti te lo digo: soy de madera de gnomo y miento por costumbre. Ninguna flecha lleva a tu casa. Tu casa está arriba. Siempre ha estado arriba. Pero sigue las flechas igual, que el camino es bonito y yo me aburro mucho.",
+			"opciones": [
+				{"texto": "Vale. Las seguiré.", "ir": "buena", "efecto": "mision:cartel_que_miente=0"}
+			]
+		},
+		"raro": {
+			"texto": "¿Raro yo? Yo soy el único cartel del reino que habla. Los demás son unos maleducados. Te miran, te señalan y no te dicen ni buenas noches.",
+			"opciones": [
+				{"texto": "¿Cuál es la flecha buena?", "ir": "buena"},
+				{"texto": "Voy a casa.", "ir": "casa"}
+			]
+		},
+		"casa": {
+			"texto": "¡Pues sigue cualquier flecha! Todas llevan a una casa. A la tuya no sé, pero las casas de los demás también son casas. La de las ventanas amarillas, por ejemplo: esa flecha, la del norte, la que apunta a Musgovilla. Esa miente menos.",
+			"opciones": [
+				{"texto": "¿Y las otras cinco?", "ir": "buena", "efecto": "mision:cartel_que_miente=0"}
+			]
+		},
+		"buena": {
+			"texto": "Si te lo dijera, ¿me creerías? Ya me lo imaginaba. Sigue las seis y luego vuelve y me lo cuentas. Yo no me puedo mover y tengo muchísima curiosidad. Es lo malo de ser cartel.",
+			"opciones": [
+				{"texto": "Volveré.", "ir": "fin", "efecto": "mision:cartel_que_miente=0"}
+			]
+		},
+		"siguiendo": {
+			"texto": "¿Qué tal las flechas? No me lo digas. Sí, dímelo. Norte, Musgovilla. Oeste, la ciénaga. Sur, el bosque añil. Este, el cementerio. Sureste, el muelle. Noroeste, la mano. Seis casas. Ninguna es la tuya. O todas. Depende de cómo mires.",
+			"opciones": [
+				{"texto": "Sigo buscando.", "ir": "fin"}
+			]
+		},
+		"quejas": {
+			"texto": "¿Ya? ¿Las seis? ¿Y ninguna era tu casa? Qué disgusto. Espera… a ver… (El cartel cruje. La sexta flecha gira despacio hacia arriba, hacia el cielo, hacia el sitio donde debería estar el sol.) Esa. Esa no miente. Pero tampoco ayuda mucho, ¿verdad? Toma: se me ha caído una piedra del pie. Brilla. Te la regalo por las molestias.",
+			"opciones": [
+				{"texto": "Gracias, cartel.", "ir": "fin", "efecto": "mision:cartel_que_miente=hecha"}
+			]
+		},
+		"despues": {
+			"texto": "Hola otra vez. Sigo señalando. Sigo mintiendo. Me alegro de verte, y eso es verdad. Creo.",
+			"opciones": [
+				{"texto": "Adiós, cartel.", "ir": "fin"}
+			]
+		}
+	}
+}

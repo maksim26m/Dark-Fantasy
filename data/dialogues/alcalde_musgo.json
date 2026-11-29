@@ -1,0 +1,49 @@
+{
+	"npc": "alcalde_musgo",
+	"nombre": "El Alcalde Musgo",
+	"voz": "gnomo",
+	"nodos": {
+		"inicio": {
+			"texto": "(El Alcalde Musgo duerme en su butaca, con la pluma en la mano. Ronca en tres notas y habla en sueños.) … Aprobado. Aprobado. Que se apruebe lo de la luna… que no se apruebe lo de la luna… mmm… que firme otro…",
+			"opciones": [
+				{"texto": "Ponerle el papel de Tía Pólvora bajo la pluma.", "ir": "firma", "condicion": "mision:fuegos_tia_polvora>=1;!item:decreto_alcalde;!mision:fuegos_tia_polvora=hecha;!flag:decreto_firmado"},
+				{"texto": "Mirar en el cajón de los papeles.", "ir": "cajon", "condicion": "mision:escondite_ninos>=1;!flag:musguito_encontrado"},
+				{"texto": "Escuchar lo que dice.", "ir": "suenos"},
+				{"texto": "Intentar despertarlo.", "ir": "despertar"},
+				{"texto": "Dejarlo dormir.", "ir": "fin"}
+			]
+		},
+		"firma": {
+			"texto": "(Pones el papel bajo la pluma. El Alcalde firma sin abrir los ojos, con una letra muy redonda, y debajo dibuja un barquito.) … Que se lancen fuegos… cada vez que algo se encienda… y que alguien espere al barco…",
+			"opciones": [
+				{"texto": "Coger el decreto firmado.", "ir": "fin", "efecto": "dar:decreto_alcalde:1;flag:decreto_firmado;mision:fuegos_tia_polvora=2"}
+			]
+		},
+		"cajon": {
+			"texto": "(Abres el cajón. Dentro, hecho un ovillo entre decretos, duerme un niño gnomo abrazado a un papel que dice: «QUEDA PROHIBIDO QUE ME ENCUENTREN». Firmado por el Alcalde.) MUSGUITO: … ¡Jo! ¡Eso no vale! ¡Estaba prohibido!",
+			"opciones": [
+				{"texto": "Te encontré, Musguito.", "ir": "fin", "efecto": "flag:musguito_encontrado;mision:escondite_ninos=2"}
+			]
+		},
+		"despertar": {
+			"texto": "(Lo zarandeas un poco. El Alcalde se acomoda, sonríe y firma en el aire.) … Concedido… (No se despierta. Nunca se despierta. En Musgovilla dicen que el día que se despierte pasará algo muy grande. Nadie sabe si bueno.)",
+			"opciones": [
+				{"texto": "Escuchar lo que dice.", "ir": "suenos"},
+				{"texto": "Dejarlo dormir.", "ir": "fin"}
+			]
+		},
+		"suenos": {
+			"texto": "… El sol… el sol tiene la cara redonda… como una galleta… no, como un reloj… Las tres y diecisiete. En mi sueño siempre son las tres y diecisiete. ¿En el tuyo no? … Que firme otro. Que firme el que no duerme. Ese tiene tiempo de sobra.",
+			"opciones": [
+				{"texto": "Alcalde, soy de la familia. ¿Qué sabes?", "ir": "suenos_gnomo", "condicion": "personaje:gnomo"},
+				{"texto": "Dejarlo dormir.", "ir": "fin"}
+			]
+		},
+		"suenos_gnomo": {
+			"texto": "… Primo… mmm… a ti te lo digo, que llevas el gorro… yo no estoy dormido del todo… estoy esperando a que amanezca para despertarme a la vez que él… no quiero perdérmelo… no se lo digas a nadie… firma aquí…",
+			"opciones": [
+				{"texto": "No se lo diré a nadie.", "ir": "fin", "efecto": "flag:secreto_alcalde"}
+			]
+		}
+	}
+}

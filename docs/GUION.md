@@ -30,7 +30,7 @@ musgo, candil, ciénaga, duermevela, umbral, bruma, añil, lucero, zarza, ensue�
 | **Caballeros** (Caballero Dormido, Capitán Hojalata, guardias) | | Formales, de honor antiguo, un punto ridículos. Tratan de *vos* a quien respetan. |
 | **Esqueletos** | Cementerio, Leñador | Alegres, castañetean, hacen chistes de huesos. **Saludan al Caballero Hueco** como a un colega de oficio. |
 | **El Rey Insomne** | | Lento. Frases de niño con cansancio de siglos. Cuenta cosas. Nunca levanta la voz. |
-| **La Luna Risueña** | | Dulce, posesiva, juguetona. Habla poco y siempre sonriendo. Te llama *pequeño Caído*. Su ternura da un poco de frío. |
+| **La Luna Risueña** | | Dulce, posesiva, juguetona. Habla poco y siempre sonriendo. Te llama *criatura*. Su ternura da un poco de frío. |
 | **Cartógrafos y archiveros** (Doña Remiendo, Bibliotecaria, Relojera, Urraca) | | Precisos, de listas y medidas, con manías. |
 
 ---
@@ -343,7 +343,7 @@ Las revelaciones van por **número de Brasas**, no por cuáles. Se reparten en c
 | **0** | «Es el sueño de un Sol dormido.» (Ormund) | «Sonríe mucho. Eso está bien. Casi siempre.» | «No ha dormido jamás. Es un muchacho muy grande.» | La Luna, curiosa. Ningún ojo. |
 | **1–2** | Duermevela se parece a todos los sitios en los que alguien ha estado a punto de dormirse. Los gnomos guardan una caja de objetos perdidos de Caídos: gafas, zapatillas, un botón de pijama. | Florindo: «La Noche es la Luna con el sombrero puesto. Lo dice mi abuela, que era sapo de mucho mundo.» | El Vigía: «Ese chico ya contaba estrellas cuando yo era huevo.» | La Luna, divertida. Primer ojo en el cielo. |
 | **3–4** | Ormund admite que los que caen poco se despiertan solos: «Tú has caído mucho. Se te ve en los ojos.» El Arrecife Seco demuestra que el sueño cambia. | Ormund: «Las brasas no las escondió *la Noche*. Las recogió alguien que lo quería mucho. Como se recoge el fuego para que no se apague, ¿entiendes? Bajo la ceniza.» | Página *Lista de ovejas contadas por Su Majestad*: el Rey cuenta todo. | La Luna, inquieta. Tres ojos. Los santuarios lunares hablan más. |
-| **5–6** | Ormund confiesa que, si el Sol despierta, todo esto se apaga: «Yo también, claro. No pasa nada. Llevo mucho tiempo sin sitio y ya me he acostumbrado.» | La Luna en un santuario: «Él estaba tan cansado, pequeño Caído. Tú no lo viste. Le temblaba la luz.» Es su hermana. | Ormund: «Hubo un niño, hace mucho, que no quería dormirse. Le enseñé a encender velas. Las Velas de Vigilia son idea suya. No las quería para dormir. Las quería para no tener miedo.» | La Luna, furiosa o enternecida según hayas encontrado notas de la Nana. Cinco ojos. |
+| **5–6** | Ormund confiesa que, si el Sol despierta, todo esto se apaga: «Yo también, claro. No pasa nada. Llevo mucho tiempo sin sitio y ya me he acostumbrado.» | La Luna en un santuario: «Él estaba tan cansado, criatura. Tú no lo viste. Le temblaba la luz.» Es su hermana. | Ormund: «Hubo un niño, hace mucho, que no quería dormirse. Le enseñé a encender velas. Las Velas de Vigilia son idea suya. No las quería para dormir. Las quería para no tener miedo.» | La Luna, furiosa o enternecida según hayas encontrado notas de la Nana. Cinco ojos. |
 | **7** | El Puente de Alba se enciende. | La Luna deja de sonreír por primera vez. Medio segundo. | El Autor de la Biblioteca Ahogada recuerda su libro: *La nana que no acababa*. | Todos los ojos abiertos, mirando al castillo. |
 
 **Regla:** nunca se dice en una sola frase que el Rey fue el primer Caído y que la nana era de su madre. Se dice en tres sitios distintos: el libro del Autor, el monólogo del Rey y la página *Carta sin sello*. El jugador une los tres.
@@ -438,7 +438,7 @@ Cuatro cajas de música en los rincones del salón. Hay que darles cuerda mientr
 Al acercarte al Hogar Frío con las siete Brasas, la Luna habla desde el ventanal. **Su cara depende del camino:** *enternecida* si llevas al menos 4 Notas de la Nana o terminaste 20 misiones secundarias; *furiosa* si no. Las frases cambian, la elección no.
 
 ### La Luna (enternecida)
-> **La Luna:** Pequeño Caído. Qué lejos has llegado. Te he mirado todo el camino. Ya lo sabes.
+> **La Luna:** Criatura. Qué lejos has llegado. Te he mirado todo el camino. Ya lo sabes.
 >
 > **La Luna:** Las brasas las recogí yo. No las robé: las recogí, como se recoge el fuego por la noche para que no se apague. Él estaba tan cansado… Le temblaba la luz. Tú no lo viste.
 >
@@ -447,7 +447,7 @@ Al acercarte al Hogar Frío con las siete Brasas, la Luna habla desde el ventana
 > **La Luna:** Elige tú. Yo sonrío igual. Es lo único que sé hacer.
 
 ### La Luna (furiosa)
-> **La Luna:** Pequeño Caído. Te he visto. Te he visto todo el rato. Con mis siete ojos.
+> **La Luna:** Criatura. Te he visto. Te he visto todo el rato. Con mis siete ojos.
 >
 > **La Luna:** ¿Sabes lo que es estar sola en un cielo vacío, esperando a que te miren? Yo sí. Él no. Él siempre tuvo a todo el mundo.
 >
@@ -499,7 +499,7 @@ Al acercarte al Hogar Frío con las siete Brasas, la Luna habla desde el ventana
 - **El Payaso Triste** (riéndose, por fin): *«¡Ja! ¡Ja! Perdón. Es que es precioso. Ja.»*
 - **El Alcalde Musgo** (abre un ojo, el único momento del juego en que lo hace): *«¿Ya es de día? Que alguien firme por mí.»* Y se vuelve a dormir.
 - **La Farera Vela**: *«Mira. Un barco. Por fin un barco. ¿Ese es el tuyo?»*
-- **La Luna** (pálida, pequeña, en una esquina del cielo de la mañana): *«Adiós, pequeño Caído. Mírame alguna vez de día. Estoy ahí. Nadie me mira.»*
+- **La Luna** (pálida, pequeña, en una esquina del cielo de la mañana): *«Adiós, criatura. Mírame alguna vez de día. Estoy ahí. Nadie me mira.»*
 
 #### El último monólogo (narrador)
 > Todo se vuelve luz. Las setas, el musgo, los gnomos que saludan con el gorro.
@@ -546,7 +546,7 @@ Al acercarte al Hogar Frío con las siete Brasas, la Luna habla desde el ventana
 > En el ventanal del fondo, lejísimos, el Sol suspira en sueños y se da la vuelta hacia el otro lado.
 
 **La Luna:**
-> **La Luna:** Gracias, pequeño Caído. Ya está. Ya no tiene que despertarse nadie. Nunca más.
+> **La Luna:** Gracias, criatura. Ya está. Ya no tiene que despertarse nadie. Nunca más.
 
 **El Rey se levanta.** Por primera vez en el juego. Se quita la corona con mucho cuidado, como quien se quita una tirita.
 
@@ -644,7 +644,7 @@ Al acercarte al Hogar Frío con las siete Brasas, la Luna habla desde el ventana
 > Sueña con todo esto. Lo sueña él.
 
 **La Luna** (muy bajito):
-> **La Luna:** Ya puedes encenderlo, pequeño Caído. Ahora no se rompe nada. Ahora el sueño tiene a alguien que lo sueñe.
+> **La Luna:** Ya puedes encenderlo, criatura. Ahora no se rompe nada. Ahora el sueño tiene a alguien que lo sueñe.
 
 *Pones las brasas en el hogar. Soplas.*
 
@@ -692,7 +692,7 @@ Aparecen como avisos breves y en los santuarios lunares. Nunca más de una por m
 
 | Humor | Cuándo | Frases |
 |---|---|---|
-| **Curiosa** | 0 Brasas | «Hola, pequeño Caído.» · «¿Te has perdido? Qué bien.» · «Te veo.» |
+| **Curiosa** | 0 Brasas | «Hola, criatura.» · «¿Te has perdido? Qué bien.» · «Te veo.» |
 | **Divertida** | 1–2 | «¡Mira qué rápido corres!» · «Eso no se coge. Bueno, cógelo.» · «Me haces reír. Casi nadie me hace reír.» |
 | **Inquieta** | 3–4 | «¿Para qué quieres tantas brasas?» · «Hace frío, ¿verdad? A mí me gusta.» · «No mires tanto al este.» |
 | **Furiosa** | 5+ sin Notas | «Te veo. Te veo. Te veo.» · «Déjalo dormir.» · «Todos os vais.» |

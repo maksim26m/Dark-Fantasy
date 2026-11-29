@@ -121,7 +121,7 @@ MEL_C = "F#5/3 E5/1 G#5/4 F#5/2 D5/1 E5/1 B4/4 C#5/2 E5/2 B5/2 G#5/2 A5/2 F#5/1 
 def tema_duermevela():
     s = Song(60, 4, name="tema_duermevela")
     s.track("pad", "pad", gain=0.6, rev=0.45, bright=0.35, attack=2.0, release=3.0, hp=90)
-    s.track("bass", "bass", gain=0.4, rev=0.2)
+    s.track("bass", "bass", gain=0.32, rev=0.2)
     s.track("cel", "celesta", gain=1.7, rev=0.5, dly=0.18, pan=0.1)
     s.track("glk", "glock", gain=1.0, rev=0.6, pan=-0.3)
     s.track("harp", "harp", gain=1.6, rev=0.45, pan=-0.25)
@@ -1410,7 +1410,7 @@ PIECES = {
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or list(PIECES)
+    names = sys.argv[1:] or sorted(PIECES, key=lambda k: -PIECES[k]()[1] if not k.startswith("sting") else 0)
     os.makedirs(OUT, exist_ok=True)
     if len(names) == 1:
         piece(names[0])

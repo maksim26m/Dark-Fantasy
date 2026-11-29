@@ -1,0 +1,313 @@
+{
+	"npc": "ormund",
+	"nombre": "Ormund",
+	"voz": "ormund",
+	"entradas": [
+		{"condicion": "mision:despertar_al_sol>=10", "ir": "siete"},
+		{"condicion": "mision:despertar_al_sol>=8", "ir": "cinco"},
+		{"condicion": "mision:despertar_al_sol>=6", "ir": "tres"},
+		{"condicion": "mision:despertar_al_sol>=4", "ir": "una"},
+		{"condicion": "mision:despertar_al_sol>=3", "ir": "vuelta"},
+		{"condicion": "personaje:peregrino", "ir": "inicio_peregrino"},
+		{"condicion": "personaje:caballero", "ir": "inicio_caballero"},
+		{"condicion": "personaje:gnomo", "ir": "inicio_gnomo"},
+		{"condicion": "personaje:bruja", "ir": "inicio_bruja"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "¡Ah! Alguien de fuera. Pasa, pasa, cuidado con el gato. No hay gato. Pero cuidado. ¿Té? No hay té. Hay sopa de ayer, que es casi lo mismo.",
+			"opciones": [
+				{"texto": "¿Dónde estoy?", "ir": "presentacion"},
+				{"texto": "¿Quién eres?", "ir": "quien"}
+			]
+		},
+		"inicio_peregrino": {
+			"texto": "¡Ah! Un colega. Bastón, capa, cara de no haber dormido… Pasa, pasa. Cuidado con el gato. No hay gato, pero tú ya me entiendes: entre magos siempre hay un gato.",
+			"opciones": [
+				{"texto": "¿Dónde estoy?", "ir": "presentacion"},
+				{"texto": "¿Quién eres?", "ir": "quien"}
+			]
+		},
+		"inicio_caballero": {
+			"texto": "¡Huy! Una armadura que anda. Pasa, pasa, agáchate, que la puerta es de gnomo. ¿Eso de dentro es una vela? ¿No te pica? A mí me picaría muchísimo.",
+			"opciones": [
+				{"texto": "¿Dónde estoy?", "ir": "presentacion"},
+				{"texto": "¿Quién eres?", "ir": "quien"}
+			]
+		},
+		"inicio_gnomo": {
+			"texto": "¡Anda! ¡Si es un primito! Ven, siéntate, ¿quieres una galleta? Es de musgo. Aquí todas las galletas son de musgo, pero esta está más tostada.",
+			"opciones": [
+				{"texto": "¿Dónde estoy?", "ir": "presentacion"},
+				{"texto": "¿Quién eres?", "ir": "quien"}
+			]
+		},
+		"inicio_bruja": {
+			"texto": "¡Vaya! Una de escoba. Hacía mucho que no subía una bruja a mi torre. Deja la escoba en la puerta, que la mía se pone celosa. Bueno, la mía no es escoba. Es un cucharón. Pero se pone celosa igual.",
+			"opciones": [
+				{"texto": "¿Dónde estoy?", "ir": "presentacion"},
+				{"texto": "¿Quién eres?", "ir": "quien"}
+			]
+		},
+		"quien": {
+			"texto": "¿Yo? Ormund. Mago del caldero, de la torre-seta y de varias cosas más que ya no recuerdo. Vivo aquí desde que la torre era un champiñón. Recibo a los que caen. Les doy sopa. Les explico lo que puedo. Luego se van. Todos se van, que es lo suyo.",
+			"opciones": [
+				{"texto": "¿Y dónde estoy?", "ir": "presentacion"}
+			]
+		},
+		"presentacion": {
+			"texto": "Te lo diré clarito, porque a mí me lo dijeron muy enrevesado y tardé cuatrocientos años en entenderlo. Esto es Duermevela. Es el sueño de un Sol dormido. Todo lo que ves (el musgo, la luna y, me temo, yo mismo) lo está soñando él.",
+			"opciones": [
+				{"texto": "¿Un sol dormido?", "ir": "sol"},
+				{"texto": "¿Y cómo vuelvo a casa?", "ir": "brasas"}
+			]
+		},
+		"sol": {
+			"texto": "Lleva dormido muchísimo tiempo. Desde antes de que las setas fueran tan grandes. Casi desde antes que yo. Estaba muy cansado, ¿sabes? Hay cansancios que no se arreglan con una siesta.",
+			"opciones": [
+				{"texto": "¿Y cómo vuelvo a casa?", "ir": "brasas"}
+			]
+		},
+		"brasas": {
+			"texto": "Para volver a casa hay que despertar al Sol. Y para despertar al Sol hacen falta sus siete Brasas, que la Noche escondió. Una se cuece en la ciénaga, al oeste. Otra la llora el ojo del monte, al norte. Otra la guarda un caballero entre rosas, al noreste… Las otras cuatro me las sé, pero no me acuerdo. Florindo las sabe. En la taberna se oye todo.",
+			"opciones": [
+				{"texto": "¿Y cuando las tenga?", "ir": "castillo"}
+			]
+		},
+		"castillo": {
+			"texto": "Cuando tengas las siete, el Puente de Alba se encenderá hacia el Castillo de la Mano, al noroeste. Esa mano de piedra que sale del abismo, ¿la ves desde la ventana? Allí vive el Rey Insomne. No ha dormido jamás. Es un muchacho muy… bueno, muy grande.",
+			"opciones": [
+				{"texto": "Entendido.", "ir": "regalos"}
+			]
+		},
+		"regalos": {
+			"texto": "Toma. Este candil estaba en tu camino, así que supongo que es tuyo. Y esta caja de música también. Creo que es tuya, o lo será. Y una cosa más, que se me olvida siempre: enciende las velas. Todas las que encuentres. Las velas no te dejan perderte del todo.",
+			"opciones": [
+				{"texto": "Gracias, Ormund.", "ir": "consejo", "efecto": "mision:despertar_al_sol=2;dar:candil_caido:1;dar:caja_musica:1;receta:tonico_rocio;flag:ormund_conocido"}
+			]
+		},
+		"consejo": {
+			"texto": "Antes de irte, enciende la Vela de la Plaza. Y pásate por casa de Doña Remiendo, que te dará un mapa. Está en blanco, pero es muy honrado. Ah, y no hagas caso a los gnomos cuando te digan por dónde se va a los sitios. Bueno, hazles caso. Pero a la mitad.",
+			"opciones": [
+				{"texto": "¿Los gnomos mienten?", "ir": "mienten"},
+				{"texto": "Me voy a buscar las Brasas.", "ir": "fin", "efecto": "mision:despertar_al_sol=3"}
+			]
+		},
+		"mienten": {
+			"texto": "Mienten por cariño. O por vergüenza. Nunca por maldad. Si un gnomo te dice que el camino es corto, es que es largo pero bonito. Si te dice que no sabe, es que lo sabe y le da apuro. A los primos, eso sí, les dicen la verdad. Los del gorro rojo son de la familia.",
+			"opciones": [
+				{"texto": "Me voy a buscar las Brasas.", "ir": "fin", "efecto": "mision:despertar_al_sol=3"}
+			]
+		},
+		"vuelta": {
+			"texto": "¿Ya de vuelta? ¿Has encontrado alguna Brasa? No, ya veo que no. Se te notaría en las mejillas: las brasas dan colorcito.",
+			"opciones": [
+				{"texto": "Recuérdame dónde están.", "ir": "recordar"},
+				{"texto": "Otra cosa.", "ir": "menu"},
+				{"texto": "Me voy.", "ir": "fin"}
+			]
+		},
+		"recordar": {
+			"texto": "Una en la ciénaga, al oeste, donde el agua brilla y algo croa: sigue el Arroyo de Tinta hacia abajo. Otra en el ojo del monte, al norte; si te mira, no le sostengas la mirada. Otra entre los guanteletes de un caballero, al noreste, donde las rosas son negras. Las demás… Florindo. Florindo lo sabe.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"},
+				{"texto": "Me voy.", "ir": "fin"}
+			]
+		},
+		"menu": {
+			"texto": "¿Qué más? Pregunta, pregunta, que la sopa no se enfría. Bueno, se enfría. Pero despacio.",
+			"opciones": [
+				{"texto": "Enséñame algo de alquimia.", "ir": "alquimia"},
+				{"texto": "Háblame de la Luna.", "ir": "luna0", "condicion": "mision:despertar_al_sol<6"},
+				{"texto": "Háblame de la Luna.", "ir": "luna1", "condicion": "mision:despertar_al_sol>=6;mision:despertar_al_sol<8"},
+				{"texto": "Háblame de la Luna.", "ir": "luna2", "condicion": "mision:despertar_al_sol>=8"},
+				{"texto": "Háblame del Rey Insomne.", "ir": "rey0", "condicion": "mision:despertar_al_sol<8"},
+				{"texto": "Háblame del Rey Insomne.", "ir": "velas", "condicion": "mision:despertar_al_sol>=8"},
+				{"texto": "¿Qué son los Caídos?", "ir": "caidos", "condicion": "mision:despertar_al_sol>=4"},
+				{"texto": "Hablemos de magia, colega.", "ir": "magia_peregrino", "condicion": "personaje:peregrino"},
+				{"texto": "¿Qué tengo yo por dentro?", "ir": "caballero_dentro", "condicion": "personaje:caballero"},
+				{"texto": "¿De verdad soy un gnomo?", "ir": "gnomo_de_verdad", "condicion": "personaje:gnomo"},
+				{"texto": "¿Conoces a la Madre Ciénaga?", "ir": "bruja_madre", "condicion": "personaje:bruja"},
+				{"texto": "Nada más. Me voy.", "ir": "fin"}
+			]
+		},
+		"alquimia": {
+			"texto": "La alquimia es como la cocina, pero con más explosiones. Dos o tres ingredientes en el caldero y se remueve con ritmo, sin prisa, como quien mece una cuna. Si el ritmo es bueno, la poción sale mejor. Tú prueba. Lo peor que puede pasar es que te salga una rana. Lo segundo peor, que te salga una rana que habla.",
+			"opciones": [
+				{"texto": "¿Me das alguna pista?", "ir": "receta_pista"},
+				{"texto": "Yo llevo caldero propio.", "ir": "bruja_caldero", "condicion": "personaje:bruja"},
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"receta_pista": {
+			"texto": "Te diré una: lo que suena azul, envuelto en lo que crece al norte de las piedras. Eso cura. Lo demás está escrito en las páginas que la gente pierde por ahí. Y Abuela Rizo, en el Bosque Añil, cambia recetas por encargos. Es muy suya, pero muy buena.",
+			"opciones": [
+				{"texto": "¿Y alguna más difícil?", "ir": "receta_anil", "condicion": "mision:despertar_al_sol>=6;!flag:ormund_anil"},
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"receta_anil": {
+			"texto": "Ya que has vuelto con tantas brasas… Mira: un verde que alumbra y un azul que suena. Seta Fosfo y Campanilla Lunar. Sale del color del cielo diez minutos después de ponerse el sol. Lo inventé de memoria. No me preguntes de la memoria de quién.",
+			"opciones": [
+				{"texto": "Gracias.", "ir": "menu", "efecto": "receta:elixir_anil;flag:ormund_anil"}
+			]
+		},
+		"bruja_caldero": {
+			"texto": "¡Ya lo sé, ya lo sé! El de bolsillo. Qué envidia. Yo tuve uno, pero me lo comí. Era de pan. Eran otros tiempos. Tú cocina donde quieras, que a ti las pociones te salen más fuertes. Se te nota en las uñas.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"luna0": {
+			"texto": "La Luna sonríe mucho. Eso está bien. Casi siempre. Te mira, sí. A todos nos mira. Es como una abuela asomada a una ventana: no hace nada, pero no te pierde de vista.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"luna1": {
+			"texto": "Siéntate, que te tengo que decir una cosa que dije mal el primer día. Dije que la Noche escondió las brasas. No es verdad. Bueno, es verdad a la manera de los gnomos. Las brasas no las escondió nadie: las recogió alguien que lo quería mucho. Como se recoge el fuego por la noche, bajo la ceniza, para que no se apague y para que no despierte a nadie.",
+			"opciones": [
+				{"texto": "¿Quién las recogió?", "ir": "quien_recogio"},
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"quien_recogio": {
+			"texto": "Eso pregúntaselo a quien te mira desde arriba. Yo no digo nombres de noche. Es de mala educación. Hay santuarios lunares por todo el reino; si te acercas a uno con luna llena, a lo mejor te contesta.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"luna2": {
+			"texto": "La Luna es su hermana. Ya está, ya lo he dicho. Le cantó una nana para que se durmiera, porque él no había descansado nunca, ni un día. Lo quiere mucho. Y le da un poco de miedo la mañana, porque de día se queda pálida en una esquina del cielo y nadie la mira. No se lo tengas en cuenta. A todos nos da miedo algo.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"rey0": {
+			"texto": "El Rey Insomne vive en el castillo de la Mano y no ha dormido jamás. Ni una siesta. Ni una cabezadita en misa. Imagínate qué cara tendrá. Azul. Tiene la cara azul. Lo sé porque… bueno, porque lo sé.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"caidos": {
+			"texto": "Te voy a contar un secreto pequeño. Todo el que se duerme, allí fuera, pasa un instante por aquí. Un pie nada más. Por eso a todo el mundo le suena este sitio. Los que caen poquito se despiertan solos al rato, y los gnomos encontramos sus zapatillas en mitad del camino. Hay una caja llena en el ayuntamiento: gafas, calcetines, un botón de pijama…",
+			"opciones": [
+				{"texto": "¿Y por qué no me despierto yo?", "ir": "caidos2"},
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"caidos2": {
+			"texto": "Porque tú has caído mucho. Se te ve en los ojos. Para salir de tan hondo hace falta una mañana. Y aquí solo hay mañana si el Sol abre los ojos. Por eso las brasas, ¿entiendes? Por eso todo.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"magia_peregrino": {
+			"texto": "¡Por fin alguien con quien hablar de magia! Mira: la Luz de Luna aturde a las sombras porque las sombras son, en el fondo, vergüenza, y no hay nada que dé más vergüenza que una luz encima. La Ráfaga empuja zarzas, setas y alguna que otra idea. Úsala en los Jardines del Caballero: las zarzas de allí son muy pesadas, pero se apartan. Y lee las runas, colega. Tú sabes leerlas. Casi nadie sabe.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"caballero_dentro": {
+			"texto": "Una vela. Y polillas. Las polillas van a la luz, es lo suyo. Si te digo la verdad, creo que esa vela es lo único que es tuyo de verdad. Lo demás es prestado, como todo aquí. Cuídala. Bebe tónicos, que a ti te sientan muy bien. Y no te metas en charcos profundos… bueno, tú sí puedes. Tú caminas por el fondo. Qué envidia.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"gnomo_de_verdad": {
+			"texto": "Aquí sí. Fuera, no lo sé. Los sueños dan formas que encajan, primito, y tú encajas en el gorro. Y en las madrigueras: hay una red entera debajo de Musgovilla. Entra por la de detrás del pozo y saldrás donde menos te lo esperes. Bueno, saldrás en la huerta. Pero te sorprenderá igual.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"bruja_madre": {
+			"texto": "¿Que si la conozco? Me debe un cucharón desde hace trescientos años. Es buena gente. Muy mala, pero buena gente. Contigo será distinta: le gustan las brujas jóvenes. Le encanta reñirlas. Si te pone a cocinar, cocina. Si te pone a fregar, no friegues: eso es una prueba.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"una": {
+			"texto": "¡Mira qué mejillas! Alguna brasa traes, se te nota en el color. ¿Te ha mirado la Luna al cogerla? Sí, ¿verdad? Se ha abierto un ojo en el cielo. No pasa nada. Casi nunca pasa nada.",
+			"opciones": [
+				{"texto": "¿Qué son los Caídos?", "ir": "caidos"},
+				{"texto": "Otra cosa.", "ir": "menu"},
+				{"texto": "Me voy.", "ir": "fin"}
+			]
+		},
+		"tres": {
+			"texto": "Tres brasas, cuatro… Ya pesas más al subir la escalera; la oigo quejarse. Siéntate. Tengo que contarte una cosa que dije mal el primer día.",
+			"opciones": [
+				{"texto": "¿Qué dijiste mal?", "ir": "luna1"},
+				{"texto": "Enséñame otra receta.", "ir": "receta_anil", "condicion": "!flag:ormund_anil"},
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"cinco": {
+			"texto": "Siéntate, siéntate. No, ahí no, que está el gato. Ya sé que no hay gato. Siéntate igual. Te tengo que contar lo de las velas.",
+			"opciones": [
+				{"texto": "¿Qué pasa con las velas?", "ir": "velas"},
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"velas": {
+			"texto": "Hubo un niño, hace mucho, que no quería dormirse. Tenía miedo de la oscuridad, de caerse, de todo. Le enseñé a encender velas. Las Velas de Vigilia son idea suya, ¿sabes? Él no las quería para dormir. Las quería para no tener miedo.",
+			"opciones": [
+				{"texto": "Sigue.", "ir": "velas2"}
+			]
+		},
+		"velas2": {
+			"texto": "Cada vez que enciendes una, en un castillo, alguien levanta la cabeza. No te asustes. No es nada malo. Es que se acuerda.",
+			"opciones": [
+				{"texto": "¿Ese niño es el Rey?", "ir": "velas3"},
+				{"texto": "¿Qué te pasará a ti cuando despierte el Sol?", "ir": "destino"}
+			]
+		},
+		"velas3": {
+			"texto": "Yo no he dicho eso. Yo he dicho un niño. Los niños crecen. Algunos crecen mucho. Algunos se ponen azules.",
+			"opciones": [
+				{"texto": "¿Qué te pasará a ti cuando despierte el Sol?", "ir": "destino"},
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"destino": {
+			"texto": "¿A mí? Me apagaré, supongo. Como todo esto. No pasa nada. Llevo mucho tiempo sin sitio y ya me he acostumbrado. Los niños tienen que dormir en su cama. Lo demás ya lo arreglaremos.",
+			"opciones": [
+				{"texto": "No quiero que te apagues.", "ir": "destino2"},
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"destino2": {
+			"texto": "Ni yo. Pero mira: eso tiene que ser lo más bonito que me han dicho en doscientos años. Me lo apunto. Bueno, no me lo apunto. Me lo acuerdo. Hasta que se me olvide.",
+			"opciones": [
+				{"texto": "Otra cosa.", "ir": "menu"}
+			]
+		},
+		"siete": {
+			"texto": "Ya las tienes. Las siete. Las oigo crepitar desde aquí, como castañas en el bolsillo. El puente estará encendido.",
+			"opciones": [
+				{"texto": "¿Qué hago con el Rey?", "ir": "consejo_rey"},
+				{"texto": "Tengo notas de una canción.", "ir": "nana_ormund", "condicion": "notas>=1"},
+				{"texto": "Vengo a despedirme.", "ir": "despedida"}
+			]
+		},
+		"consejo_rey": {
+			"texto": "El Rey es un muchacho muy cansado. No le grites. Nadie le ha cantado nunca hasta el final. Lleva la caja de música que te di, y lo que hayas metido dentro. Y hazle caso a tu corazón, que es lo único que no se duerme nunca. Salvo el Rey. Y el corazón. Bueno, ya me entiendes.",
+			"opciones": [
+				{"texto": "Tengo notas de una canción.", "ir": "nana_ormund", "condicion": "notas>=1"},
+				{"texto": "Vengo a despedirme.", "ir": "despedida"}
+			]
+		},
+		"nana_ormund": {
+			"texto": "¿De esa canción? Tararéamela. … Ay. Ay, esa. Él me la tarareaba a medias cuando era pequeño y se quedaba esperando el final, con los ojos muy abiertos. Nunca supe cómo acababa. Si lo encuentras, no me lo cantes a mí. No es para mí.",
+			"opciones": [
+				{"texto": "Vengo a despedirme.", "ir": "despedida"}
+			]
+		},
+		"despedida": {
+			"texto": "No te despidas, que luego se me olvida y me cuesta. Mira: ve y haz lo que tengas que hacer. Y si alguna noche notas que te caes al dormirte, no tengas miedo. Será que te has asomado. Yo te diré hola desde aquí. O no, si ya no estoy. Pero lo intentaré.",
+			"opciones": [
+				{"texto": "Adiós, Ormund.", "ir": "fin", "efecto": "flag:despedida_ormund"}
+			]
+		}
+	}
+}
