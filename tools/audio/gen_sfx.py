@@ -122,11 +122,14 @@ def ui_cerrar(rng, v):
 
 @sfx("ui_error")
 def ui_error(rng, v):
-    a = lp(inst_marimba(m2f("B3"), 0.15, 0.7, rng, bright=0.2), 1600)
-    b = lp(inst_marimba(m2f("A3"), 0.15, 0.6, rng, bright=0.2), 1400)
-    p = paper(0.06, rng, 0.2, 0.3) * 0.3
-    y = mix((a, 0), (b, 0.11), (p, 0))
-    return room(y, 0.5, 0.15)
+    def tok(m, vel):
+        n = ns(0.3)
+        y = modal(m2f(m), [(1.0, 1.0, 0.16), (3.93, 0.12, 0.04), (9.2, 0.03, 0.015)], n, rng, attack=0.002)
+        y += noise_burst(n, 900, 1.2, 0.01, rng) * 0.15  # mazo de fieltro
+        return lp(y, 1800) * vel
+    p = paper(0.06, rng, 0.2, 0.3) * 0.2
+    y = mix((tok("B3", 1.0), 0), (tok("A3", 0.85), 0.12), (p, 0))
+    return room(y, 0.5, 0.12)
 
 
 # ============================================================================
@@ -521,6 +524,8 @@ def ronquido(rng, v):
     wh = gliss(1300 - 150 * v, 880, 0.75, rng, harm=0.05, breath=0.6) * 0.25
     n2 = ns(0.8)
     ex = bp(rng.standard_normal(n2), 900, 0.8) * env_points(n2, [(0, 0), (0.1, 1), (0.8, 0)]) * 0.2
+    nrm = lambda z: z / (np.max(np.abs(z)) + 1e-9)  # noqa: E731
+    sn, ex, wh = nrm(lp(sn, 2500)), nrm(ex) * 0.35, nrm(wh) * 0.22
     return room(lp(mix((sn, 0), (ex, 1.05), (wh, 1.05)), 4000), 0.5, 0.15)
 
 
@@ -710,10 +715,13 @@ def descubrir_lugar(rng, v):
 @sfx("puerta_crujido", 2)
 def puerta_crujido(rng, v):
     c = creak(1.2 + 0.3 * v, rng, 25 + 5 * v, 60, (220, 520, 1200), 0.6)
-    lt = noise_burst(ns(0.05), 2500, 1.5, 0.006, rng) * 0.4
+    c = c / (np.max(np.abs(c)) + 1e-9)
+    lt = noise_burst(ns(0.05), 2500, 1.5, 0.006, rng)
+    lt = lt / (np.max(np.abs(lt)) + 1e-9) * 0.25
     y = mix((lt, 0), (c, 0.05))
     if v == 1:
-        y = mix(y, (wood_knock(130, rng, 0.3, 0.4) * 0.6, 1.55))
+        k = wood_knock(130, rng, 0.3, 0.4)
+        y = mix(y, (k / (np.max(np.abs(k)) + 1e-9) * 0.5, 1.55))
     return room(y, 0.8, 0.2)
 
 
@@ -796,7 +804,8 @@ def mejora(rng, v):
 def ojo_parpadeo(rng, v):
     n = ns(0.8)
     t = tvec(n)
-    sub = np.sin(TAU * phase(48 * (1 + 0.3 * np.exp(-t / 0.08)), n)) * env_points(n, [(0, 0), (0.02, 1), (0.8, 0)])
+    ph = phase(48 * (1 + 0.3 * np.exp(-t / 0.08)), n)
+    sub = (np.sin(TAU * ph) + 0.3 * np.sin(2 * TAU * ph) + 0.1 * np.sin(3 * TAU * ph)) * env_points(n, [(0, 0), (0.02, 1), (0.8, 0)])
     wh = lp(rng.standard_normal(n), 220) * env_exp(n, 0.2, 0.01) * 0.5
     body = sub + wh
     pre = reverse_reverb(body, 1.6, 1.1)
@@ -851,6 +860,13 @@ for _i in range(7):
 
 # ============================================================================
 
+# duración máxima (s) de efectos que deben ser breves aunque su campanilla resuene
+MAXDUR = {"varita_chispa": 1.1, "destello": 1.3, "recoger_ingrediente": 1.6, "recoger_polvo_estrella": 1.4,
+          "doble_salto": 1.2, "baston_impacto": 0.9, "hechizo_chispa": 1.6, "enemigo_desvanecer": 2.0,
+          "seta_esporas": 1.8, "ui_mover": 0.4, "ui_pestana": 0.5, "ui_error": 0.6, "ui_volver": 1.0,
+          "ui_confirmar": 1.3, "ui_cerrar": 1.0}
+
+
 def render(name):
     fn, variants, loop = SFX[name]
     out = []
@@ -858,7 +874,10 @@ def render(name):
         rng = rng_for("sfx", name, v)
         y = fn(rng, v)
         if not loop:
-            y = trim(y, -50, -65, 0.03)
+            y = trim(y, -50, -58, 0.06)
+            if name in MAXDUR and len(y) > ns(MAXDUR[name]):
+                y = y[:ns(MAXDUR[name])]
+                y = y * np.concatenate([np.ones(len(y) - ns(0.4)), np.cos(np.linspace(0, np.pi / 2, ns(0.4))) ** 2])
         fname = f"{name}_{v + 1}.ogg" if variants > 1 else f"{name}.ogg"
         d = export_ogg(os.path.join(OUT, fname), y, channels=1)
         out.append((fname, d))

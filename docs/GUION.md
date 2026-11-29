@@ -756,7 +756,7 @@ Aparecen como avisos breves y en los santuarios lunares. Nunca más de una por m
 |---|---|
 | `flag:x` | Pone la flag a verdadero. |
 | `mision:id=n` | Pone la misión en la etapa n (si no existía, la empieza). |
-| `mision:id=hecha` | Termina la misión y entrega su recompensa. |
+| `mision:id=hecha` | Pone la misión en su última etapa (la entrada de cierre del diario), la termina y entrega su recompensa. |
 | `dar:item:n` / `quitar:item:n` | Da o quita objetos. |
 | `polvo:n` | Suma Polvo de Estrella (n negativo, resta). |
 | `receta:id` | Enseña la receta (el id es el de `recipes.json`, igual que el de la poción). |

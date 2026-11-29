@@ -197,15 +197,24 @@ TAU_ = 2 * math.pi
 # piezas comunes de receta
 # ---------------------------------------------------------------------------
 
+def moss_color(nb, P, moss_hex):
+    """Color de musgo afelpado: grumos, puntas claras y huecos oscuros (igual en piedra y musgo)."""
+    fuzz = nb.noise(P, 26.0, 10.0, 0.72)
+    clump = nb.noise(P, 3.5, 6.0, 0.6, 0.3)
+    c = nb.ramp(clump, [(0.3, shade(moss_hex, 0.55)), (0.55, moss_hex), (0.75, mixh(moss_hex, '#6E8F5A', 0.35))])
+    c = nb.mix(nb.rng(fuzz, 0.45, 0.75, 0.0, 0.55), c, shade(mixh(moss_hex, '#7FA070', 0.3), 1.15))
+    c = nb.mix(nb.rng(fuzz, 0.35, 0.2, 0.0, 0.6), c, shade(moss_hex, 0.4))
+    return c, fuzz
+
+
 def moss_layer(nb, col, P, amount, moss_hex, k_noise=0.35, scale=1.6):
     """Musgo donde la normal mira arriba (con borde ruidoso)."""
     if amount <= 0:
         return col, None
     n = nb.noise(P, scale, 5.0, 0.6)
     t = nb.m('ADD', nb.nz(), nb.m('MULTIPLY', nb.m('SUBTRACT', n, 0.5), k_noise * 2))
-    f = nb.rng(t, 1.0 - amount, 1.0 - amount + 0.18)
-    var = nb.noise(P, scale * 6, 6.0, 0.6)
-    mc = nb.mix(var, shade(moss_hex, 0.7), shade(moss_hex, 1.15))
+    f = nb.rng(t, 1.0 - amount, 1.0 - amount + 0.14)
+    mc, _ = moss_color(nb, P, moss_hex)
     return nb.mix(f, col, mc), f
 
 
@@ -259,20 +268,21 @@ def r_stone(nb, p):
     regradadas a piedra lunar; grietas, motas, musgo arriba y AO."""
     base = p['color']
     P = nb.geo('Position')
-    sc = p.get('scale', 0.45)                          # repeticiones por metro
+    sc = p.get('scale', 0.8)                           # repeticiones por metro
     Pm = nb.vmul(P, (sc, sc, sc))
     cliff = ph_img(nb, 'acantilado_albedo.jpg', Pm, proj='BOX', blend=0.35)
     lrock = ph_img(nb, 'roca_albedo.jpg', nb.vmul(P, (sc * 1.7, sc * 1.7, sc * 1.7)), proj='BOX', blend=0.35)
     cliffh = ph_img(nb, 'acantilado_height.jpg', Pm, non_color=True, proj='BOX', blend=0.35)
     d1 = lum(nb, cliff.outputs['Color'])
     d2 = lum(nb, lrock.outputs['Color'])
-    detail = nb.m('ADD', nb.m('MULTIPLY', d1, 0.6), nb.m('MULTIPLY', d2, 0.4))
+    fine = nb.noise(P, 30.0, 6.0, 0.7)
+    detail = nb.m('ADD', nb.m('ADD', nb.m('MULTIPLY', d1, 0.55), nb.m('MULTIPLY', d2, 0.3)), nb.m('MULTIPLY', fine, 0.15))
     edge = nb.vor(nb.vadd(P, nb.vmul(nb.node('ShaderNodeTexNoise', {'Vector': P, 'Scale': 1.5}).outputs['Color'], 0.25)),
                   p.get('cracks', 0.9), 'DISTANCE_TO_EDGE')
     crack = nb.rng(edge, 0.0, 0.03)
     blot = nb.noise(P, 1.2, 4.0, 0.55)
-    c = nb.ramp(nb.rng(detail, 0.08, 0.5), [(0.0, shade(base, 0.4)), (0.4, shade(base, 0.85)),
-                                           (0.75, base), (1.0, shade(base, 1.35))])
+    c = nb.ramp(nb.rng(detail, 0.12, 0.36, interp='LINEAR'), [(0.0, shade(base, 0.45)), (0.35, shade(base, 0.85)),
+                                                            (0.7, shade(base, 1.1)), (1.0, shade(base, 1.45))])
     c = nb.mix(nb.rng(blot, 0.35, 0.75, 0.0, 0.5), c, mixh(base, '#2C2A46', 0.55))
     # líquenes claros de la foto
     lichen = nb.rng(d2, 0.35, 0.55, 0.0, 0.5)
@@ -285,15 +295,10 @@ def r_stone(nb, p):
 
 
 def r_moss(nb, p):
-    base = p['color']
     P = nb.geo('Position')
-    v = nb.vor(P, 14.0, 'F1')
-    n = nb.noise(P, 6.0, 8.0, 0.7)
-    c = nb.ramp(n, [(0.3, shade(base, 0.6)), (0.6, base), (0.85, shade(base, 1.25))])
-    c = nb.mix(nb.rng(v, 0.1, 0.5, 0.25, 0.0), c, shade(base, 1.4))
+    c, fuzz = moss_color(nb, P, p.get('moss_hex', p['color']))
     c = ao_dirt(nb, c, 0.4, 0.5)
-    h = nb.m('ADD', nb.m('MULTIPLY', nb.m('SUBTRACT', 1.0, v), 0.5), nb.m('MULTIPLY', n, 0.5))
-    return c, h
+    return c, fuzz
 
 
 def r_foliage(nb, p):
@@ -493,8 +498,8 @@ def _principled(nt):
 def _setup_proc(m, img_c, img_n):
     nt = m.node_tree
     nb = NB(nt)
-    p = dict(json.loads(m.get('tex', '{}')))
-    p['color'] = m.get('base_hex', '#808080')
+    p = {'color': m.get('base_hex', '#808080')}
+    p.update(json.loads(m.get('tex', '{}')))
     c, h = RECIPES[recipe_of(m)](nb, p)
     b = _principled(nt)
     bump = nb.node('ShaderNodeBump', {'Strength': p.get('bump', 0.6), 'Distance': p.get('bump_d', 0.03), 'Height': h})
@@ -617,6 +622,13 @@ def bake_scene(name, res=1024, samples=6, margin=None, normal=True):
     scene.render.engine = 'CYCLES'
     scene.cycles.device = 'CPU'
     scene.cycles.samples = samples
+    scene.render.threads_mode = 'FIXED'
+    scene.render.threads = os.cpu_count() or 4
+    try:
+        scene.cycles.use_adaptive_sampling = False
+        scene.render.use_persistent_data = True
+    except Exception:
+        pass
     try:
         scene.cycles.use_denoising = False
     except Exception:

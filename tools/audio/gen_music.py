@@ -1378,7 +1378,7 @@ def piece(name):
     kw.setdefault("ir", hall())
     y = s.render(beats, loop=loop, verbose=os.environ.get("VERBOSE") == "1", **kw)
     if not loop:
-        y = trim(y, -70, -75, 0.3)
+        y = trim(y, -60, -60, 0.5)
     dur = export_ogg(os.path.join(OUT, name + ".ogg"), y)
     print(f"{name:22s} {dur:7.2f}s  ({time.time() - t0:.1f}s de cálculo)", flush=True)
     return name, dur

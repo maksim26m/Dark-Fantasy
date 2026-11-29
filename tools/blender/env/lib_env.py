@@ -869,7 +869,7 @@ def run(builders, out_dir):
     for id_ in ids:
         reset()
         CFG.clear()
-        CFG.update({'res': 1024, 'bake': True, 'samples': 4, 'normal': True})
+        CFG.update({'res': 1024, 'bake': True, 'samples': 3, 'normal': True})
         builders[id_]()
         bpy.context.view_layer.update()
         if CFG['bake'] and '--nobake' not in args:
@@ -883,3 +883,29 @@ def run(builders, out_dir):
         _save_stats(id_, vis, ncol, parts, dims)
         print('[env] %-22s tris=%6d  col=%d  size=%.2fx%.2fx%.2f  %s' %
               (id_, vis, ncol, dims.x, dims.y, dims.z, ' '.join('%s:%d' % kv for kv in parts.items())))
+
+
+# ---------------------------------------------------------------------------
+# Tarjetas (quads con UV propia para texturas con alfa)
+# ---------------------------------------------------------------------------
+
+def card(base, up, side, w, h, droop=0.0, segs=2, u0=0.0, u1=1.0):
+    """Tarjeta rectangular que nace en `base`, crece en dirección `up` (alto h) y se extiende
+    a lo ancho en `side` (ancho w). droop: cuánto cae la punta (m). UV de 0..1 (v a lo largo)."""
+    up = Vector(up).normalized()
+    side = Vector(side)
+    side = (side - up * side.dot(up)).normalized()
+    rows = []
+    for i in range(segs + 1):
+        t = i / segs
+        p = Vector(base) + up * h * t - Vector((0, 0, droop * t * t))
+        rows.append((p - side * w * 0.5, p + side * w * 0.5, t))
+    v, f, uv = [], [], []
+    for i, (a, b, t) in enumerate(rows):
+        v += [a, b]
+    for i in range(segs):
+        k = i * 2
+        f.append((k, k + 1, k + 3, k + 2))
+        t0, t1 = rows[i][2], rows[i + 1][2]
+        uv.append([(u0, t0), (u1, t0), (u1, t1), (u0, t1)])
+    return Geo(v, f, uv=uv)

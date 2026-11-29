@@ -406,8 +406,8 @@ def fire(n: int, rng, circular: bool = True) -> np.ndarray:
     rum = colored_noise(n, -6.0, rng, lo=40, hi=500)
     rum *= 0.7 + 0.3 * smooth_random(n, 3.0, rng, circular_len=cl)
     hiss = colored_noise(n, -2.0, rng, lo=1500, hi=7000) * 0.06 * (0.6 + 0.4 * smooth_random(n, 5, rng, circular_len=cl))
-    cr = crackle(n / SR, rng, density=28, fc=2600, pops=0.12, circular=circular)
-    return rum * 0.5 + hiss + cr * 1.6
+    cr = crackle(n / SR, rng, density=14, fc=2600, pops=0.18, circular=circular)
+    return rum * 0.12 + hiss * 0.6 + cr * 1.6
 
 
 def drip(rng, f: float = 1400, wet: bool = True) -> np.ndarray:
@@ -508,7 +508,8 @@ def babble(dur: float, rng, f0: float = 200, vt: str = "alto", rate: float = 8.0
                 y[g0:a] *= env_gap
         else:  # nasales y líquidas: pequeño murmullo grave
             L = ns(0.04)
-            seg = lp(voiced[a:a + L] if a + L <= n else np.zeros(L), 400) * 0.25
+            seg = lp(voiced[a:a + L] if a + L <= n else np.zeros(L), 350) * 0.06 * (1 - whisper)
+            seg *= np.sin(np.pi * np.linspace(0, 1, len(seg)))
             L = len(seg)
         e = min(a + L, n)
         y[a:e] += seg[:e - a]

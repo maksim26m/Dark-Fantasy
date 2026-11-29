@@ -1,0 +1,14 @@
+{
+	"tonico_rocio": {"resultado": "tonico_rocio", "cantidad": 2, "ingredientes": ["campanilla_lunar", "musgo_plateado"], "pista": "Lo que suena azul, envuelto en lo que crece al norte de las piedras. Tibio, y luego se enfría."},
+	"elixir_anil": {"resultado": "elixir_anil", "cantidad": 1, "ingredientes": ["seta_fosfo", "campanilla_lunar"], "pista": "Un verde que alumbra y un azul que suena: juntos dan el color de un cielo que aquí no ha visto nadie."},
+	"frasco_fuego": {"resultado": "frasco_fuego", "cantidad": 2, "ingredientes": ["seta_rubi", "polvo_polilla"], "pista": "Lo que late en el tocón, espolvoreado con lo que se le cae a quien busca la llama."},
+	"frasco_escarcha": {"resultado": "frasco_escarcha", "cantidad": 2, "ingredientes": ["lagrima_cienaga", "musgo_plateado"], "pista": "Una pena que no se seca, envuelta en la manta fría de las piedras. Se oirá nevar."},
+	"frasco_nana": {"resultado": "frasco_nana", "cantidad": 2, "ingredientes": ["campanilla_lunar", "polvo_polilla", "ala_mariposa"], "pista": "Una campana, un polvo y un ala: lo que suena bajito, lo que vuela de noche y lo que cae sin que nadie lo pierda."},
+	"frasco_menguante": {"resultado": "frasco_menguante", "cantidad": 2, "ingredientes": ["diente_duende", "ala_mariposa"], "pista": "Lo que muerde pequeño, con lo que no pesa nada. Lo que encoge tarda un rato en volver a crecer."},
+	"frasco_creciente": {"resultado": "frasco_creciente", "cantidad": 2, "ingredientes": ["seta_fosfo", "lagrima_cienaga"], "pista": "Riega la seta que brilla con una lágrima de la ciénaga. Lo que bebe pena, crece."},
+	"frasco_luz": {"resultado": "frasco_luz", "cantidad": 2, "ingredientes": ["petalo_estelar", "seta_fosfo"], "pista": "Lo que suelta la rosa cuando pasa una estrella, y la seta que alumbra las grutas. Una estrella pequeña, de bolsillo."},
+	"frasco_hedor": {"resultado": "frasco_hedor", "cantidad": 2, "ingredientes": ["diente_duende", "seta_rubi"], "pista": "Que el duende muerda la seta caliente. Lo que sale de ahí no lo quiere nadie, salvo los duendes."},
+	"frasco_rana": {"resultado": "frasco_rana", "cantidad": 2, "ingredientes": ["lagrima_cienaga", "hueso_cantor"], "pista": "Agua de la ciénaga y un hueso que canta. ¿Quién canta en la ciénaga? Pues eso."},
+	"te_del_ermitano": {"resultado": "te_del_ermitano", "cantidad": 1, "ingredientes": ["musgo_plateado", "campanilla_lunar", "seta_rubi"], "pista": "El tónico de siempre, con un latido de calor dentro. Se toma en silencio: si hablas, se enfría."},
+	"filtro_vigilia": {"resultado": "filtro_vigilia", "cantidad": 1, "ingredientes": ["hueso_cantor", "petalo_estelar", "seta_rubi"], "pista": "Lo que canta, lo que alumbra y lo que late: tres cosas que no dejan dormir. Una para cada ojo y otra para el que no tienes."}
+}

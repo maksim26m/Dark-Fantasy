@@ -29,6 +29,8 @@ proc_rock('stone.001', '#3d3f66', dark='#2a2b4a', light='#555983', scale=2.5, cr
           tiles=1.0, tile_size=(1.8, 0.9), moss='#2F6B5A', moss_amt=0.25, dirt='#141228')  # muros
 proc_rock('stone.002', '#2a2448', dark='#1c1834', light='#3d3466', scale=1.2, cracks=0.0,
           tiles=0.8, tile_size=(0.7, 0.45), dirt='#110e22', dirt_amt=0.4, rough=0.5)       # pizarra
+proc_rock('stone.004', '#6a6990', dark='#4a4a6c', light='#8a88ac', scale=2.0, cracks=0.9, strata=0.6,
+          dirt='#1a1630', dirt_amt=0.6)                                                     # unas de piedra
 proc_rock('stone.003', '#5c5f8c', dark='#44476e', light='#7376a2', scale=1.5, cracks=0.3,
           moss='#2F6B5A', moss_amt=0.3)                                                     # cornisas
 defmat('glow_red', '#ff3422', emit='#ff2a18', strength=5.0)
@@ -54,6 +56,7 @@ def hd(x, y, z):
 hm = MB()
 joints = []      # (pos, eje, dorsal, radio) para arrugas de nudillos
 phal = []        # (p0, p1, radio, up) para colisiones
+nails = []       # ((p0, d, up, L), radio) de la falange distal
 
 # antebrazo (algo inclinado) que entra bajo el suelo
 fa_pts = [V((0, 2, -14)), V((0, 1, 8)), V((0, -3, 28)), V((0, -8, 45)), V((0, -12, 56)), W]
@@ -129,12 +132,7 @@ def finger(K, f, up, lens, angles, r0, r1, splay, n=16, nail=True):
     hm.sphere(p - d * (r1 * 0.2), r1 * 1.02, 'stone', n=12, rings=8)
     hm.sphere(p - d * (r1 * 1.2) + u * (r1 * 0.25), r1 * 1.06, 'stone', n=12, rings=8)
     if nail:
-        p0, dd, uu, L = seg_frames[-1]
-        c = p0 + dd * (L * 0.62) - uu * (r1 * 0.80)
-        M = frame(c, dd.cross(uu), -uu)
-        hm.push(M)
-        hm.sphere((0, 0, 0), (r1 * 0.74, L * 0.44, r1 * 0.34), 'stone', n=10, rings=6)
-        hm.pop()
+        nails.append((seg_frames[-1], r1))
     return p
 
 
@@ -205,8 +203,8 @@ def rock(co, n):
         cosd = rad.normalized().dot(dor)
         wd = clamp(cosd) ** 1.5
         wp = clamp(-cosd) ** 2.0
-        d -= 0.6 * wd * (0.5 + 0.5 * math.cos(TAU * t / (r * 0.45))) * math.exp(-(t / (r * 0.8)) ** 2)
-        d -= 1.0 * wp * math.exp(-(t / (r * 0.14)) ** 2)
+        d -= 1.0 * wd * (0.5 + 0.5 * math.cos(TAU * t / (r * 0.42))) * math.exp(-(t / (r * 0.85)) ** 2)
+        d -= 1.3 * wp * math.exp(-(t / (r * 0.14)) ** 2)
     return d
 
 
@@ -242,7 +240,29 @@ for i in range(16):
     rk.pop()
 rocks = rk.build('rocks')
 assign(rocks, lambda c, n, cur: 'plant' if n.z > 0.6 else 'stone')
-mano = join([mano, rocks], 'mano')
+
+# unas de piedra, gruesas y con la punta rota (melladas)
+nm = MB()
+for (p0, dd, uu, L), r1 in nails:
+    side = dd.cross(uu)
+    dors = -uu
+    NA, NT_ = 9, 8
+    ends = [L * (1.02 + rnd.uniform(-0.22, 0.12)) for _ in range(NA + 1)]
+    rings_ = []
+    for it in range(NT_ + 1):
+        ring_o, ring_i = [], []
+        for ja in range(NA + 1):
+            th = math.radians(-58 + 116 * ja / NA)
+            t = lerp(L * 0.3, ends[ja], it / NT_)
+            rr = r1 * (1.0 - 0.15 * (t / L) ** 2)
+            dirv = dors * math.cos(th) + side * math.sin(th)
+            bulge = 0.55 * math.cos(th) * math.sin(PI * min(1.0, it / NT_ * 1.15))
+            ring_o.append(p0 + dd * t + dirv * (rr + 0.25 + bulge))
+            ring_i.append(p0 + dd * t + dirv * (rr * 0.72))
+        rings_.append(ring_o + list(reversed(ring_i)))
+    nm.loft(rings_, 'stone.004', smooth=False, cap0=True, cap1=True)
+unas = nm.build('unas', sharp=35)
+mano = join([mano, rocks, unas], 'mano')
 
 # ------------------------------------------------------------------ castillo
 print('castillo: base z=%.2f (palma %.2f..%.2f)' % (z_top, min(hits), max(hits)))
@@ -337,8 +357,13 @@ spires = [
 ]
 for i, (x, y, r, h, sh) in enumerate(spires):
     rows = [h * f for f in (0.35, 0.55, 0.75, 0.9) if h * f > 10]
+    rows = [h * f for f in (0.25, 0.4, 0.55, 0.7, 0.85, 0.95) if h * f > 7]
     round_tower(cm, (x, y, 1.2), r, h, W_, roof=R_, roof_h=sh, n=14, band=(T_, 1.2), win=G_,
-                win_size=(1.0, 2.2), win_rows=rows, win_per_row=3, taper=0.9, phase=i * 1.3)
+                win_size=(0.95, 2.1), win_rows=rows, win_per_row=4, taper=0.9, phase=i * 1.3)
+    # remate: aguja fina con bola
+    top = V((x, y, 1.2 + h + 1.2 + sh))
+    cm.frustum(top - V((0, 0, 0.5)), top + V((0, 0, 3.2)), 0.18, 0.05, 6, T_)
+    cm.sphere(top + V((0, 0, 1.4)), 0.35, T_, n=8, rings=5)
     # pequenas torrecillas voladas (bartizanas) en las dos mas altas
     if h >= 35:
         for a in (0.6, 3.6):
@@ -346,6 +371,68 @@ for i, (x, y, r, h, sh) in enumerate(spires):
             bc = V((x, y, 1.2 + h * 0.72)) + o * (r + 0.9)
             cm.lathe([(0.0, -2.0), (0.9, -0.2), (0.9, 2.4), (0.0, 2.45)], 8, W_, smooth=False, center=bc)
             cm.lathe(spire_prof(0.9, 5.5, 1.2, 2.4), 8, R_, center=bc)
+
+# --- detalle gotico ---------------------------------------------------------
+def pinnacle(mb, base, r, h, body=W_, roof=R_, rot=0.0):
+    mb.box(base + V((0, 0, h * 0.22)), (r * 2, r * 2, h * 0.44), body, rot=(0, 0, rot))
+    mb.lathe([(0.0, h * 0.44 - 0.01), (r * 1.25, h * 0.44), (r * 0.55, h * 0.62), (0.0, h)], 4, roof,
+             smooth=False, center=base, phase=PI / 4 + math.radians(rot))
+
+
+# contrafuertes con pinaculos a lo largo del gran salon
+for sx in (-1, 1):
+    for k in range(5):
+        y = HY - HL / 2 + 0.7 + k * 3.4
+        bx = HX + sx * (HWd / 2 + 0.6)
+        cm.box((bx, y, 1.2 + 6.5), (1.2, 1.0, 13.0), W_, taper=0.9)
+        pinnacle(cm, V((bx, y, 1.2 + 13.0)), 0.45, 5.5)
+# arbotantes del salon (arcos volantes simplificados)
+for sx in (-1, 1):
+    for k in range(1, 4):
+        y = HY - HL / 2 + 0.7 + k * 3.4
+        a0 = V((HX + sx * (HWd / 2 + 0.6), y, 1.2 + 11.5))
+        a1 = V((HX + sx * (HWd / 2 - 0.2), y, 1.2 + HH + 0.5))
+        cm.tube([a0, (a0 + a1) / 2 + V((sx * 0.6, 0, 0.6)), a1], [0.35, 0.3, 0.3], 6, W_)
+# rosetón en el hastial del salon
+rc = V((HX, HY - HL / 2 - 0.45, 1.2 + HH + 3.2))
+cm.push(frame(rc, (1, 0, 0), (0, -1, 0)))
+cm.lathe([(0.0, -0.3), (2.3, -0.3), (2.3, 0.3), (0.0, 0.3)], 16, T_, smooth=False)
+cm.lathe([(0.0, 0.25), (1.85, 0.25), (1.85, 0.45), (0.0, 0.45)], 16, G_, smooth=False)
+for k in range(8):
+    a = TAU * k / 8
+    cm.box((math.cos(a) * 0.95, math.sin(a) * 0.95, 0.5), (1.8, 0.16, 0.2), T_, rot=(0, 0, math.degrees(a)))
+cm.pop()
+# buhardillas con ventana en la aguja del torreon
+for face, (ox, oy) in enumerate(((0, -1), (1, 0), (0, 1), (-1, 0))):
+    o = V((ox, oy, 0))
+    bz = 1.2 + KH + 1.6 + 7.0
+    bc = V((KX, KY, bz)) + o * (KW * 0.62 * 0.78 - 0.2)
+    rot = math.degrees(math.atan2(oy, ox)) - 90
+    cm.box(bc + V((0, 0, 1.6)), (2.6, 2.6, 3.2), W_, rot=(0, 0, rot))
+    cm.push(cm.at(bc + V((0, 0, 3.2)), (0, 0, rot)))
+    cm.push(cm.at((0, 1.3, 0), (90, 0, 0)))
+    cm.prism([(-1.7, 0), (1.7, 0), (0, 2.6)], 0, 2.8, R_)
+    cm.pop()
+    cm.pop()
+    window(cm, bc + o * 1.32 + V((0, 0, 0.4)), o, 1.1, 2.3, G_)
+# pinaculos en las esquinas de la muralla sin torre y saeteras iluminadas
+for i in range(len(wallpoly)):
+    a, b = V(wallpoly[i] + (0,)), V(wallpoly[(i + 1) % len(wallpoly)] + (0,))
+    L = (b - a).length
+    out = V((b.y - a.y, -(b.x - a.x), 0)).normalized()
+    nwin = int(L / 3.2)
+    for k in range(nwin):
+        p = a.lerp(b, (k + 0.5) / nwin) + out * 1.12 + V((0, 0, 1.2 + 3.8))
+        if i == 1 and abs(p.x) < 4.5:
+            continue
+        window(cm, p, out, 0.55, 1.9, G_)
+# ventanas extra del torreon (fila alta y rasgadas)
+for face, (ox, oy) in enumerate(((0, -1), (1, 0), (0, 1), (-1, 0))):
+    o = V((ox, oy, 0))
+    side = V((-oy, ox, 0))
+    for k in (-1, 1):
+        p = V((KX, KY, 1.2 + 3.5)) + o * (KW / 2 + 0.02) + side * (k * 4.4)
+        window(cm, p, o, 0.8, 3.0, G_)
 
 # puente cubierto entre el torreon y la torre de la capilla
 cm.box((4.5, 5.0, 1.2 + 26), (7.5, 2.0, 2.6), W_, rot=(0, 0, 45))

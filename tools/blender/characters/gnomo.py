@@ -17,13 +17,13 @@ from lib_char import (U, Sub, Inter, Shell, Displace, Xform, Sphere, Ellipsoid, 
                       Torus, CappedCone, Cylinder, Tube, Custom, Inflate, Plane, sym, rot, fbm)
 
 ID = 'gnomo'
-CHEEKS = [(0.043, -0.062, 0.372, 0.03), (-0.043, -0.062, 0.372, 0.03), (0.0, -0.095, 0.385, 0.03)]
+CHEEKS = [(0.05, -0.075, 0.372, 0.034), (-0.05, -0.075, 0.372, 0.034), (0.0, -0.11, 0.385, 0.036)]
 
 
 def materials():
     M = {}
     M['hat'] = L.mat('cloth_alt', '#D7263D', rough=0.85, tex='felt', bump=0.5)
-    M['tunic'] = L.mat('cloth_main', '#2a4bd1', rough=0.75, tex='fabric', weave=260.0, var_scale=12.0)
+    M['tunic'] = L.mat('cloth_main', '#2a48c4', rough=0.75, tex='fabric', weave=260.0, var_scale=12.0)
     M['pants'] = L.mat('cloth_main.001', '#5b4632', rough=0.8, tex='fabric', weave=260.0, var_scale=12.0)
     M['skin'] = L.mat('skin', '#e9b497', rough=0.5, tex='skin', blush=CHEEKS, blush_color='#e0705f')
     M['hair'] = L.mat('hair', '#f1eee6', rough=0.65, tex='hair', strand_scale=160.0, bump=0.8)
@@ -44,12 +44,12 @@ ARM = np.array([math.sin(A40), 0.0, -math.cos(A40)])
 ELB = SH + ARM * 0.085
 WRI = ELB + ARM * 0.075
 TIP = WRI + ARM * 0.05
-J = dict(hips=(0, 0.0, 0.165), spine=(0, 0.0, 0.205), chest=(0, 0.0, 0.25), neck=(0, -0.005, 0.315),
-         head=(0, -0.005, 0.335), head_top=(0, 0.0, 0.43),
+J = dict(hips=(0, 0.0, 0.165), spine=(0, 0.0, 0.205), chest=(0, 0.0, 0.25), neck=(0, -0.005, 0.31),
+         head=(0, -0.006, 0.33), head_top=(0, -0.006, 0.45),
          shoulder_L=tuple(SH), elbow_L=tuple(ELB), wrist_L=tuple(WRI), hand_tip_L=tuple(TIP),
          hip_L=(0.04, 0.0, 0.155), knee_L=(0.043, -0.006, 0.09), ankle_L=(0.045, 0.0, 0.035), toe_L=(0.046, -0.07, 0.01))
-HAT_PTS = [(0, 0.012, 0.44), (0, 0.018, 0.505), (0, 0.028, 0.57), (0, 0.042, 0.635), (0, 0.062, 0.698)]
-BEARD_PTS = [(0, -0.07, 0.355), (0, -0.088, 0.29), (0, -0.082, 0.2)]
+HAT_PTS = [(0, 0.012, 0.45), (0, 0.019, 0.512), (0, 0.029, 0.575), (0, 0.042, 0.638), (0, 0.062, 0.698)]
+BEARD_PTS = [(0, -0.078, 0.355), (0, -0.096, 0.27), (0, -0.08, 0.17)]
 CORE = ['hips', 'spine', 'chest', 'neck', 'upper_arm.L', 'lower_arm.L', 'upper_arm.R', 'lower_arm.R',
         'upper_leg.L', 'upper_leg.R']
 SLING_AXIS = np.array([0.1, -0.25, 1.0]); SLING_AXIS /= np.linalg.norm(SLING_AXIS)
@@ -58,57 +58,57 @@ SLING_AXIS = np.array([0.1, -0.25, 1.0]); SLING_AXIS /= np.linalg.norm(SLING_AXI
 # ---------------------------------------------------------------------------
 # Piezas
 # ---------------------------------------------------------------------------
-HEAD_C = np.array([0, -0.005, 0.385])
+HEAD_C = np.array([0, -0.008, 0.392])
 HAT_CUT_N = np.array([0, 0.2, 1.0]) / np.linalg.norm([0, 0.2, 1.0])
-HAT_CUT_H = float(np.dot(HAT_CUT_N, [0, -0.08, 0.418]))
+HAT_CUT_H = float(np.dot(HAT_CUT_N, [0, -0.09, 0.437]))
+EYE_P = np.array([0.032, -0.0815, 0.405])
 
 
 def head_sdf():
-    skull = Ellipsoid(HEAD_C, (0.07, 0.068, 0.074))
-    jowls = Ellipsoid(HEAD_C + np.array([0, -0.02, -0.03]), (0.064, 0.055, 0.045))
-    nose = U(Sphere((0, -0.094, 0.384), 0.029), Ellipsoid((0, -0.075, 0.395), (0.016, 0.02, 0.02)), k=0.012)
-    cheeks = sym(Ellipsoid((0.042, -0.058, 0.372), (0.026, 0.02, 0.022)))
-    ears = sym(U(Ellipsoid((0.071, 0.0, 0.392), (0.012, 0.022, 0.028), rot(y=20, z=-15)),
-                 Sphere((0.078, 0.008, 0.412), 0.006), k=0.012))
+    skull = Ellipsoid(HEAD_C, (0.082, 0.079, 0.084))
+    jowls = Ellipsoid(HEAD_C + np.array([0, -0.022, -0.035]), (0.074, 0.062, 0.05))
+    nose = U(Sphere((0, -0.106, 0.384), 0.034), Ellipsoid((0, -0.086, 0.401), (0.018, 0.022, 0.022)), k=0.014)
+    cheeks = sym(Ellipsoid((0.05, -0.066, 0.373), (0.031, 0.024, 0.026)))
+    ears = sym(U(Ellipsoid((0.083, 0.0, 0.395), (0.013, 0.025, 0.031), rot(y=20, z=-15)),
+                 Sphere((0.09, 0.008, 0.417), 0.007), k=0.014))
     h = U(skull, jowls, k=0.03)
-    h = U(h, cheeks, k=0.015)
-    h = U(h, nose, k=0.008)
-    h = U(h, ears, k=0.01)
-    # cuencas de los ojos (los ojillos van aparte)
-    h = Sub(h, sym(Sphere((0.028, -0.071, 0.404), 0.0105)), 0.006)
+    h = U(h, cheeks, k=0.016)
+    h = U(h, nose, k=0.009)
+    h = U(h, ears, k=0.012)
+    h = Sub(h, sym(Sphere(EYE_P + np.array([0, 0.002, 0]), 0.012)), 0.006)
     return h
 
 
 def brows_sdf():
-    return sym(Tube([(0.012, -0.072, 0.418), (0.03, -0.073, 0.424), (0.05, -0.064, 0.421), (0.062, -0.05, 0.414)],
-                    [0.006, 0.009, 0.008, 0.003], k=0.004))
+    return sym(Tube([(0.013, -0.086, 0.42), (0.032, -0.086, 0.4245), (0.053, -0.076, 0.423), (0.068, -0.058, 0.416)],
+                    [0.006, 0.0095, 0.008, 0.003], k=0.004))
 
 
 def beard_sdf():
-    main = Tube([(0, -0.062, 0.37), (0, -0.082, 0.33), (0, -0.092, 0.28), (0, -0.088, 0.23), (0, -0.078, 0.19)],
-                [0.05, 0.062, 0.06, 0.045, 0.012], k=0.02)
-    main = Xform(main, np.diag([1.2, 0.72, 1]), (0, -0.08 * 0.28, 0))
-    sides = sym(Tube([(0.055, -0.03, 0.375), (0.06, -0.05, 0.33), (0.045, -0.07, 0.28)], [0.024, 0.03, 0.02], k=0.01))
-    stache = sym(Tube([(0.004, -0.098, 0.362), (0.03, -0.098, 0.356), (0.052, -0.085, 0.346), (0.064, -0.07, 0.334)],
-                      [0.013, 0.016, 0.012, 0.004], k=0.006))
-    side_hair = sym(U(Ellipsoid((0.066, 0.025, 0.4), (0.022, 0.045, 0.03)), Ellipsoid((0.04, 0.06, 0.4), (0.04, 0.025, 0.03)), k=0.02))
-    b = U(main, sides, k=0.02)
-    b = U(b, stache, side_hair, k=0.008)
-    # rizos esponjosos
+    main = Tube([(0, -0.074, 0.36), (0, -0.093, 0.315), (0, -0.098, 0.265), (0, -0.092, 0.222), (0, -0.083, 0.19),
+                 (0, -0.076, 0.168)], [0.05, 0.063, 0.06, 0.046, 0.024, 0.004], k=0.02)
+    main = Xform(main, np.diag([1.25, 0.7, 1]), (0, -0.088 * 0.3, 0))
+    sides = sym(Tube([(0.073, -0.022, 0.385), (0.075, -0.05, 0.34), (0.055, -0.08, 0.29)], [0.02, 0.028, 0.022], k=0.01))
+    stache = sym(Tube([(0.004, -0.11, 0.36), (0.03, -0.108, 0.353), (0.055, -0.094, 0.343), (0.07, -0.076, 0.33)],
+                      [0.013, 0.017, 0.013, 0.004], k=0.006))
+    back = Inter(Xform(Torus((0, 0, 0), 0.074, 0.024), np.diag([1, 1, 1.25]), (0, 0.006, 0.41)), Plane((0, -1, 0), 0.02))
+    b = U(main, sides, k=0.022)
+    b = U(b, stache, back, k=0.01)
     def fluff(P):
-        return -0.007 * (0.5 + 0.5 * fbm(P, 70.0, 2, 11)) + 0.003 * np.sin(P[:, 0] * 260 + P[:, 2] * 40)
+        locks = 0.5 + 0.5 * np.sin(P[:, 0] * 130 + np.sin(P[:, 2] * 45 + P[:, 0] * 30) * 2.2)
+        return 0.0035 * locks - 0.006 * (0.5 + 0.5 * fbm(P, 55.0, 3, 11))
     return Displace(b, fluff, 0.01)
 
 
 def hat_sdf():
-    cone = Tube([(0, 0.012, 0.42), (0, 0.016, 0.47), (0, 0.024, 0.54), (0, 0.036, 0.61), (0, 0.05, 0.665), (0, 0.064, 0.70)],
-                [0.084, 0.072, 0.054, 0.034, 0.016, 0.003], k=0.0)
+    cone = Tube([(0, 0.012, 0.425), (0, 0.016, 0.48), (0, 0.024, 0.545), (0, 0.034, 0.61), (0, 0.048, 0.66), (0, 0.062, 0.70)],
+                [0.094, 0.08, 0.058, 0.036, 0.017, 0.003], k=0.0)
     cone = Xform(cone, np.diag([1.0, 1.05, 1.0]))
     def wrinkle(P):
-        a = np.clip((P[:, 2] - 0.43) / 0.2, 0, 1) * np.clip((0.66 - P[:, 2]) / 0.1, 0, 1)
-        return 0.003 * a * np.sin(P[:, 2] * 95 + np.sin(np.arctan2(P[:, 1], P[:, 0]) * 2) * 2)
+        a = np.clip((P[:, 2] - 0.45) / 0.2, 0, 1) * np.clip((0.67 - P[:, 2]) / 0.1, 0, 1)
+        return 0.0035 * a * np.sin(P[:, 2] * 90 + np.sin(np.arctan2(P[:, 1], P[:, 0]) * 2) * 2)
     cone = Displace(cone, wrinkle, 0.004)
-    return Sub(cone, Plane(-HAT_CUT_N, -HAT_CUT_H), 0.004)
+    return Sub(cone, Plane(HAT_CUT_N, HAT_CUT_H), 0.004)
 
 
 def hat_rim_sdf():
@@ -268,7 +268,7 @@ def build_character(M):
 
     eyes = []
     for s, nm in ((1, 'eye.L'), (-1, 'eye.R')):
-        e = L.prim_sphere(nm, (s * 0.028, -0.071, 0.404), 0.0088, M['eye'], seg=12, rings=8, scale=(1, 0.8, 1.1))
+        e = L.prim_sphere(nm, (s * EYE_P[0], EYE_P[1], EYE_P[2]), 0.0098, M['eye'], seg=12, rings=8, scale=(1, 0.8, 1.1))
         L.parent_bone(e, arm, 'head')
         eyes.append(e)
 
@@ -309,7 +309,7 @@ def build_fp(M):
     L.HI_GROUP = None
     L.bake_group(objs, 'fp_' + ID, 'fp', size=1024)
     sl = build_sling(M, bake_ident='fp_tirachinas')
-    L.place(sl, s_grip, s_axis, up_hint=(0, -1, 0))
+    L.place(sl, s_grip, s_axis, up_hint=(0, 1, 0))
     objs.append(sl)
     return objs
 

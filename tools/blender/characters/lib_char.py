@@ -1378,6 +1378,13 @@ def run(ident, materials, build_character, weapons, build_fp, pose_fn=None, crop
         ws = w if isinstance(w, (list, tuple)) else [w]
         report(ws, fname)
         export_glb(os.path.join(OUT_WEAPONS, fname), ws)
+        if 'review' in args:
+            st = bake_static_copies(ws)
+            for o in st:
+                o.matrix_world = Matrix.Translation((0, 0, 1.0)) @ o.matrix_world
+            export_glb(os.path.join('/tmp/dv_chars_review', fname.replace('.glb', '_lift.glb')), st)
+            for o in st:
+                bpy.data.objects.remove(o)
     reset(); M = materials()
     fp = build_fp(M)
     report(fp, 'fp_' + ident)

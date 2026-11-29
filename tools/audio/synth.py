@@ -623,31 +623,44 @@ def trim(x: np.ndarray, thresh_db: float = -55.0, tail_db: float = -70.0,
 # ----------------------------------------------------------------------------
 
 def export_ogg(path: str, x: np.ndarray, peak_db: float = -1.0, quality: int = 5,
-               channels: int | None = None) -> float:
-    """Normaliza a peak_db y codifica a Ogg Vorbis con ffmpeg. Como Vorbis desplaza un
-    poco los picos, decodifica, mide y, si hace falta, reajusta y vuelve a codificar.
-    Devuelve la duración en segundos."""
+               channels: int | None = None, tries: int = 6) -> float:
+    """Normaliza a peak_db y codifica a Ogg Vorbis (-q:a 5) con ffmpeg.
+    Vorbis desplaza los picos de forma algo errática (sobre todo en transitorios cortos),
+    así que decodifica, mide y prueba varias ganancias; se queda con la que deja el pico
+    decodificado más cerca de peak_db sin pasarse. Devuelve la duración en segundos."""
+    import shutil
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     if channels == 1:
         x = mono(x)
     elif channels == 2:
         x = stereo(x)
     x = normalize(np.nan_to_num(x), peak_db)
-    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
-        tmp = tf.name
+    data = (x.T if x.ndim == 2 else x).astype(np.float32)
+    fd, tmp = tempfile.mkstemp(suffix=".wav")
+    os.close(fd)
+    best_path = path + ".best.ogg"
+    best = None
+    g = 0.0
     try:
-        for _ in range(3):
-            data = x.T if x.ndim == 2 else x
-            sf.write(tmp, data.astype(np.float32), SR, subtype="FLOAT")
+        for it in range(tries):
+            sf.write(tmp, data * np.float32(dbamp(g)), SR, subtype="FLOAT")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", tmp, "-c:a", "libvorbis",
                             "-q:a", str(quality), "-ar", str(SR), path], check=True)
             dec, _ = sf.read(path, always_2d=True)
             pk = 20 * np.log10(np.max(np.abs(dec)) + 1e-12)
-            if pk <= peak_db + 0.02:
+            err = pk - peak_db
+            score = abs(err) + (5.0 if err > 0.1 else 0.0)
+            if best is None or score < best[0]:
+                best = (score, g, pk)
+                shutil.copyfile(path, best_path)
+            if abs(err) <= 0.1:
                 break
-            x = x * dbamp(peak_db - pk - 0.03)
+            g -= err * (1.0 if it < 2 else 0.5)
+        shutil.move(best_path, path)
     finally:
         os.unlink(tmp)
+        if os.path.exists(best_path):
+            os.unlink(best_path)
     return x.shape[-1] / SR
 
 
@@ -994,14 +1007,14 @@ def inst_pizz(f, dur, vel=0.8, rng=None, t60=None, voices=2, bright=0.4):
     return hp(y, 60) * vel * (1.0 / voices)
 
 
-def inst_harp(f, dur, vel=0.8, rng=None, bright=0.5, t60=None):
+def inst_harp(f, dur, vel=0.8, rng=None, bright=0.4, t60=None):
     rng = rng or np.random.default_rng(0)
     t60 = t60 or float(np.clip(4.5 * (220.0 / f) ** 0.6, 0.8, 7.0))
     n = ns(min(t60, dur + 3.0) * 1.1 + 0.1)
     exc = pluck_exc(f, rng, bright, pos=0.12)
     y = karplus(f, n, t60, exc, 0.5)
     y = peak(y, 200, 2.0, 1.0)
-    y = lp(y, 6500)
+    y = lp(y, 5200)
     y = fade(y, 0.0008, 0.05)
     return hp(y, 50) * vel ** 1.2 * 1.1
 

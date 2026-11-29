@@ -148,7 +148,7 @@ class NB:
         n.inputs['To Min'].default_value = c; n.inputs['To Max'].default_value = d
         return n.outputs['Result']
 
-    def ao(self, dist, samples=16):
+    def ao(self, dist, samples=8):
         n = self.new('ShaderNodeAmbientOcclusion', samples=samples, only_local=False)
         n.inputs['Distance'].default_value = dist
         return n.outputs['AO']
@@ -247,9 +247,9 @@ def r_glitter(nb, c, t, s):
         moon = nb.math('MULTIPLY', nb.mrange(d3, 0.2, 0.16), nb.mrange(d4, 0.17, 0.21))
         col = nb.mix(col, t.get('moon_col', '#d8e0ff'), moon)
         big = nb.math('ADD', big, moon)
-    weave = nb.wave(v, 300.0, 'BANDS', 'Z')
-    h = nb.math('ADD', nb.math('MULTIPLY', big, 0.8), nb.math('MULTIPLY', weave, 0.25))
-    return col, h, 0.45
+    weave = nb.noise(v, 160.0, 2)
+    h = nb.math('ADD', nb.math('MULTIPLY', big, 0.8), nb.math('MULTIPLY', weave, 0.15))
+    return col, h, 0.4
 
 
 def r_leather(nb, c, t, s):
@@ -308,8 +308,11 @@ def r_wood(nb, c, t, s):
 
 def r_hair(nb, c, t, s):
     v = nb.vec(1.0 / s)
-    st = nb.wave(v, t.get('strand', 70.0), 'BANDS', t.get('dir', 'X'), 'SIN', dist=4.0, detail=3)
-    col = nb.ramp(st, [(0.0, shade(c, 0.72)), (0.55, c), (1.0, shade(c, 1.12))])
+    if t.get('dir', 'Z') == 'Z':   # mechones verticales vistos desde cualquier lado
+        st = nb.wave(v, t.get('strand', 70.0), 'RINGS', 'Z', 'SIN', dist=t.get('dist', 1.5), detail=2)
+    else:
+        st = nb.wave(v, t.get('strand', 70.0), 'BANDS', t.get('dir', 'X'), 'SIN', dist=t.get('dist', 1.5), detail=2)
+    col = nb.ramp(st, [(0.0, shade(c, 0.82)), (0.55, c), (1.0, shade(c, 1.08))])
     n = nb.noise(v, 3.0, 3)
     col = nb.mix(col, shade(c, 0.85, '#a08060', 0.15), nb.math('MULTIPLY', nb.mrange(n, 0.5, 0.7), 0.5))
     return col, st, 0.55

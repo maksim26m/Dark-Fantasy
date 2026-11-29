@@ -50,6 +50,14 @@ Documentos (la fuente de verdad):
 7. **Verificación:** compila por línea de comandos (UnrealBuildTool / `Build.bat`), construye niveles con `UnrealEditor-Cmd.exe <uproject> -run=pythonscript -script=<script>`, lanza el juego con `-game` y saca capturas (`HighResShot`, Movie Render Queue). **Mira siempre las capturas antes de dar algo por bueno.**
 8. **Empaquetado:** `RunUAT BuildCookRun` para generar el .exe de Windows.
 
+## ⚠️ Modelos 3D: RECHAZADOS por el usuario
+Los modelos de `assets/models/` (hechos por script en Blender) **NO se parecen a sus referencias**: tienen un aspecto de dibujos animados. Úsalos solo como provisionales o para medidas, nunca como finales. Hay que rehacerlos en la sesión de Unreal con el aspecto de las referencias:
+- un CGI de fantasía rico y casi pictórico, con texturas detalladas;
+- iluminación nocturna azul-violeta, brillos y materiales con profundidad;
+- criaturas de proporciones creíbles, no de juguete.
+
+Antes de producir en serie, enséñale al usuario una prueba de un solo modelo y espera su aprobación.
+
 ## Pipeline de assets (independiente del motor)
 - **Modelos:** scripts de Blender 5.3 en `tools/blender/{characters,creatures,env,landmarks}/` exportan .glb a `assets/models/`. Las previews están en `tools/blender/previews/`. El visor es `tools/preview/preview.sh` (Godot, para revisar con luz lunar).
 - **Audio:** síntesis en Python (`tools/audio/`), que exporta .ogg a `assets/audio/{music,amb,sfx,voice}`.

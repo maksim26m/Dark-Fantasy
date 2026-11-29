@@ -1,14 +1,14 @@
 {
- "muestras": 2049,
- "metros_por_muestra": 3.96875,
+ "muestras": 8129,
+ "metros_por_muestra": 1.0,
  "extension_m": 8128.0,
  "origen_centro": true,
- "altura_min_m": -351.5215148925781,
- "altura_max_m": 839.3895874023438,
+ "altura_min_m": -351.5852966308594,
+ "altura_max_m": 840.2337646484375,
  "unreal": {
   "escala_xy": 100.0,
-  "escala_z": 232.59982466697693,
-  "z_location_cm": 24393.40362548828,
+  "escala_z": 232.77716040611267,
+  "z_location_cm": 24432.423400878906,
   "nota": "Importar height_8129.png como Landscape 8129x8129; Location Z = z_location_cm; Scale = (100,100,escala_z)"
  },
  "nivel_nubes_m": -180.0,

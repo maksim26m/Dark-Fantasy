@@ -365,10 +365,10 @@ def build_character(M):
         P['cuff_' + sd] = L.part('cuff_' + sd, cuff, 0.004, M['edge'], target=220)
         wr = WRI * np.array([s, 1, 1]); a = ARM * np.array([s, 1, 1])
         if sd == 'R':
-            hs, grip, _ = L.grip_hand(wr, a, -SWORD_AXIS, 0.23, fat=1.35, bend=0.6)
+            hs, grip, _ = L.grip_hand(wr, a, SWORD_AXIS, 0.23, fat=1.25, bend=0.6, k=0.007)
             P['grip_R'] = grip
         else:
-            hs, grip, _ = L.grip_hand(wr, a, (0, -1, 0.15), 0.23, fat=1.35, bend=0.4)
+            hs, grip, _ = L.grip_hand(wr, a, (0, -1, 0.15), 0.23, fat=1.25, bend=0.4, k=0.007)
             P['grip_L'] = grip
         P['gaunt_' + sd] = L.part('gaunt_' + sd, hs, 0.0045, M['armor'], target=600)
         cu, po, gr, sb = leg_plates(sd)
@@ -452,10 +452,10 @@ def build_fp(M):
                    CappedCone(wrist - a * 0.02, wrist + a * 0.08, 0.08, 0.12), 0.005)
         if sd == 'R':
             axis = np.array([0.05, 0.75, 0.66]); axis /= np.linalg.norm(axis)
-            hs, grip, _ = L.grip_hand(wrist, a, axis, 0.24, fat=1.35, bend=0.7)
+            hs, grip, _ = L.grip_hand(wrist, a, axis, 0.24, fat=1.22, bend=0.7, k=0.006)
             sw_grip, sw_axis = grip, axis
         else:
-            hs, grip, _ = L.grip_hand(wrist, a, (0.2, 0.1, 1.0), 0.24, fat=1.35, bend=0.5)
+            hs, grip, _ = L.grip_hand(wrist, a, (0.2, 0.1, 1.0), 0.24, fat=1.22, bend=0.5, k=0.006)
             sh_grip = grip
         o1 = L.part('vamb_' + sd, vamb, 0.005, M['armor'], target=300)
         o2 = L.part('cuff_' + sd, U(cuff, cop), 0.004, M['edge'], target=500)

@@ -8,12 +8,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib_env import *
 
 
+# Misma receta en 'stone' y 'plant': el borde del musgo lo dibuja la textura (ruidoso), no las caras.
+ROCK_TEX = {'moss': 0.7, 'moss_hex': '#28473F'}
+
+
 def M_stone():
-    return mat('stone', '#464A6E', rough=0.88)
+    return mat('stone', '#4A4E72', rough=0.88, tex=ROCK_TEX)
 
 
 def M_moss():
-    return mat('plant', '#285A4C', rough=0.9, recipe='moss')
+    return mat('plant', '#2A4A40', rough=0.9, recipe='stone', tex=dict(ROCK_TEX, color='#4A4E72'))
 
 
 def rock(size, seed, subdiv=3, cuts=8, amp=0.2, freq=1.1, sink=0.12, moss=0.36, moss_noise=0.22,
@@ -39,14 +43,15 @@ def rock(size, seed, subdiv=3, cuts=8, amp=0.2, freq=1.1, sink=0.12, moss=0.36, 
     ms, mm = M_stone(), M_moss()
     if moss is not None:
         paint(g, ms, mm, lambda c, n: n.z + moss_noise * n3(c, seed, 1.0 / max(size)) > moss and c.z > size[2] * 0.25)
-        bulge(g, mm, 0.025 * max(size))
+        bulge(g, mm, 0.008 * max(size))
     else:
         g.fm = [ms] * len(g.f)
     return g
 
 
-def finish(name, parts, sharp=34):
+def finish(name, parts, sharp=34, res=512):
     """parts: [(geo, matriz)] -> objeto visible + un casco convexo -colonly por pieza grande."""
+    CFG['res'] = res
     mb = MB()
     for k, (g, xf) in enumerate(parts):
         mb.add(g, None, xf)
@@ -90,7 +95,7 @@ def build_grande_a():   # peñasco ancho con repisas
         (rock((3.4, 2.6, 2.4), 21, subdiv=4, cuts=16, amp=0.16, moss=0.32, terrace=0.025), Mx(rot=(0, 0, 15))),
         (rock((1.3, 1.1, 1.0), 22, subdiv=3, cuts=8), Mx((2.9, -1.6, 0), (0, 0, 35))),
         (rock((0.7, 0.6, 0.5), 23, subdiv=3, cuts=6), Mx((-2.6, -1.9, 0), (0, 0, 70))),
-    ])
+    ], res=1024)
 
 
 def build_grande_b():   # peñasco alto, aguja estratificada
@@ -99,7 +104,7 @@ def build_grande_b():   # peñasco alto, aguja estratificada
               depth=(0.04, 0.18)), Mx(rot=(5, -6, 0))),
         (rock((1.4, 1.2, 1.5), 32, subdiv=3, cuts=9), Mx((1.8, 1.0, 0), (0, 0, 20))),
         (rock((0.8, 0.7, 0.6), 33, subdiv=3, cuts=7), Mx((-1.6, -1.2, 0), (0, 0, 60))),
-    ])
+    ], res=1024)
 
 
 run({'roca_a': build_a, 'roca_b': build_b, 'roca_c': build_c, 'roca_d': build_d, 'roca_e': build_e,

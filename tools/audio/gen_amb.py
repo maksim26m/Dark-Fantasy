@@ -98,7 +98,7 @@ def amb_bosque():
                 t += r.uniform(2, 5)
     # búho lejano
     for t in a.times(20, 0.3):
-        a.ev(lp(owl_call(r, r.uniform(340, 400)), 1400), t, r.uniform(-0.8, 0.8), 0.28, 0.8)
+        a.ev(lp(owl_call(r, r.uniform(340, 400)), 1400), t, r.uniform(-0.8, 0.8), 0.1, 0.9)
     # hojas
     for t in a.times(9, 0.6):
         a.ev(grains(r.uniform(0.5, 1.2), 60, r, 3000, 0.5, (0.001, 0.004)), t, r.uniform(-1, 1), 0.05, 0.3)
@@ -115,7 +115,7 @@ def amb_cienaga():
     n = a.n
     ins = band_noise(n, 3800, 0.6, r) * (0.5 + 0.5 * np.sin(TAU * 41.0 * tvec(n))) ** 2
     ins *= 0.6 + 0.4 * smooth_random(n, 0.08, r, circular_len=n)
-    a.bed(np.stack([ins, np.roll(ins, ns(0.37))]), 0.035, 0.3)
+    a.bed(np.stack([ins, np.roll(ins, ns(0.37))]), 0.018, 0.3)
     # ranas: individuos que croan en rachas
     for k in range(6):
         fc = r.uniform(380, 950)
@@ -164,7 +164,7 @@ def amb_monte():
 def amb_jardines():
     a = Amb("amb_jardines", 80.0)
     r = a.rng
-    a.bed2(lambda g: wind(a.n, g, base=1100, spread=1.0, gust_rate=0.07, whistle=0.35, q=1.0), 0.18, 0.3)
+    a.bed2(lambda g: wind(a.n, g, base=800, spread=0.9, gust_rate=0.07, whistle=0.3, q=1.0), 0.1, 0.3)
     a.bed2(lambda g: lp(wind(a.n, g, base=450, spread=0.6, gust_rate=0.05, whistle=0.0), 2000), 0.12, 0.2)
     for t in a.times(6, 0.6):
         a.ev(grains(r.uniform(0.6, 1.4), 90, r, 3500, 0.5, (0.001, 0.004)), t, r.uniform(-1, 1), 0.04, 0.3)
@@ -174,7 +174,7 @@ def amb_jardines():
         tt = np.linspace(0, 1, n)
         f = r.uniform(1800, 2800) * cents(60 * np.sin(np.pi * tt))
         wh = sweep(colored_noise(n, 0, r), "bp", f, 40) * np.sin(np.pi * tt) ** 2
-        a.ev(wh, t, r.uniform(-1, 1), 0.25, 0.5)
+        a.ev(wh, t, r.uniform(-1, 1), 0.2, 0.5)
     # una caja de música lejanísima toca la Nana Perdida
     beat = 60 / NANA_BPM
     for t0 in (12.0, 52.0):
@@ -183,7 +183,7 @@ def amb_jardines():
             s = lp(inst_musicbox(float(mtof(m)) * cents(r.uniform(-12, 12)), 0.5, 0.6, r), 2500)
             a.ev(s, tt, -0.55, 0.05, 1.0)
             tt += d * beat * 1.08
-    return a.render(3.2, target_rms=-25)
+    return a.render(3.2, target_rms=-25, lpf=8000)
 
 
 def amb_cementerio():
@@ -208,7 +208,7 @@ def amb_aldea():
     a = Amb("amb_aldea", 80.0)
     r = a.rng
     fi = fire(a.n, r)
-    a.bed(pan_stereo(fi, -0.35), 0.35, 0.15)
+    a.bed(pan_stereo(fi, -0.35), 0.3, 0.15)
     a.bed2(lambda g: lp(wind(a.n, g, base=500, spread=0.6, gust_rate=0.05, whistle=0.0), 2500), 0.07, 0.2)
     # campanillas de viento (pentatónica de re)
     for t in a.times(5, 0.7):
@@ -217,7 +217,7 @@ def amb_aldea():
             m = scale_note(int(r.integers(0, 10)), 5)
             T = r.uniform(1.5, 3.0)
             s = modal(float(mtof(m)), [(1, 1, T), (2.76, 0.25, T * 0.4), (5.4, 0.08, T * 0.15)], ns(T * 1.2), r)
-            a.ev(lp(s, 7000), t + j * r.uniform(0.08, 0.3), r.uniform(0.3, 0.8), 0.06, 0.4)
+            a.ev(lp(s, 7000), t + j * r.uniform(0.08, 0.3), r.uniform(0.3, 0.8), 0.1, 0.4)
     # murmullo lejano de la taberna
     names = [("gnomo", 360, "soprano", 1.25, 11), ("gnomo", 330, "soprano", 1.2, 10),
              ("gnomo", 300, "alto", 1.15, 9), ("viejo", 150, "tenor", 1.0, 7), ("vieja", 230, "alto", 1.05, 8)]
@@ -225,10 +225,10 @@ def amb_aldea():
         _, f0, vt, sh, rate = names[int(r.integers(len(names)))]
         b = babble(r.uniform(0.8, 2.2), r, f0 * r.uniform(0.9, 1.1), vt, rate=rate, shift=sh,
                    prange=0.4, contour=["statement", "question", "excited"][int(r.integers(3))])
-        a.ev(lp(b, 1300), t, r.uniform(-0.9, 0.1), 0.035, 0.6)
+        a.ev(lp(b, 1300), t, r.uniform(-0.9, 0.1), 0.06, 0.6)
     for t in a.times(25, 0.4):
         g = giggle(r, r.uniform(400, 520), 4, "alto", 1.15, 0.12, 0.07)
-        a.ev(lp(g, 1400), t, r.uniform(-0.9, -0.2), 0.04, 0.7)
+        a.ev(lp(g, 1400), t, r.uniform(-0.9, -0.2), 0.06, 0.7)
     return a.render(1.8, target_rms=-23)
 
 

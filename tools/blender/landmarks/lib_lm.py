@@ -964,7 +964,7 @@ class NodeKit:
         return self.out(sp, 'Z')
 
     def ao(self, dist):
-        a = self.n('ShaderNodeAmbientOcclusion', {'Distance': dist}, samples=6)
+        a = self.n('ShaderNodeAmbientOcclusion', {'Distance': dist}, samples=4)
         return self.out(a, 'AO')
 
     def finish(self, color, height=None, bump=0.5, bump_dist=0.05):
@@ -1025,10 +1025,10 @@ def proc_rock(name, base, dark=None, light=None, scale=1.0, cracks=1.0, strata=0
         nz = k.normal_z()
         mm = k.maprange(nz, 0.85 - moss_amt * 0.6, 1.0 - moss_amt * 0.45)
         mn = k.maprange(k.noise(v, 0.7, 5, 0.6), 0.62 - moss_amt * 0.3, 0.7 - moss_amt * 0.3)
-        mask = k.math('MULTIPLY', mm, mn)
+        mmask = k.math('MULTIPLY', mm, mn)
         mcol = k.ramp(k.noise(v, 3.0, 4), [(0.3, moss), (0.75, _shade(moss, 1.45))])
-        c = k.mix(mask, c, mcol)
-        height = k.math('ADD', height, k.math('MULTIPLY', mask, 0.4))
+        c = k.mix(mmask, c, mcol)
+        height = k.math('ADD', height, k.math('MULTIPLY', mmask, 0.4))
     if craters > 0:
         # crateres pintados: discos algo mas oscuros con borde claro
         cd = k.voronoi(v, 1.3, feature='F1', rnd=1.0)
@@ -1114,7 +1114,7 @@ def uv_unwrap(obj, angle=60.0, margin=0.004):
     bpy.ops.object.mode_set(mode='OBJECT')
 
 
-def bake_object(obj, size=1024, normal=True, samples=6, margin=8, angle=60.0):
+def bake_object(obj, size=1024, normal=True, samples=4, margin=8, angle=60.0):
     """Desenvuelve UVs (smart project) y hornea color base (+normal) de los materiales
     procedurales del objeto en un atlas propio, incrustado despues en el glb."""
     if os.environ.get('LM_NOBAKE'):

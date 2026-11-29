@@ -1,0 +1,11 @@
+=== torre_seta_ormund.glb ===
+  plataforma-colonly           tris=    96  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(13.30 x 13.30 x 2.65)
+  runes                        tris=   660  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(11.10 x 11.10 x 0.00)
+  torre                        tris= 10215  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(22.59 x 31.04 x 28.43)
+  torre_balcon_sombrero-colonly tris=   124  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(21.20 x 21.20 x 10.35)
+  torre_escalera-colonly       tris=   336  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(11.09 x 10.57 x 15.00)
+  torre_pie-colonly            tris=   428  pivote(blender)=(0.00, 0.00, 0.00) godot=(0.0, 0.0, -0.0)  dims=(10.78 x 10.86 x 19.14)
+  TOTAL visibles: 10875 tris (presupuesto 40000)  bbox min=(-11.1, -19.9, -1.2) max=(11.5, 11.2, 27.3)
+  Fuego azul del caldero: (0.00, -13.20, 2.05) Blender = Godot (0.0, 2.05, 13.2).
+  Humo de la chimenea: (3.51, 6.19, 27.27) Blender = Godot (3.509, 27.275, -6.193).
+  Centro del circulo ritual: (0.00, -13.20, 0.48); radio exterior de runas 5.55 m.

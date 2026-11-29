@@ -703,7 +703,7 @@ class Part:
     def eval_points(self, P):
         P = np.asarray(P, np.float64)
         N = len(P)
-        d = np.full(N, BIG); m = np.zeros(N, np.int32)
+        d = np.full(N, BIG); m = np.full(N, self._first_mat(), np.int32)
         for op in self.ops:
             pr = op.prim; k = op.k
             marg = 1.5 * k + 1e-4
@@ -727,6 +727,12 @@ class Part:
             elif op.mode == 'paint':
                 m[i] = np.where(dp < 0, op.mat, m[i])
         return d, m
+
+    def _first_mat(self):
+        for op in self.ops:
+            if op.mode == 'add':
+                return op.mat
+        return 0
 
     def dist_grad(self, P, eps):
         d, _ = self.eval_points(P)
@@ -752,7 +758,7 @@ class Part:
         n = np.ceil((hi - lo) / h).astype(int) + 1
         log(f'  {self.name}: grid {n.tolist()} ({np.prod(n)/1e6:.1f} M) voxel {h*1000:.1f} mm, {len(self.ops)} ops')
         F = np.full(tuple(n), BIG, np.float32)
-        M = np.zeros(tuple(n), np.int16)
+        M = np.full(tuple(n), self._first_mat(), np.int16)
         axes = [lo[a] + np.arange(n[a]) * h for a in range(3)]
         for op in self.ops:
             pr = op.prim; k = op.k
@@ -1001,6 +1007,22 @@ def part_weights(part, V, skel, names, default_blend):
         oh = np.zeros(len(names)); oh[names.index(bone)] = 1
         W = W * (1 - f[:, None]) + f[:, None] * oh[None, :]
     return W
+
+
+def skirt_weights(z_top, z_knee, side_w=0.1, low_amt=0.6, base='hips', legs=('upper_leg', 'lower_leg')):
+    """Pesos para tunicas/faldones largos sobre las piernas: arriba 'hips', abajo se reparte entre las
+    piernas segun el lado (X) y la altura. Devuelve una funcion para usar como bones=... en Part.add."""
+    def f(V):
+        z = V[:, 2]; x = V[:, 0]
+        legw = _sstep((z_top - z) / max(z_top - z_knee, 1e-6))
+        Lw = _sstep(x / side_w * 0.5 + 0.5)
+        low = _sstep((z_knee - z) / max(z_knee * 0.8, 1e-6)) * low_amt
+        out = {base: 1 - legw}
+        for nm, sw in (('L', Lw), ('R', 1 - Lw)):
+            out[f'{legs[0]}.{nm}'] = legw * sw * (1 - low)
+            out[f'{legs[1]}.{nm}'] = legw * sw * low
+        return out
+    return f
 
 
 def limit_weights(W, maxb=4, minw=0.01):

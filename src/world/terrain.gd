@@ -3,10 +3,14 @@ extends Node3D
 ## Terreno del mundo: carga alturas (1 m por muestra), colisión HeightMapShape3D y
 ## render por clipmap de 6 niveles que sigue a la cámara activa.
 
-const HM_SIZE := 2049
-const HALF := 1024.0
-const WORLD_SIZE := 2048.0
-const LEVELS := 6
+@export var hm_path := "res://assets/world/height.r32"
+@export var splat_path := "res://assets/world/splat.png"
+@export var HM_SIZE := 2049
+@export var hm_step := 1.0          # metros por muestra
+@export var with_collision := true
+var HALF := 1024.0
+var WORLD_SIZE := 2048.0
+const LEVELS := 7
 const GRID_M := 64          # medio ancho de cada nivel en celdas
 
 var heights: PackedFloat32Array
@@ -19,6 +23,8 @@ var body: StaticBody3D
 
 func _ready() -> void:
 	add_to_group("terrain")
+	WORLD_SIZE = (HM_SIZE - 1) * hm_step
+	HALF = WORLD_SIZE * 0.5
 	_load_heights()
 	_build_collision()
 	_build_material()
@@ -28,7 +34,7 @@ func _ready() -> void:
 
 
 func _load_heights() -> void:
-	var f := FileAccess.open("res://assets/world/height.r32", FileAccess.READ)
+	var f := FileAccess.open(hm_path, FileAccess.READ)
 	var bytes := f.get_buffer(HM_SIZE * HM_SIZE * 4)
 	heights = bytes.to_float32_array()
 	var img := Image.create_from_data(HM_SIZE, HM_SIZE, false, Image.FORMAT_RF, bytes)
@@ -36,6 +42,8 @@ func _load_heights() -> void:
 
 
 func _build_collision() -> void:
+	if not with_collision:
+		return
 	body = StaticBody3D.new()
 	body.name = "TerrainBody"
 	body.collision_layer = 1
@@ -55,7 +63,10 @@ func _build_material() -> void:
 	material = ShaderMaterial.new()
 	material.shader = load("res://src/world/terrain.gdshader")
 	material.set_shader_parameter("heightmap", height_tex)
-	material.set_shader_parameter("splatmap", load("res://assets/world/splat.png"))
+	material.set_shader_parameter("splatmap", load(splat_path))
+	material.set_shader_parameter("hm_size", float(HM_SIZE))
+	material.set_shader_parameter("hm_half", HALF)
+	material.set_shader_parameter("hm_step", hm_step)
 	material.set_shader_parameter("albedo_arr", load("res://assets/textures/terrain_albedo.png"))
 	material.set_shader_parameter("normal_arr", load("res://assets/textures/terrain_normal.png"))
 	var nt := NoiseTexture2D.new()
@@ -72,7 +83,7 @@ func _build_levels() -> void:
 		mi.name = "Lod%d" % l
 		mi.mesh = _make_grid(s, l == 0)
 		mi.material_override = material
-		mi.custom_aabb = AABB(Vector3(-4096, -600, -4096), Vector3(8192, 1400, 8192))
+		mi.custom_aabb = AABB(Vector3(-8192, -800, -8192), Vector3(16384, 2000, 16384))
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		mi.set_instance_shader_parameter("lod_spacing", s)
 		mi.set_instance_shader_parameter("lod_extent", GRID_M * s)
@@ -137,8 +148,8 @@ func _apply_settings() -> void:
 
 # ---------------------------------------------------------------- consultas
 func height_at(x: float, z: float) -> float:
-	var gx := clampf(x + HALF, 0.0, HM_SIZE - 1.001)
-	var gz := clampf(z + HALF, 0.0, HM_SIZE - 1.001)
+	var gx := clampf((x + HALF) / hm_step, 0.0, HM_SIZE - 1.001)
+	var gz := clampf((z + HALF) / hm_step, 0.0, HM_SIZE - 1.001)
 	var ix := int(gx)
 	var iz := int(gz)
 	var fx := gx - ix

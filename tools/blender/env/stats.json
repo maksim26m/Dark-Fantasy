@@ -115,7 +115,7 @@
   "size_m": [
    1.11,
    0.96,
-   0.76
+   0.75
   ],
   "tris": 320
  },
@@ -127,7 +127,7 @@
   "size_m": [
    1.59,
    1.2,
-   0.6
+   0.58
   ],
   "tris": 320
  },
@@ -151,7 +151,7 @@
   "size_m": [
    1.34,
    0.89,
-   0.82
+   0.81
   ],
   "tris": 400
  },
@@ -175,7 +175,7 @@
   "size_m": [
    6.8,
    4.46,
-   3.01
+   2.95
   ],
   "tris": 1920
  },
@@ -187,45 +187,45 @@
   "size_m": [
    5.08,
    3.95,
-   5.88
+   5.82
   ],
   "tris": 1920
  },
  "seta_gigante_a": {
   "colliders": 1,
   "objects": {
-   "seta_gigante_a": 5480
+   "seta_gigante_a": 5884
   },
   "size_m": [
-   7.92,
-   7.82,
-   9.47
+   8.95,
+   8.79,
+   12.02
   ],
-  "tris": 5480
+  "tris": 5884
  },
  "seta_gigante_b": {
   "colliders": 1,
   "objects": {
-   "seta_gigante_b": 5354
+   "seta_gigante_b": 6000
   },
   "size_m": [
-   6.66,
-   6.73,
-   13.96
+   7.31,
+   7.09,
+   16.57
   ],
-  "tris": 5354
+  "tris": 6000
  },
  "seta_gigante_c": {
   "colliders": 1,
   "objects": {
-   "seta_gigante_c": 3932
+   "seta_gigante_c": 4416
   },
   "size_m": [
-   9.02,
-   9.04,
-   10.09
+   9.97,
+   9.94,
+   12.26
   ],
-  "tris": 3932
+  "tris": 4416
  },
  "seta_gigante_d": {
   "colliders": 3,
@@ -233,9 +233,9 @@
    "seta_gigante_d": 7332
   },
   "size_m": [
-   11.46,
-   8.95,
-   14.03
+   12.63,
+   9.76,
+   15.66
   ],
   "tris": 7332
  },

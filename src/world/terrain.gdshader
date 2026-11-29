@@ -11,6 +11,7 @@ uniform sampler2D macro_noise : filter_linear_mipmap, repeat_enable;
 
 uniform float hm_size = 2049.0;
 uniform float hm_half = 1024.0;
+uniform float hm_step = 1.0;
 uniform vec3 path_glow_color : source_color = vec3(0.5, 0.89, 1.0);
 uniform float path_glow = 1.6;
 uniform float sparkle_amount = 1.0;
@@ -33,7 +34,7 @@ float hfetch(ivec2 p) {
 
 // Muestreo bilineal manual (sirve aunque la GPU no filtre floats de 32 bits).
 float height_at(vec2 xz) {
-	vec2 g = xz + hm_half;
+	vec2 g = (xz + hm_half) / hm_step;
 	vec2 f = fract(g);
 	ivec2 i = ivec2(floor(g));
 	float a = hfetch(i);
@@ -55,7 +56,7 @@ void vertex() {
 	float h = height_at(wp.xz);
 	// los niveles gruesos van un pelín por debajo para que el fino gane en el solape
 	h -= lod_spacing * 0.004;
-	float e = max(lod_spacing, 1.0);
+	float e = max(lod_spacing, hm_step);
 	float hl = height_at(wp.xz - vec2(e, 0.0));
 	float hr = height_at(wp.xz + vec2(e, 0.0));
 	float hd = height_at(wp.xz - vec2(0.0, e));
@@ -111,7 +112,7 @@ float hash12(vec2 p) {
 void fragment() {
 	vec3 nw = normalize(w_nrm);
 	vec2 p = w_pos.xz;
-	vec2 suv = (p + hm_half) / (hm_size - 1.0);
+	vec2 suv = (p + hm_half) / (2.0 * hm_half);
 	vec4 splat = texture(splatmap, suv);
 	float macro = texture(macro_noise, p / 180.0).r;
 	float macro2 = texture(macro_noise, p / 37.0 + 0.3).r;

@@ -33,6 +33,7 @@ reset(7)
 proc_rock('stone', '#cbc5ee', dark='#a49dd4', light='#ebe7fc', scale=1.3, cracks=0.15,
           dirt='#3d3378', dirt_amt=0.85, specks=0.06, speck_col='#ffffff', craters=1.0,
           bump=0.45, mask=('lm_mask', '#251c4d', 1.0), grain=0.22, blotch='#b3abe0', ao_dist=0.9)
+defmat('stone.002', '#aaa3d8', rough=0.85)      # parpados (lisos, sin hornear)
 defmat('eye', '#f7efe2', rough=0.2)             # esclerotica crema
 defmat('eye.001', '#120a24', rough=0.1)         # pupila
 defmat('glow_warm', '#ffb43a', emit='#ffaa30', strength=4.5)   # iris ambar
@@ -110,7 +111,7 @@ remesh(body, 0.05)
 smooth(body, 0.6, 8)
 
 # ------------------------------------------------------------------ rasgos tallados
-EYE_RAD = 0.7
+EYE_RAD = 0.76
 eyes = []
 for side, sr in (('R', 1), ('L', -1)):
     O = (F * 0.3 + RR * sr).normalized()
@@ -146,7 +147,7 @@ def mouth_f(p):
 def socket_f(p):
     out = 0.0
     for side, sr, O, S in eyes:
-        d = (p - S).length / 1.1
+        d = (p - S).length / 1.35
         out = max(out, 1.0 - smoothstep(0.5, 1.0, d))
     return out
 
@@ -183,7 +184,7 @@ def crater_f(p):
 
 
 def features(co, n):
-    d = -1.05 * socket_f(co)
+    d = -1.15 * socket_f(co)
     d -= 0.5 * mouth_f(co)
     d -= 0.3 * nostril_f(co)
     d += crater_f(co)
@@ -195,19 +196,19 @@ displace(body, features)
 smooth(body, 0.25, 1)
 decimate(body, 26000)
 set_smooth(body)
-vmask(body, lambda c, n: max(0.95 * smoothstep(0.25, 0.9, socket_f(c)),
+vmask(body, lambda c, n: max(1.0 * smoothstep(0.15, 0.75, socket_f(c)),
                              smoothstep(0.2, 0.7, mouth_f(c)), 0.9 * smoothstep(0.1, 0.6, nostril_f(c))))
 
 # ------------------------------------------------------------------ ojos y parpados
 info = []
 for side, sr, O, S in eyes:
-    c = S - O * (0.28 + EYE_RAD)           # el frente del ojo queda 0.28 m hundido
+    c = S - O * (0.36 + EYE_RAD)           # el frente del ojo queda 0.36 m hundido
     yaw = math.atan2(O.x, -O.y)
     emb = MB()
     emb.push(emb.at((0, 0, 0), (-90, 0, 0)))
     prof = [(math.sin(PI * i / 16) * EYE_RAD, -math.cos(PI * i / 16) * EYE_RAD) for i in range(17)]
     prof[0], prof[-1] = (0.0, -EYE_RAD), (0.0, EYE_RAD)
-    emb.lathe(prof, 24, 'eye', mfunc=lambda i, j: 'eye.001' if i < 2 else ('glow_warm' if i < 6 else 'eye'))
+    emb.lathe(prof, 24, 'eye', mfunc=lambda i, j: 'eye.001' if i < 2 else ('glow_warm' if i < 4 else 'eye'))
     emb.pop()
     eo = emb.build('eye_' + side)
     eo.location = c
@@ -215,7 +216,7 @@ for side, sr, O, S in eyes:
     set_parent(eo, body)
     lmb = MB()
     shell_patch(lmb, (0, 0, 0), EYE_RAD + 0.04, lambda ph, ps: EYE_RAD + 0.07 + 0.08 * math.sin(ph) ** 0.6,
-                math.radians(6), math.radians(174), math.radians(36), math.radians(185), 16, 10, 'stone')
+                math.radians(6), math.radians(174), math.radians(36), math.radians(185), 16, 10, 'stone.002')
     lo = lmb.build('lid_' + side)
     lo.location = c
     lo.rotation_euler = (0, 0, yaw)
@@ -225,29 +226,34 @@ for side, sr, O, S in eyes:
 # ------------------------------------------------------------------ dientes
 tmb = MB()
 NT = 34
-for row, (z0, z1) in enumerate(((0.03, 0.5), (-0.46, -0.03))):
-    for k in range(NT):
-        a = -A_MAX * 0.86 + 2 * A_MAX * 0.86 * (k + 0.5) / NT
-        if abs(a) < math.radians(36):
-            continue
-        sc = 1.0 - 0.5 * smoothstep(0.5, 0.86, abs(a) / A_MAX)
+for row, (z0, z1) in enumerate(((0.04, 0.46), (-0.40, -0.04))):
+    hits = []
+    for k in range(NT + 1):
+        a = -A_MAX * 0.86 + 2 * A_MAX * 0.86 * k / NT
+        sc = 1.0 - 0.45 * smoothstep(0.5, 0.86, abs(a) / A_MAX)
         dirh = F * math.cos(a) + RR * math.sin(a)
         zc = HC.z + mouth_u(a) + (z0 + z1) / 2 * sc
         hit, nr = raycast(body, HC + dirh * 8 + V((0, 0, zc - HC.z)), -dirh)
-        if hit is None:
+        hits.append((a, sc, dirh, hit))
+    for k in range(NT):
+        a, sc, dirh, h0 = hits[k]
+        a1, _, dirh1, h1 = hits[k + 1]
+        am = (a + a1) / 2
+        if abs(am) < math.radians(36) or h0 is None or h1 is None:
             continue
-        tang = (-F * math.sin(a) + RR * math.cos(a)).normalized()
-        outn = (dirh * 0.6 + V((nr.x, nr.y, 0)).normalized() * 0.4).normalized()
-        M = frame(hit, tang, outn)
-        hgt = (z1 - z0) * sc * (0.9 + 0.2 * rnd.random())
-        w = 2 * A_MAX * 0.86 * 2.0 / NT * 0.8 * sc
+        c = (h0 + h1) / 2
+        tang = (h1 - h0)
+        w = tang.length * 0.82
+        outn = (dirh + dirh1).normalized()
+        M = frame(c, tang, outn)
+        hgt = (z1 - z0) * sc
         tmb.push(M)
-        tmb.bevel_box((0, 0, 0.1), (w, hgt, 0.32), 'glow_blue', bev=0.06)
+        tmb.bevel_box((0, 0, 0.08), (w, hgt, 0.3), 'glow_blue', bev=0.07)
         tmb.pop()
 teeth = tmb.build('teeth', sharp=50)
 set_parent(teeth, body)
 
-bake_object(body, 2048, samples=8)
+bake_object(body, 2048, samples=6)
 
 export('luna_risuena', test_pose={'lid_L': {'rot': (85, 0, 0)}, 'lid_R': {'rot': (85, 0, 0)}}, notes=[
     'Origen en la base (punto mas bajo), silueta centrada en X. Centro del disco ~ (0, 0, 5).',
