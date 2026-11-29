@@ -1,0 +1,60 @@
+{
+	"npc": "barqueros",
+	"nombre": "Los Barqueros",
+	"voz": "peregrino",
+	"entradas": [
+		{"condicion": "personaje:caballero", "ir": "inicio_caballero"},
+		{"condicion": "personaje:bruja", "ir": "inicio_bruja"}
+	],
+	"nodos": {
+		"inicio": {
+			"texto": "(Una rana altísima, con un sombrero de paja y una pértiga, te mira desde la barca. No dice nada. Señala la barca. Señala la marisma. Espera.)",
+			"opciones": [
+				{"texto": "Al Remolino de Faroles.", "ir": "viaje", "efecto": "flag:barca_remolino"},
+				{"texto": "A la Isla del Farol Apagado.", "ir": "isla", "efecto": "flag:barca_isla_farol"},
+				{"texto": "Al Árbol de las Garzas de Papel.", "ir": "viaje", "efecto": "flag:barca_garzas"},
+				{"texto": "Al Pueblo de los Barqueros.", "ir": "viaje", "efecto": "flag:barca_pueblo"},
+				{"texto": "¿No hablas nunca?", "ir": "hablar"},
+				{"texto": "Ahora no, gracias.", "ir": "fin"}
+			]
+		},
+		"inicio_caballero": {
+			"texto": "(La rana barquera te mira de arriba abajo. Mira el agua. Te mira otra vez. Luego dice, muy despacio, la primera palabra que oyes en toda la marisma:) Tú… puedes… andar. (Se encoge de hombros y te señala la barca igualmente.) Pero… es… más… bonito.",
+			"opciones": [
+				{"texto": "Al Remolino de Faroles.", "ir": "viaje", "efecto": "flag:barca_remolino"},
+				{"texto": "A la Isla del Farol Apagado.", "ir": "isla", "efecto": "flag:barca_isla_farol"},
+				{"texto": "Al Árbol de las Garzas de Papel.", "ir": "viaje", "efecto": "flag:barca_garzas"},
+				{"texto": "Prefiero ir por el fondo.", "ir": "fin"}
+			]
+		},
+		"inicio_bruja": {
+			"texto": "(La rana barquera mira tu escoba con mucha educación y un poco de pena, como un sastre mira un traje de otro sastre. Señala la barca. Luego señala la escoba. Luego se señala a sí misma, con un orgullo silencioso.)",
+			"opciones": [
+				{"texto": "Al Remolino de Faroles.", "ir": "viaje", "efecto": "flag:barca_remolino"},
+				{"texto": "A la Isla del Farol Apagado.", "ir": "isla", "efecto": "flag:barca_isla_farol"},
+				{"texto": "Al Árbol de las Garzas de Papel.", "ir": "viaje", "efecto": "flag:barca_garzas"},
+				{"texto": "Voy volando, gracias.", "ir": "fin"}
+			]
+		},
+		"hablar": {
+			"texto": "(La rana barquera lo piensa mucho. Mucho. Al final dice:) Una… palabra… por… viaje. (Y se queda callada el resto de la noche.)",
+			"opciones": [
+				{"texto": "Al Remolino de Faroles.", "ir": "viaje", "efecto": "flag:barca_remolino"},
+				{"texto": "A la Isla del Farol Apagado.", "ir": "isla", "efecto": "flag:barca_isla_farol"},
+				{"texto": "Al Árbol de las Garzas de Papel.", "ir": "viaje", "efecto": "flag:barca_garzas"}
+			]
+		},
+		"viaje": {
+			"texto": "(La barca se desliza entre los juncos sin hacer ruido. Los faroles de papel se apartan a vuestro paso. Al llegar, la rana barquera dice una sola palabra, como pago o como regalo:) Despacio.",
+			"opciones": [
+				{"texto": "Bajar de la barca.", "ir": "fin"}
+			]
+		},
+		"isla": {
+			"texto": "(La barca te lleva hasta un islote con un farol que nunca se encendió. La rana barquera no baja. Te mira mientras pisas la orilla y dice, al cabo de mucho:) Escucha.",
+			"opciones": [
+				{"texto": "Bajar de la barca.", "ir": "fin"}
+			]
+		}
+	}
+}
