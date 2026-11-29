@@ -14,6 +14,7 @@ Documentos (la fuente de verdad):
 - `docs/MUNDO.md`: el mundo de 8×8 km, sus 25 regiones, las 7 Brasas, más de 330 puntos de interés, encuentros y rarezas.
 - `docs/TECH.md`: convenciones de assets (orientación, huesos, nombres de material, carpetas, audio).
 - `docs/INVESTIGACION.md`: resumen de la investigación sobre la estética y el diseño de juego.
+- **`docs/ESTRELLA_POLAR.md`: las 2 referencias FAVORITAS del usuario (luna de purpurina y camino de tormenta). Mandan sobre todo lo demás en lo visual.**
 - `docs/CIELO.md`: especificación OBLIGATORIA del cielo. El primero era un fallo: plano y apagado comparado con las referencias.
 - `docs/referencias/`: fotogramas de los vídeos de referencia del usuario. **Compara cada captura con ellos.**
 - `docs/ARQUITECTURA_UNREAL.md`: cómo se traduce cada sistema del GDD a clases y plugins de Unreal (síguelo).

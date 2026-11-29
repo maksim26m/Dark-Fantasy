@@ -205,10 +205,10 @@
 		"npc": "abuela_rizo",
 		"resumen": "Abuela Rizo cambia recetas por ingredientes. Tiene tres encargos y tres recetas para quien los cumpla.",
 		"etapas": [
-			{"texto": "Abuela Rizo recoge setas desde antes de que las setas fueran tan grandes. Te enseñará una receta por cada encargo. «Las recetas no se regalan, cielo. Se cambian. Como los cromos.»", "disparador": "dialogo:abuela_rizo"},
-			{"texto": "Primer encargo: cinco Alas de Mariposa de la Fuente de las Mariposas. Las mariposas no las pierden: aparecen sueltas en el agua, de una en una. A cambio, la receta del Frasco Menguante.", "disparador": "dialogo:abuela_rizo"},
-			{"texto": "Segundo encargo: tres Dientes de Duende. «Los duendes los pierden riéndose. Hazlos reír.» A cambio, la receta del Frasco de Hedor. «Es muy útil. No me preguntes para qué la quiero yo.»", "disparador": "dialogo:abuela_rizo"},
-			{"texto": "Tercer encargo: un Hueso Cantor del Cementerio Risueño. Abuela Rizo lo ha soplado y se le han saltado las lágrimas: «Así silbaba mi marido.» A cambio, la receta del Filtro de Vigilia y un beso en la frente que huele a seta.", "disparador": "dialogo:abuela_rizo"}
+			{"texto": "Abuela Rizo recoge setas desde antes de que las setas fueran tan grandes. Te enseñará una receta por cada encargo. «Las recetas no se regalan, cielo. Se cambian. Como los cromos.» Primer encargo: cinco Alas de Mariposa de la Fuente de las Mariposas, que aparecen sueltas en el agua, de una en una.", "disparador": "dialogo:abuela_rizo"},
+			{"texto": "Le has llevado las alas y te ha enseñado el Frasco Menguante. Segundo encargo: tres Dientes de Duende. «Los duendes los pierden riéndose. Hazlos reír.»", "disparador": "dialogo:abuela_rizo"},
+			{"texto": "Le has llevado los dientes y te ha enseñado el Frasco de Hedor. «Es muy útil. No me preguntes para qué lo quiero yo.» Tercer encargo: un Hueso Cantor del Cementerio Risueño, al este.", "disparador": "dialogo:abuela_rizo"},
+			{"texto": "Abuela Rizo ha soplado el Hueso Cantor y se le han saltado las lágrimas: «Así silbaba mi marido.» Te ha enseñado el Filtro de Vigilia y te ha dado un beso en la frente que huele a seta.", "disparador": "dialogo:abuela_rizo"}
 		],
 		"recompensa": {"polvo": 40, "objetos": {"tonico_rocio": 3}}
 	},
